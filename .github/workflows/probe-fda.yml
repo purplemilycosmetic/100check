@@ -1,0 +1,10 @@
+name: probe-fda (temporary)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/probe-fda.mjs "https://www.fda.gov.tw/TC/csmLight.aspx" "https://www.fda.gov.tw/TC/csmLight.aspx?mid=271" "https://www.fda.gov.tw/TC/csmnewsContent.aspx?id=7612&mid=271"
