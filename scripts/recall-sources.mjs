@@ -336,7 +336,9 @@ export async function fetchAllInternationalRecalls() {
 // 每週取：最近 30 天的新文章，加上 2~3 篇「隨機挑選、沒寫過的舊文章」做舊案回顧，讓週報內容有變化。
 // seen：已寫過的網址（source_log），避免同一篇舊文章重複出現。
 const FDA_TW = 'https://www.fda.gov.tw/TC/'
-const INTL_LIST_URLS = (pn) => [`${FDA_TW}csmnews.aspx?mid=271&pn=${pn}`, `${FDA_TW}csmLight.aspx?mid=271&pn=${pn}`]
+// 「國外消費紅綠燈」列表混合食品、藥品、化粧品，化粧品文章的連結帶 mid=271
+const INTL_LIST_URLS = (pn) => [`${FDA_TW}csmLight.aspx?mid=271&pn=${pn}`]
+const decodeEnt = (s) => String(s || '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 
 function parseCsmList(html) {
   const out = []
@@ -345,13 +347,13 @@ function parseCsmList(html) {
   while ((m = re.exec(html))) {
     const href = new URL(m[1].replace(/&amp;/g, '&'), FDA_TW).href
     const tAttr = (m[0].match(/title=["']([^"']+)["']/) || [])[1]
-    const title = stripTags(tAttr || m[2])
+    const title = decodeEnt(stripTags(tAttr || m[2]))
     if (!title || title.length < 6) continue
     const near = html.slice(m.index, m.index + 800)
     const date = (near.match(/\d{4}\/\d{2}\/\d{2}/) || [''])[0]
     if (!out.some((o) => o.url === href)) out.push({ url: href, title, date })
   }
-  const pages = Number((html.match(/第\s*\d+\s*\/\s*(\d+)\s*頁/) || [])[1] || 0)
+  const pages = Number((stripTags(html).match(/第\s*\d+\s*\/\s*(\d+)\s*頁/) || [])[1] || 0)
   return { list: out, pages }
 }
 
@@ -368,7 +370,7 @@ async function getIntlListPage(pn) {
 async function csmDetail(url) {
   try {
     const html = (await getText(url)).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
-    let text = stripTags(html)
+    let text = decodeEnt(stripTags(html))
     // 內文通常在「國際化粧品」麵包屑之後、「回上一頁」之前
     const start = Math.max(0, text.lastIndexOf('國際化粧品'))
     const end = text.indexOf('回上一頁', start)
@@ -383,16 +385,18 @@ export async function fetchTFDAIntlCosmetic(seen = new Set(), { archivePicks = 3
   const name = '食藥署國際警訊'
   try {
     const first = await getIntlListPage(1)
-    if (!first.list.length) throw new Error('列表頁解析不到文章（網址格式可能變了）')
+    const second = await getIntlListPage(2)
+    if (!first.pages) throw new Error('列表頁解析不到頁數（網址格式可能變了）')
     const cutoff = new Date(Date.now() - 30 * 86400000)
-    const fresh = first.list.filter((i) => i.date && new Date(i.date.replace(/\//g, '-')) >= cutoff && !seen.has(i.url)).slice(0, 4)
+    const fresh = [...first.list, ...second.list].filter((i) => i.date && new Date(i.date.replace(/\//g, '-')) >= cutoff && !seen.has(i.url)).slice(0, 4)
 
     // 舊案回顧：從第 2 頁以後隨機挑頁，抽沒寫過的文章
     const total = first.pages || 10
     const archive = []
     const tried = new Set()
-    for (let k = 0; k < 6 && archive.length < archivePicks && total > 1; k++) {
-      const pn = 2 + Math.floor(Math.random() * (total - 1))
+    // 每頁只有少數是化粧品，多試幾頁
+    for (let k = 0; k < 25 && archive.length < archivePicks && total > 3; k++) {
+      const pn = 3 + Math.floor(Math.random() * (total - 2))
       if (tried.has(pn)) continue
       tried.add(pn)
       const pg = await getIntlListPage(pn)
