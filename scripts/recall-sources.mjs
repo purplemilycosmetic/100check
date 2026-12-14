@@ -349,8 +349,9 @@ function parseCsmList(html) {
     const tAttr = (m[0].match(/title=["']([^"']+)["']/) || [])[1]
     const title = decodeEnt(stripTags(tAttr || m[2]))
     if (!title || title.length < 6) continue
-    const near = html.slice(m.index, m.index + 800)
-    const date = (near.match(/\d{4}\/\d{2}\/\d{2}/) || [''])[0]
+    // 日期在連結後面的下一個欄位；標題很長，所以從 </a> 之後找
+    const after = html.slice(m.index + m[0].length, m.index + m[0].length + 400)
+    const date = (after.match(/\d{4}\/\d{2}\/\d{2}/) || [''])[0]
     if (!out.some((o) => o.url === href)) out.push({ url: href, title, date })
   }
   const pages = Number((stripTags(html).match(/第\s*\d+\s*\/\s*(\d+)\s*頁/) || [])[1] || 0)
@@ -375,7 +376,8 @@ async function csmDetail(url) {
     const start = Math.max(0, text.lastIndexOf('國際化粧品'))
     const end = text.indexOf('回上一頁', start)
     text = text.slice(start, end > start ? end : start + 2500)
-    return clip(text.replace(/^國際化粧品\s*/, ''), 1400)
+    text = text.replace(/^國際化粧品\s*/, '').replace(/^[\s\S]{0,120}?-->\s*/, '').replace(/^\s*[紅黃綠]燈\s*/, '')
+    return clip(text, 1400)
   } catch (e) {
     return ''
   }
