@@ -25,7 +25,7 @@
 
 import { createClient } from '@supabase/supabase-js'
 import { XMLParser } from 'fast-xml-parser'
-import { fetchAllInternationalRecalls, fetchTaipeiPenalties, debug } from './recall-sources.mjs'
+import { fetchAllInternationalRecalls, fetchTaipeiPenalties, fetchTFDAIntlCosmetic, debug } from './recall-sources.mjs'
 
 // ─── 環境變數檢查 ───
 const {
@@ -279,7 +279,23 @@ async function fetchRecentArticles(n = 6) {
   return data || []
 }
 
+// 每週輪替的專題角度，避免每篇文章結構、標題都長得一樣
+const FOCUS_ANGLES = [
+  '成分與配方：從本週資料挑出涉及的成分（禁用、限用、防腐劑、色素、香料過敏原），延伸說明台灣的限量與標示要求，以及品牌要回頭檢查配方的地方',
+  '廣告宣稱：分析本週違規詞句屬於哪一類（涉及醫療效能、誇大不實、虛偽），並示範「可以怎麼改寫才合規」（附改寫前後對照）',
+  '品質與微生物：從召回原因談安定性、微生物、防腐效能試驗，對應 PIF 第 11~13 項該準備什麼',
+  '輸入與跨境電商：從國外召回與代購案例談輸入業者責任、產品登錄、PIF 存放與中文標示',
+  '標籤與包裝：從案例談中文標示、警語、全成分名稱、批號與保存期限常見錯誤',
+  '數字盤點：用表格整理本週案件數、處分機關分布、常見違規類型與產品類別，給出趨勢觀察',
+]
+function weekFocus() {
+  const d = new Date()
+  const week = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 604800000)
+  return FOCUS_ANGLES[week % FOCUS_ANGLES.length]
+}
+
 async function generateArticle(items) {
+  const focus = weekFocus()
   const recent = await fetchRecentArticles()
   const recentText = recent.length
     ? recent.map((a, i) => `${i + 1}. ${a.title}｜${a.summary || ''}`).join('\n')
@@ -298,15 +314,17 @@ async function generateArticle(items) {
 - 語氣專業但易讀，避免生硬的公文腔
 - 依主題分類整理，每類用 ## 小標題。以下兩個段落為固定必備（資料中有相關項目時一定要寫）：
   1. 「## 本週台灣違規裁罰廠商」：把來源為 [TFDA裁罰]、[台北市裁罰] 以及新聞中明確點名的違規業者，整理成 Markdown 表格，欄位：廠商｜產品｜違規情節｜處分機關／法條｜日期。廠商與產品名稱照資料原文，不可改寫或臆測；資料沒寫的欄位填「—」。表格後用 2-3 句話點出共通的違規類型與提醒
-  2. 「## 國際化粧品召回與警訊」：把來源為 [歐盟SafetyGate]、[美國FDA]、[英國OPSS]、[加拿大HealthCanada]、[日本回收]、[泰國FDA] 的項目整理成 Markdown 表格，欄位：國家／機關｜品牌或廠商｜產品｜原因｜連結。外文產品名保留原文，原因翻成中文（例如檢出禁用成分、微生物超標、標示不全）。表格後說明「台灣品牌／代理商該注意什麼」，例如是否有相同成分、是否有在台販售的可能
+  2. 「## 國際化粧品召回與警訊」：把來源為 [食藥署國際警訊]、[歐盟SafetyGate]、[美國FDA]、[英國OPSS]、[加拿大HealthCanada]、[日本回收]、[泰國FDA] 的項目整理成 Markdown 表格，欄位：國家／機關｜品牌或廠商｜產品｜原因｜連結。外文產品名保留原文，原因翻成中文（例如檢出禁用成分、微生物超標、標示不全）。表格後說明「台灣品牌／代理商該注意什麼」，例如是否有相同成分、是否有在台販售的可能
+  3. 「## 舊案回顧」：來源為 [舊案回顧] 的項目是食藥署過去發布的案例（摘要開頭有原發布日期）。每則用 3~5 句話寫：當時發生什麼（標明原發布日期）、對照台灣法規的重點、今天的品牌可以借鏡什麼。明確寫出這是過去的案例，不可寫成本週新聞
   - 若本週該類沒有資料，就寫一句「本週無新增」，不要編造
+- 【本週專題】系統會給「本週專欄角度」。在本週摘要之後安排一段「## 本週專題：（自訂小標）」，以該角度深入分析 300~500 字，盡量引用本週資料中的具體案例
 - 其他主題（法規公告、國際法規更新、產業新聞）再依內容分段
 - 對每則重要項目，說明「這對品牌/業者代表什麼」「有什麼合規上要注意的地方」，不要只是條列原文
 - 開頭寫 2-3 句話的本週摘要
 - 結尾可以加一段「本週提醒」，給品牌方實用建議
 - 內容使用 Markdown 格式（## 標題、- 條列、**粗體**等）
 - 不要編造資料中沒有的事實或數字
-- 【避免雷同】系統會附上「最近已發布的文章」。請不要重複寫相同的主題與角度；若本週資料中有與之重疊的項目，只能一句話帶過，把篇幅留給「全新的」項目。標題必須反映本週最新、最不同的重點，不可沿用近期標題的句型
+- 【避免雷同】系統會附上「最近已發布的文章」。請不要重複寫相同的主題與角度；若本週資料中有與之重疊的項目，只能一句話帶過，把篇幅留給「全新的」項目。標題必須反映本週專題角度與最新、最不同的重點，不可沿用近期標題的句型，也不要每週都用同一個開頭格式（例如固定「【法規週報】…：…」）
 
 只回傳一個 JSON 物件，格式如下，不要有其他文字：
 {
@@ -318,6 +336,8 @@ async function generateArticle(items) {
 }`
 
   const userPrompt = `今天日期：${today}
+
+本週專欄角度：${focus}
 
 本週蒐集到的原始資料（共 ${items.length} 則）：
 
@@ -449,12 +469,16 @@ async function main() {
     fetchTaiwanNews(),
   ])
   const [intlRecalls, taipeiPenalties] = await Promise.all([fetchAllInternationalRecalls(), fetchTaipeiPenalties()])
+  // 食藥署國際化粧品警訊：含新文章與隨機舊案回顧；先查哪些寫過，避免舊案重複
+  const { data: seenIntl } = await supabase.from('source_log').select('source_url').in('source_name', ['食藥署國際警訊', '舊案回顧']).limit(5000)
+  const tfdaIntl = await fetchTFDAIntlCosmetic(new Set((seenIntl || []).map((r) => r.source_url)))
 
   console.log(`   TFDA公告：${tfdaNews.length} 則`)
   console.log(`   TFDA裁罰：${tfdaViolations.length} 則`)
   console.log(`   國際法規：${intlReg.length} 則`)
   console.log(`   台灣新聞：${twNews.length} 則`)
   console.log(`   台北市裁罰：${taipeiPenalties.length} 則`)
+  console.log(`   食藥署國際警訊／舊案回顧：${tfdaIntl.length} 則`)
   const bySource = {}
   for (const i of intlRecalls) bySource[i.source_name] = (bySource[i.source_name] || 0) + 1
   for (const k of ['歐盟SafetyGate', '美國FDA', '英國OPSS', '加拿大HealthCanada', '日本回收', '泰國FDA']) {
@@ -462,7 +486,7 @@ async function main() {
   }
 
   // 順序決定超過上限時優先保留誰：官方公告 > 台灣裁罰 > 國際召回 > 新聞
-  const allItems = [...tfdaNews, ...tfdaViolations, ...taipeiPenalties, ...intlRecalls, ...intlReg, ...twNews]
+  const allItems = [...tfdaNews, ...tfdaViolations, ...taipeiPenalties, ...tfdaIntl, ...intlRecalls, ...intlReg, ...twNews]
 
   if (DRY_RUN) {
     console.log('🧪 DRY_RUN：只檢查來源，不呼叫 AI、不發布、不寫 source_log')
@@ -477,7 +501,8 @@ async function main() {
       const esc = (t) => String(t).replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A')
       const counts = Object.entries(groups).map(([k, l]) => `${k}=${l.length}`).join(', ')
       console.log(`::notice title=DRY_RUN counts::${esc(counts || 'no items')}`)
-      const focus = ['TFDA裁罰', '台北市裁罰', '歐盟SafetyGate', '美國FDA', '英國OPSS', '加拿大HealthCanada', '日本回收', '泰國FDA', 'TFDA公告']
+      console.log(`::notice title=本週專題::${esc(weekFocus())}`)
+      const focus = ['食藥署國際警訊', '舊案回顧', 'TFDA裁罰', '台北市裁罰', '歐盟SafetyGate', '美國FDA', '英國OPSS', '加拿大HealthCanada', '日本回收', '泰國FDA', 'TFDA公告']
       for (const k of focus) {
         const list = groups[k] || []
         const body = list.length

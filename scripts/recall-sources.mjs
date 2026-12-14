@@ -330,3 +330,82 @@ export async function fetchAllInternationalRecalls() {
   const results = await Promise.all([fetchEU(), fetchUS(), fetchUK(), fetchCanada(), fetchJapan(), fetchThailand()])
   return results.flat()
 }
+
+// ─── 食藥署「國內消費紅綠燈 › 國際化粧品」（mid=271）───
+// 食藥署整理的各國化粧品召回／警訊，附台灣法規對照。
+// 每週取：最近 30 天的新文章，加上 2~3 篇「隨機挑選、沒寫過的舊文章」做舊案回顧，讓週報內容有變化。
+// seen：已寫過的網址（source_log），避免同一篇舊文章重複出現。
+const FDA_TW = 'https://www.fda.gov.tw/TC/'
+const INTL_LIST_URLS = (pn) => [`${FDA_TW}csmnews.aspx?mid=271&pn=${pn}`, `${FDA_TW}csmLight.aspx?mid=271&pn=${pn}`]
+
+function parseCsmList(html) {
+  const out = []
+  const re = /<a[^>]+href=["']([^"']*csmnewsContent\.aspx\?[^"']*mid=271[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi
+  let m
+  while ((m = re.exec(html))) {
+    const href = new URL(m[1].replace(/&amp;/g, '&'), FDA_TW).href
+    const tAttr = (m[0].match(/title=["']([^"']+)["']/) || [])[1]
+    const title = stripTags(tAttr || m[2])
+    if (!title || title.length < 6) continue
+    const near = html.slice(m.index, m.index + 800)
+    const date = (near.match(/\d{4}\/\d{2}\/\d{2}/) || [''])[0]
+    if (!out.some((o) => o.url === href)) out.push({ url: href, title, date })
+  }
+  const pages = Number((html.match(/第\s*\d+\s*\/\s*(\d+)\s*頁/) || [])[1] || 0)
+  return { list: out, pages }
+}
+
+async function getIntlListPage(pn) {
+  for (const u of INTL_LIST_URLS(pn)) {
+    try {
+      const r = parseCsmList(await getText(u))
+      if (r.list.length) return { ...r, from: u }
+    } catch (e) { /* 換下一個網址格式 */ }
+  }
+  return { list: [], pages: 0, from: '' }
+}
+
+async function csmDetail(url) {
+  try {
+    const html = (await getText(url)).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
+    let text = stripTags(html)
+    // 內文通常在「國際化粧品」麵包屑之後、「回上一頁」之前
+    const start = Math.max(0, text.lastIndexOf('國際化粧品'))
+    const end = text.indexOf('回上一頁', start)
+    text = text.slice(start, end > start ? end : start + 2500)
+    return clip(text.replace(/^國際化粧品\s*/, ''), 1400)
+  } catch (e) {
+    return ''
+  }
+}
+
+export async function fetchTFDAIntlCosmetic(seen = new Set(), { archivePicks = 3 } = {}) {
+  const name = '食藥署國際警訊'
+  try {
+    const first = await getIntlListPage(1)
+    if (!first.list.length) throw new Error('列表頁解析不到文章（網址格式可能變了）')
+    const cutoff = new Date(Date.now() - 30 * 86400000)
+    const fresh = first.list.filter((i) => i.date && new Date(i.date.replace(/\//g, '-')) >= cutoff && !seen.has(i.url)).slice(0, 4)
+
+    // 舊案回顧：從第 2 頁以後隨機挑頁，抽沒寫過的文章
+    const total = first.pages || 10
+    const archive = []
+    const tried = new Set()
+    for (let k = 0; k < 6 && archive.length < archivePicks && total > 1; k++) {
+      const pn = 2 + Math.floor(Math.random() * (total - 1))
+      if (tried.has(pn)) continue
+      tried.add(pn)
+      const pg = await getIntlListPage(pn)
+      const pool = pg.list.filter((i) => !seen.has(i.url) && !archive.some((a) => a.url === i.url))
+      if (pool.length) archive.push(pool[Math.floor(Math.random() * pool.length)])
+    }
+
+    const items = []
+    for (const i of fresh) items.push({ source_name: name, title: i.title, url: i.url, date: i.date, summary: await csmDetail(i.url) || i.title })
+    for (const i of archive) items.push({ source_name: '舊案回顧', title: i.title, url: i.url, date: i.date, summary: `（原發布日期 ${i.date}，為過去案例）` + (await csmDetail(i.url) || i.title) })
+    debug(name, `列表：${first.from}（共 ${total} 頁，第 1 頁 ${first.list.length} 篇）｜新文章 ${fresh.length}｜舊案 ${archive.length}：${archive.map((a) => `${a.date} ${a.title.slice(0, 30)}`).join('；')}｜內文節錄：${(items[0]?.summary || '').slice(0, 300)}`)
+    return items
+  } catch (e) {
+    return warn(name, e)
+  }
+}
