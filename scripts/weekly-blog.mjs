@@ -224,14 +224,15 @@ async function filterUnseen(items) {
   const urls = items.map((i) => i.url).filter(Boolean)
   if (urls.length === 0) return items
 
-  const { data: seen, error } = await supabase
-    .from('source_log')
-    .select('source_url')
-    .in('source_url', urls)
-
-  if (error) {
-    console.warn('⚠️ 查詢 source_log 失敗，本次不過濾重複：', error.message)
-    return items
+  // 網址很多時一次查詢的 URL 會太長而失敗，分批查
+  const seen = []
+  for (let i = 0; i < urls.length; i += 25) {
+    const { data, error } = await supabase.from('source_log').select('source_url').in('source_url', urls.slice(i, i + 25))
+    if (error) {
+      console.warn('⚠️ 查詢 source_log 失敗，本次不過濾重複：', error.message)
+      return items
+    }
+    seen.push(...(data || []))
   }
 
   const seenSet = new Set((seen || []).map((r) => r.source_url))
@@ -408,9 +409,29 @@ ${recentText}
   // 保險：萬一還是包了 code fence，剝掉它
   raw = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '')
 
+  // Gemini 偶爾在字串裡直接放換行等控制字元（JSON 不允許），解析前只在字串內部把它們轉成跳脫字元
+  const fixCtrl = (t) => {
+    let out = '', inStr = false, esc = false
+    for (const ch of t) {
+      if (inStr) {
+        if (esc) { esc = false; out += ch; continue }
+        if (ch === '\\') { esc = true; out += ch; continue }
+        if (ch === '"') { inStr = false; out += ch; continue }
+        if (ch === '\n') { out += '\\n'; continue }
+        if (ch === '\r') continue
+        if (ch === '\t') { out += '\\t'; continue }
+        if (ch < ' ') continue
+        out += ch
+      } else {
+        if (ch === '"') inStr = true
+        out += ch
+      }
+    }
+    return out
+  }
   let article
   try {
-    article = JSON.parse(raw)
+    article = JSON.parse(fixCtrl(raw))
   } catch (err) {
     throw new Error(`無法解析 Gemini 回傳的 JSON：${err.message}\n原始內容：${raw.slice(0, 500)}`)
   }
