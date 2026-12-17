@@ -11,6 +11,18 @@
       </div>
     </div>
 
+    <!-- 示範影片：AI 廣告檢核操作流程 -->
+    <div class="demo-video">
+      <h2 class="section-title">｜18 秒看懂 AI 廣告檢核</h2>
+      <video
+        src="/demo/ai-audit-demo.mp4"
+        poster="/demo/ai-audit-demo.jpg"
+        autoplay muted loop playsinline controls preload="metadata"
+        aria-label="AI 廣告檢核示範：貼上文案、標示違規字眼、對照裁罰案例"
+      ></video>
+      <router-link to="/ai-audit" class="primary-btn demo-cta">免費試用 AI 廣告檢核</router-link>
+    </div>
+
     <!-- 幻燈片場景 -->
     <div class="carousel">
       <div class="carousel-slides">
@@ -192,6 +204,10 @@ export default {
 </script>
 
 <style scoped>
+.demo-video { max-width: 980px; margin: 2rem auto 2.5rem; padding: 0 1rem; text-align: center; }
+.demo-video video { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; box-shadow: 0 10px 30px rgba(224, 78, 45, 0.18); background: #fff3ee; display: block; }
+.demo-video .demo-cta { display: inline-block; margin-top: 1.1rem; }
+
 /* 幻燈片場景樣式 */
 .carousel {
   position: relative;
