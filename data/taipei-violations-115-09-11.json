@@ -1,0 +1,5756 @@
+{
+ "source": "臺北市政府衛生局 115年9～11月份處理化粧品違規廣告處罰案件統計表",
+ "cases": [
+  {
+   "month": 9,
+   "case_no": 1,
+   "decision_date": "2026/09/23",
+   "company": "肯夢國際股份有限公司",
+   "ad_source": "網站",
+   "product": "蘊活煥欣豐盈菁華30ml 等7項產品",
+   "fine": 110000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": "2026/08/14",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "decision_date": "2026/09/29",
+   "company": "植沐股份有限公司",
+   "ad_source": "網站",
+   "product": "【髮力全開】日用小綠奇蹟煥活蘊髮精粹 等6項產品",
+   "fine": 100000,
+   "enforce_unit": "臺北市政府（民眾陳情）、臺南市政府衛生局",
+   "enforce_date": "2026/04/11",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "decision_date": "2026/09/07",
+   "company": "二三五九台灣有限公司",
+   "ad_source": "網站",
+   "product": "Lactomedi益生菌凝膠 等2項產品",
+   "fine": 90000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/05/14",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "decision_date": "2026/09/21",
+   "company": "軒郁國際股份有限公司",
+   "ad_source": "網站",
+   "product": "【SEXYLOOK 西西露】積雪草外泌體保濕面膜4盒+棉片2盒 等2項產品",
+   "fine": 70000,
+   "enforce_unit": "衛生福利部食品藥物管理署",
+   "enforce_date": "2026/07/14",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "decision_date": "2026/09/14",
+   "company": "達爾膚生醫科技股份有限公司",
+   "ad_source": "網站",
+   "product": "DR.WU 杏仁酸亮白煥膚精華 18% 30ML 等2項產品",
+   "fine": 70000,
+   "enforce_unit": "臺北市政府、桃園市政府（民眾陳情）",
+   "enforce_date": "2026/06/18",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "decision_date": "2026/09/16",
+   "company": "台灣萊雅股份有限公司",
+   "ad_source": "網站",
+   "product": "理膚寶水家庭囤貨組★B5+全面修復霜超級100ml三入重量版年度限定組B 等2項產品",
+   "fine": 60000,
+   "enforce_unit": "嘉義市政府衛生局、臺北市政府（民眾陳情）",
+   "enforce_date": "2026/06/12",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "decision_date": "2026/09/30",
+   "company": "潘OO",
+   "ad_source": "網站",
+   "product": "Dr.Reju-all PD3 高效PDRN 煥顏修護霜20ml/60ml 等2項產品",
+   "fine": 50000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/06/10",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "decision_date": "2026/09/23",
+   "company": "蕥鍅生物科技股份有限公司",
+   "ad_source": "網站",
+   "product": "WhiteDNA 7+天冷白光感再生精華 等2項產品",
+   "fine": 50000,
+   "enforce_unit": "新竹市政府（民眾陳情）",
+   "enforce_date": "2026/07/20",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "decision_date": "2026/09/18",
+   "company": "肯霖國際股份有限公司",
+   "ad_source": "網站",
+   "product": "秘之湧水美媒萬用膏MITSUION MULTIPURPOSE BALM 等2項產品",
+   "fine": 50000,
+   "enforce_unit": "臺南市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "decision_date": "2026/09/30",
+   "company": "香港商立方有限公司台灣分公司",
+   "ad_source": "網站",
+   "product": "紓敏修復乳液",
+   "fine": 40000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/06/25",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "decision_date": "2026/09/30",
+   "company": "李OO",
+   "ad_source": "網站",
+   "product": "法樂蓬養髮源液、法樂蓬洗髮露",
+   "fine": 40000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/02/16",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "decision_date": "2026/09/29",
+   "company": "日台通販國際股份有限公司",
+   "ad_source": "網站",
+   "product": "【REREJE 日麗生】RRJ養髮液75mlx3入組",
+   "fine": 40000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/07/21",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "decision_date": "2026/09/23",
+   "company": "柏洋莉華股份有限公司",
+   "ad_source": "網站",
+   "product": "【me.Love】雙泌PDRN 賦活精華1瓶贈雙泌生纖面膜1片",
+   "fine": 40000,
+   "enforce_unit": "臺南市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "decision_date": "2026/09/01",
+   "company": "愛桃子有限公司",
+   "ad_source": "網站",
+   "product": "G18緊蒂私密安瓶凝膠(10支)",
+   "fine": 40000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/04/30",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "decision_date": "2026/10/19",
+   "company": "台灣萊雅股份有限公司",
+   "ad_source": "網站",
+   "product": "超濃度CE緊緻修護抗氧化精華 等6項產品",
+   "fine": 110000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": "2026/08/19",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "decision_date": "2026/10/22",
+   "company": "茉得美創意行銷股份有限公司",
+   "ad_source": "網站",
+   "product": "Relove 全酵肌泌潔顏露 等7項產品",
+   "fine": 100000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/07/30",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "decision_date": "2026/10/05",
+   "company": "台塑生醫科技股份有限公司",
+   "ad_source": "網站",
+   "product": "Dr's Formula逆齡喚黑洗髮精(柔韌保濕款)580g 等7項產品",
+   "fine": 100000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": "2026/03/10",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "decision_date": "2026/10/27",
+   "company": "達爾膚生醫科技股份有限公司",
+   "ad_source": "網站",
+   "product": "超逆齡肌因撫紋眼霜15ML 等3項產品",
+   "fine": 80000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": "2026/09/07",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "decision_date": "2026/10/27",
+   "company": "韓商達爾網路技術有限公司台灣分公司",
+   "ad_source": "網站",
+   "product": "【Dr.N】V101全方位美體精華油 等3項產品",
+   "fine": 70000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/06/02",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "decision_date": "2026/10/14",
+   "company": "台灣萊雅股份有限公司",
+   "ad_source": "網站",
+   "product": "Kiehl’s 契爾氏官方直營RHC+膠原快充精華30ml",
+   "fine": 70000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/07/07",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "decision_date": "2026/10/19",
+   "company": "上星股份有限公司",
+   "ad_source": "電視",
+   "product": "韓國粉膚科技膠原粉底",
+   "fine": 60000,
+   "enforce_unit": "嘉義市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "decision_date": "2026/10/28",
+   "company": "塞席爾商美之本國際有限公司台灣分公司",
+   "ad_source": "電視",
+   "product": "牛O ampm百億級肌泌院線修復組",
+   "fine": 50000,
+   "enforce_unit": "嘉義市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "decision_date": "2026/10/21",
+   "company": "富美康健股份有限公司",
+   "ad_source": "電視",
+   "product": "奢華寶貝極致尊榮外泌體超級眼霜",
+   "fine": 50000,
+   "enforce_unit": "嘉義市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "decision_date": "2026/10/21",
+   "company": "富美康健股份有限公司",
+   "ad_source": "電視",
+   "product": "微風專櫃-活肌NMN抗老撫紋乳霜",
+   "fine": 50000,
+   "enforce_unit": "嘉義市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "decision_date": "2026/10/13",
+   "company": "塞席爾商美之本國際有限公司台灣分公司",
+   "ad_source": "網站",
+   "product": "NARUKO（牛O親研）三酸毛孔精華寶、痘痘油",
+   "fine": 50000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/07/13",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "decision_date": "2026/10/05",
+   "company": "台灣愛戴特有限公司",
+   "ad_source": "網站",
+   "product": "epais 頭皮煥活滾珠精華 等2項產品",
+   "fine": 50000,
+   "enforce_unit": "臺南市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "decision_date": "2026/10/21",
+   "company": "美緹股份有限公司",
+   "ad_source": "網站",
+   "product": "TRIPHASIC GENTECH 三相肌因頭皮賦活精華(免沖)5.5mlx8瓶",
+   "fine": 40000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/05/11",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "decision_date": "2026/10/16",
+   "company": "艾瑞斯布萊特有限公司",
+   "ad_source": "網站",
+   "product": "Dr.Mori N 養髮液",
+   "fine": 40000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "decision_date": "2026/11/26",
+   "company": "天然之扉生物科技股份有限公司",
+   "ad_source": "網站",
+   "product": "【Moonlight 莯光】進化版 豐盈生機毛囊精華液70mL 等7項產品",
+   "fine": 100000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": "2026/09/15",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "decision_date": "2026/11/11",
+   "company": "軒郁國際股份有限公司",
+   "ad_source": "網站",
+   "product": "PRO+超級2C美白淡斑精華 等3項產品",
+   "fine": 80000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/08/21",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "decision_date": "2026/11/24",
+   "company": "上琰有限公司",
+   "ad_source": "網站",
+   "product": "【極致零痘67折組】控油零痘水凝棉片+全酵肌泌控油零痘濃萃 等2項產品",
+   "fine": 70000,
+   "enforce_unit": "高雄市政府（民眾陳情）",
+   "enforce_date": "2026/09/09",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "decision_date": "2026/11/12",
+   "company": "香港商思慧莉遠東有限公司台灣分公司",
+   "ad_source": "網站",
+   "product": "甦活新肌再生精華 30ML 等4項產品",
+   "fine": 70000,
+   "enforce_unit": "苗栗縣政府衛生局（民眾陳情）",
+   "enforce_date": "2026/10/14",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "decision_date": "2026/11/10",
+   "company": "初晨有機有限公司",
+   "ad_source": "網站",
+   "product": "髮根甦活三入組",
+   "fine": 70000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/08/29",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "decision_date": "2026/11/24",
+   "company": "上琰有限公司",
+   "ad_source": "網站",
+   "product": "【控油抗痘62折】控油零痘水凝棉片195 ml (90 片/盒)",
+   "fine": 50000,
+   "enforce_unit": "高雄市政府（民眾陳情）",
+   "enforce_date": "2026/04/15",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "decision_date": "2026/11/19",
+   "company": "台灣妮維雅股份有限公司",
+   "ad_source": "網站",
+   "product": "妮維雅L630P秒小金管",
+   "fine": 50000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/07/13",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "decision_date": "2026/11/05",
+   "company": "可奇有限公司",
+   "ad_source": "網站",
+   "product": "蜂萃保濕噴霧 等2項產品",
+   "fine": 50000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "decision_date": "2026/11/04",
+   "company": "星山有限公司",
+   "ad_source": "網站",
+   "product": "essl A 醛青春緊緻無痕頸膜",
+   "fine": 50000,
+   "enforce_unit": "臺北市政府（民眾陳情）",
+   "enforce_date": "2026/08/26",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "decision_date": "2026/11/04",
+   "company": "愛茉莉太平洋股份有限公司",
+   "ad_source": "網站",
+   "product": "滋晶煥白淡斑精華霜 等2項產品",
+   "fine": 50000,
+   "enforce_unit": "新北市政府衛生局",
+   "enforce_date": null,
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "decision_date": "2026/11/25",
+   "company": "聖格有限公司",
+   "ad_source": "網站",
+   "product": "【MEDI-PEEL】美蒂菲玻尿酸膠原蛋白/積雪草舒緩/九胜肽緊緻面膜(50入)",
+   "fine": 40000,
+   "enforce_unit": "桃園市政府（民眾陳情）",
+   "enforce_date": "2026/08/03",
+   "law_ref": "化粧品衛生安全管理法第10條第1項"
+  }
+ ],
+ "phrases": [
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "啟動豐盈動力",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "幫助髮絲健康生長",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "高效維持健康的秀髮生長週期",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "滋養生長核心，喚醒髮量潛力",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "打造秀髮豐盈孵化器",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "解鎖秀髮倍速豐盈的核心密碼",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "抵禦氧化壓力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "釋放髮量潛力",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "把握時間，每個毛囊只有約25次生長機會",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "頭皮毛囊只有約25次生長機會",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "秀髮倍速豐盈",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "滋養髮絲生長核心",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 1,
+   "phrase": "秀髮增量打氣機",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "小細毛激增",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "專業皮膚科醫師認證",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "根源鞏固",
+   "category": "防脫髮/育髮",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "黑科技神奇植物幹細胞 強大的抗氧化功效有效對抗頭皮衰老 維持毛囊內活性細胞平衡",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "每天三分鐘 喚醒沉睡毛囊",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "提升毛乳頭細胞活性",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "從芯調理 打造豐厚髮量鐵三角 重整毛髮生長週期 給予髮絲完美密度",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "毛球不再提早休止",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "強化維持毛髮細胞活性 煥活新生豐沛髮量 解鎖蓬鬆濃密關鍵",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "維持細胞活性 減輕毛囊負擔",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "82.7%髮根更加強健穩固 78.7%密度增加蓬鬆豐厚",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "密髮生機 不只抗斷更加密 輕鬆養出強韌健康髮",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "毛球萎縮提早衰退",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "髮量密碼",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "蘋果植物幹細胞有效對抗毛髮老化速度 提升並延長毛球生長期",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "減少自由基提升SOD活性",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "促進I,III型膠原蛋白",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "強化和鞏固脆弱毛髮結構",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "調節毛囊再生的Wnt通路輸送 增加生長期毛髮密度和數量",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "預防毛囊和毛髮提早衰老",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "幫助降低雄性激素落髮問題 煥髮賦能活性生髮肽",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "激活組織修復基因表達",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "協助真皮毛囊內毛髮固定",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "密度激增擋不住",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "髮絲濃密度+11.9% 生長期的毛囊密度+17.1% 生長期/休止期的毛囊比例+117.7",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 2,
+   "phrase": "生長期的頭髮密度",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "連妹妹味都能消除的",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "私密處的有害菌",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "消滅99%的私密處有害菌",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "連反覆的陰道炎私密處感染",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "私密處異味大",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "陰道炎",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "陰道內益生菌的平衡",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "塗抹式私密益生菌凝膠",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "調節私密菌叢平衡",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "降低發炎的機率",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "益生菌就能直接作用在陰道",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "私密處那邊有點悶悶癢癢的",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "私密處發炎一再復發",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "陰道內的壞菌",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "好菌流失壞菌增生",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "癢到不行等陰道炎症狀",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "針對陰道炎",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "消滅高達99.9%的念珠菌",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "搔癢分泌物這些問題",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "陰莖增大按摩霜",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "有助於提升陰莖的血流量喔",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "血流量提升的同時也會對陰莖海綿體造成細微的損傷在修復陰莖海棉體損傷的過程中如同肌肉變大的原理陰莖海綿體也會隨之變大",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 3,
+   "phrase": "使用自信無限王子霜後皮膚微細血流量增加150%",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "積雪草外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "退黑去黃霸主",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "縮小出油型大毛孔",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "修護泛紅不適",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "不泛紅",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "痘疤斑點困擾區域",
+   "category": "美白/淡斑",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "退黑去黃",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "積雪草晶球外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "黑色素沉積",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "積雪草微泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "幹細胞萃取",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "傳明酸：幫助淡化斑點",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "海茴香晶球外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 4,
+   "phrase": "晶球外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "全面激活膠原力",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "結合再生醫學理論",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "從根源解決老化狀況，代謝老廢肌因，並提升肌因自我再生力及修護力，全面啟動肌因再生，賦活肌膚年輕狀態",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "強效抗氧化力，協同膠原蛋白第一型、第四型作用力，深層修護肌底結構，點.線.面撐起臉部核心",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "再生醫學",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "提升肌膚自我修護力，從根源解決肌膚老化問題",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "健康肌因再生",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "促使肌因天然修護力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "偕同膠原蛋白作用力",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "實測使用14天肌齡年輕9歲",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "提升肌膚自我再生力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "跟草莓鼻說 Bye Bye",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 5,
+   "phrase": "一滴緊緻毛孔",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "痘疤",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "痘疤瑕疵",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "痘痘瑕疵",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "肌膚屏障+158%",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "重建皮脂膜",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "抗氧化，平衡微生物菌落",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "肌膚抓得癢癢紅紅的時候都擦B5，很快就不癢了",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "淡痘疤效果超明顯",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "小破皮、蚊蟲叮咬，一擦見效",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "修護93.04%氧化損傷",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "過量自由基堆積導致氧化傷害",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "鬆弛下垂",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "斑點",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "臨床實證肌膚8倍抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "15%維他命C 高效抗氧化",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "強化膠原蛋白協同作用",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "抗氧化功效",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "斑點-41%",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "拉提",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "縮短恢復期",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "增加膠原蛋白協同作用",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "抗氧",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "想逆轉肌膚氧化&糖化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 6,
+   "phrase": "抗糖",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "改善痘印",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "潛在副作用區域",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "降低過敏風險並確保安全性",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "減緩肌膚刺激、泛紅",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "泛紅由外部刺激引起，非醫療狀況",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "改善痘印與斑點",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "提升肌膚保濕度+91%",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "改善肌膚屏障功能+56%",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "減少經皮水分流失-29%",
+   "category": "數據宣稱",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "抗發炎",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "推薦牙齦脆弱，口腔容易發炎的人使用",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 7,
+   "phrase": "有抗牙齦發炎",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "新的發光是系統重建",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "從源頭阻斷黯黑",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "從源頭防止黑色素形成",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "從源頭阻斷暗沉，減少因糖化產生的蠟黃肌精準提亮熬夜肌",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "為肌膚罩上一層隱形防護罩吸收破壞性光線",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "受內包粉刺",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "修護光老化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "微電流",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "微電流導入",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 8,
+   "phrase": "能均勻釋放微電流與熱效應",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "脫屑",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "泛紅",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "30秒瞬效修護",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "為乾裂、脫皮、泛紅",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "抗氧",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "舒緩蚊蟲叮咬",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "外在刺激後的不適",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "脫皮、局部不適或有非開放性的輕微傷口時可即時修護",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "局部脫皮或換季不適",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "面對換季乾癢、泛紅感或蚊蟲叮咬後的不適",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "外在刺激後的局部不適",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "脫皮或局部不適",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "強化代謝",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "火燄樹萃取：具抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "鎮靜等多重肌膚調理效果",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "用途：鎮定消炎",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 9,
+   "phrase": "抗痘",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "敏感肌、痘痘肌",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "低敏",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "敏感肌及痘痘肌",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "敏感肌＆敏癢肌",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "長期使用可減少突發性敏感",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "痘痘肌",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "緩解冒痘",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "適合以下膚質:敏弱肌、敏感肌、類固醇反彈、酒糟肌、乾燥肌",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "迅速紓緩敏感痕癢、泛紅發熱",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "改善新生暗瘡、暗粒、石頭瘡",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "淡化色素沉澱和暗瘡印",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "改善面部敏感及暗瘡問題",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "直接對付受損皮膚及發炎因子",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "全方位照顧暗瘡肌、濕疹肌、敏感肌、口罩肌",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "改善敏感肌及暗瘡肌常見問題，紓緩泛紅、發熱、痕癢",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 10,
+   "phrase": "使紅腫發炎的皮膚不再容易受外界刺激而變得痕癢",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "髮際線對比圖",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "以前的我，洗頭後頭髮越調越多，髮際線也越來越高，甚至還有鬼剃頭的禿頭傾向",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "掉髮真的明顯變少，髮量變多，髮際線不明顯",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "台灣養髮權威醫師",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "這是用了半年的髮樂蓬效果，髮際線少了，曾經很害怕的旁分禿頭也沒了",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "減肥後掉髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "產後髮量減少",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "吹頭髮總是掉滿地每天有黏不完的落髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "產後媽媽頭髮把把掉像化療一樣",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "產後落髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "壓力大鬼剃頭",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "髮際線空洞",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "髮量稀疏",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "以後不用霧髮際線了",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "掉髮明顯減少",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "針對落髮嚴重",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "嚴重紅腫發炎頭皮都適用",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "由根本改善頭皮和頭髮各種疑難雜症",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "養髮權威醫師沈OO",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "4週有效減少脫髮-54%",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "8週有效減少脫髮-71%",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "九成以上的人4週就有新生毛髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "皮膚科醫生",
+   "category": "醫療器材混淆",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 11,
+   "phrase": "養髮效果人體實驗認證背書",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮量新生",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮縫變寬",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "頭頂分線明顯髮量變少",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮量稀疏",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "掉髮量增加髮絲變弱變細",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮際線退後",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "額角變寬輪廓線條改變",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "頭皮搔癢",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "女性掉髮年齡分布",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "40-50歲女性掉髮困擾比例最高",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "比較禿的有長細毛，頭髮分線也沒那麼明顯",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "用了第三瓶後開始炸出小細毛",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "有長出一些細毛出來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "有持續長毛出來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "掉髮狀況改善非常非常多",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮際邊長出細髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "比較禿的有長細毛",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮量增多",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "擦了三瓶後真的有長出細毛",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "有成效，會長出細毛",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "真的頭髮又長出來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "改善脆弱髮根",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "預防落髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "鞏固髮根結構減少落髮困擾",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "幫助頭皮抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "讓頭皮回歸健康循環週期促進養髮效果",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "促進頭皮毛囊活絡改善毛髮生長",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "+200%毛髮生長速度",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮量UP",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮量明顯提升",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "產後髮量稀疏改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "產後掉髮減少，髮量慢慢回來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮縫明顯改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "分線變窄，頭頂更蓬鬆",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "光滑的頭皮髮量增加",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮量茂密，髮量感提升",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "掉髮減少",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "頭頂稀疏改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮量增加",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "M字額改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 12,
+   "phrase": "髮際線更飽滿",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "斷黑",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "阻斷暗沉",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "雙外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "雙管齊下擊退烈日暗沉，全面啟動肌膚的亮白防禦機制",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "深層修護因曝曬而乾燥受損的肌膚",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "塗抹式逆齡童妍針",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "免飛韓麗珠蘭保養",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "1000億顆雙外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "免飛韓的水光肌，解決我的暗沉問題",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "牛奶外泌體 1000億亮白傳導",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "萊茵山茶花泌體 1369密集修護",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "產後體質改變，皮膚變得很敏感，只要換季就容易泛紅脫皮",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "術後泛紅敏感",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "敏感不適",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 13,
+   "phrase": "拉提",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "抵抗力UP",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "緊緻力UP",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "在親密過程中感覺比平常更敏感，男友都說彷彿像是進入棉花糖的隧道裡完全被包覆住的驚喜感受",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "男友一直問說：今天特別的緊",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "還一度懷疑我去打了陰道緊緻雷射",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "緊實由內而外．澎彈有感",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "緊緻",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "PH3.6穩定私密酸鹼平衡",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "增進親密接觸感受",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "術後保養重現少女感",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "術後保養使用",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "加強緊實",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 9,
+   "case_no": 14,
+   "phrase": "維持水嫩緊實感",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "專利黃金抗氧參數",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "有效減少48%氧化壓力對肌膚造成的潛在傷害",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "激活8倍的抗氧修復力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "強化激發出8倍的抗氧化效果",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "黃金抗氧參數",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "高效的抗氧化成分",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "高效抗氧化",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "-41%斑點暗沉",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "8倍*的抗氧修復力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "抗氧化精華",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "有助於強化8倍抗氧修復力，甚至減少高達48%氧化壓力對肌膚造成的潛在傷害",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 1,
+   "phrase": "植物性卓越抗氧",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "刷菌煥膚",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "刷入好菌，刷出壞菌",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "有害菌多（金黃色葡萄球菌、 痤瘡桿菌等",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "美肌菌外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "澎彈度+15%",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "修護力+50%",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "2,000 億外泌體高濃度",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 2,
+   "phrase": "2 仟億韓國專利美肌菌外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "三重喚黑因子",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "億萬級雙植物外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "全面賦活黑髮動能",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "喚黑",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "維持黑逆轉白",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "5倍激活黑耀力",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "2.4倍傳導逆轉白",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "黑髮生機",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "添加億萬級雙植物外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "昆布外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "何首烏外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "水解酵母蛋白增長效果優於Minoxidil",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "對抗UV和外界環境損傷，抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "減少頭皮屑、改善頭皮發炎",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "白髮 灰白髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 3,
+   "phrase": "頭皮屑困擾",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "1筆勾銷眼周細紋",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "具強效抗氧化力，協同膠原蛋白第一型、第四型作用力，深層修護基底結構，點線面提升",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "1筆勾銷眼周乾紋",
+   "category": "誇大功效",
+   "risk": 2
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "改善黑眼圈",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "提升肌膚自我修護力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "健康肌因再生",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "促使肌因天然修護力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "偕同膠原蛋白作用力再生年輕",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "改善浮腫",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "14天年輕雙眼超有感",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "緊緻眼周73%",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "眼周肌膚更年輕82%",
+   "category": "誇大功效",
+   "risk": 2
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "撫平眼周細紋28.6%",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "提亮眼周73%",
+   "category": "誇大功效",
+   "risk": 2
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "改善浮腫85%",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "實測使用14天肌齡年輕9歲！",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 4,
+   "phrase": "眼下皺紋減少",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "跟身體細紋&橘皮說BYE BYE~~",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "撫平受損",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "皮膚開始鬆弛",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "肉毒桿菌注射",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "使用於肌膚鬆弛的部位，能有效提升彈力+豐盈感",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "法令紋+臉頰凹陷",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "使用1%的濃度能使脂肪細胞增加641%",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "使用1%的濃度能使脂肪細胞體積積增加22倍",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "防止皮膚黑色素沉澱",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 5,
+   "phrase": "對塗抹式肉毒產品感興趣的人",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "蘋果肌+20%",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "法令紋-22%",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "無針微整",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "注入式特殊美容",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "蘋果肌體積+20%",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "中庭變短",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "刺激膠原增生",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "深入真皮層",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "真皮層",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "實證穿透至真皮層",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "能刺激膠原增生",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "實證使用澎澎瓶後，蘋果肌體積+20%，視覺中庭縮短",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "實證效果等於針劑醫美",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "直達真皮層，直接作為膠原原料!",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "淚溝-16%",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "蘋果肌體積增加",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 6,
+   "phrase": "中庭澎潤",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "凹的地方，我們法令紋是凹的，你就這樣補",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "補膠原",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "就像AI一樣，哪裡凹，哪裡補膠原，哪裡支撐",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "眼睛膠原蛋白流失",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "補充膠原蛋白",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "補充支撐撫平",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "你的凹陷、黑眼圈、淚溝、法令紋就在補充膠原蛋白",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "你去打熊貓針",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "你去打膠原蛋白針",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "所以你的皮膚會膨、蘋果肌會拉提、法令紋會變淡",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "眼袋會看不到，就是我們的三種膠原補起來",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "就這樣補，我把膠原都補起來了",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "不是在化妝，你是在補膠原",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "凹陷的地方幫你補充膠原",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 7,
+   "phrase": "越擦皮膚越澎潤，越擦膠原蛋白越幫你支撐到那些細紋、淚溝、法令紋、鬆弛全都幫你補充",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "直接免醫美",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "不用打針，直接擦就有效",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "免動刀",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "百億濃泌載體",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "最新醫美技術",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "免動刀免侵入，居家就來做醫美課程",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "百億級馬齒莧植泌素",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "可快速滲透肌膚作用",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "EGF表皮生長因子",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "阻抗色素斑",
+   "category": "美白/淡斑",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "表皮生長因子再生因子",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "幫我們再生",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "你一抹同時擁有四大醫美課程",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "表皮修復再生課程",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "普拉斯鏈改善因老化產生的肌膚塌陷與鬆弛",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "SGS實測90%細紋明顯淡化",
+   "category": "數據宣稱",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "99%膠原彈力提升",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "『外泌體(Exosome)』，來自於細胞分泌的脂雙層囊泡外泌體，是大小介於30-200奈米之間的脂溶性物質。內部含有多種的活性物質:蛋白質、核酸、脂質和多種生長因子(growth factors)等。在細胞間傳遞信號、刺激膠原蛋白生成，以調控受損細胞再生與發炎反應，有良好的修復效果",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "AMPM 合作韓國醫美技術研發的馬齒莧在世界各地的傳統醫藥中",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "有修復神草的美稱",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "醫美領域已經廣泛使用",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "乾紅癢紋黑，通通退下",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "用了老牛的產品連醫美都不用作了",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "百億級濾泡",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "300億的外泌素在裡面喔",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "皮膚皺紋減少",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "具有減少皮膚皺紋的功效表現",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "這裡膠原蛋白斷裂了",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "就像天然打膠原蛋白針",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "減少皮膚皺紋度達6.8%",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "增加膠原蛋白",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 8,
+   "phrase": "增加膠原蛋白參考值達13.2%",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "其實我們眼周很多循環不好，要用冰鎮感它把那一些多餘的廢水推出去",
+   "category": "誇大功效",
+   "risk": 2
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "等於是經過每一個穴道",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "從你上眼皮的拋，再到下眼袋的腫，全部慢慢幫你排掉",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "立刻腫的人讓你消，有紋路的讓你提",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "1小時膨潤有感、3天淡化細紋、7天緊緻拉提、1個月眼周亮、緊、平",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "全部都是拉提",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "小細紋真的不見了",
+   "category": "誇大功效",
+   "risk": 2
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "左邊的黃媽媽真的比較有80歲的那種滄桑、下垂",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "整個地方的眼袋下垂很大",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "八十歲的黃媽媽，用了一個月，眼袋沒有了",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "嘴巴的法令紋看不出來",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "下垂的部分都緊實上去",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "效果保證百分之百",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 9,
+   "phrase": "下眼袋有多腫，它整個就是前一天我們吃東西，沒辦法把它排出去",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "你可以這樣刮，這樣刮痧",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "把氣結刮掉",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "NMN可以調整肌膚的肌底",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "NMN這個東西它其實對於你的皮膚它可以起到抗發炎的作用，也可以調整你的細胞的一個活性",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "我們在門診打玻尿酸打雷射",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "只能夠微調你局部的狀況，真的要改善是從肌底，讓細胞去活化",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "修復你那些受損的皮膚",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "嚴重大小臉",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "大小臉非常嚴重",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "蘋果肌上來啦",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "蘋果肌會掉下來",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "氣結沒有鬆開嘛",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "你看兩邊的蘋果肌",
+   "category": "手術效果",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 10,
+   "phrase": "欸拉提了欸",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "phrase": "比較深的痘印",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "phrase": "悶痘",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "phrase": "從此不怕長痘痘",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "phrase": "變得更光滑細緻且完全沒有痘痘",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "phrase": "可以淡化紅黑痘印",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "phrase": "改善悶痘",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 11,
+   "phrase": "那種悶痘",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "實際掉髮量減少69%",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "經臨床驗證有效防脫髮",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "100%臨床受試者證實，明顯有感的改善效果",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "守護每一根珍貴的毛髮避免持續掉落",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "防脫髮症狀功能性+五大臨床試驗證實效果",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "守護脫髮頭皮精華",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "防脫髮",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "頭髮稀疏有感?請連續使用4週看看",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "掉髮症狀仍未改善的人",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "洗髮後掉髮量增加的人",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "防脫髮的功能性頭皮精華",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "臨床驗證明確改善效果",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "僅使用4週掉髮量改善69%",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "原本一次掉落50根頭髮，減少到只剩15根",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "使用4週後掉髮量明顯改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "從掉髮症狀的根本原因著手研究",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "打造不易掉落且濃密秀髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "頭皮溫度約降低6度",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "頭皮泛紅改善37.36%",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "生物素有助於毛髮生成",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "角蛋白有助於毛髮生長",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "有掉髮困擾的人皆可使用",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "掉髮問題",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "持續掉落的頭髮",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "100%臨床受試者證實明顯有感的改善效果!",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "僅使用2 週即證實可改善掉髮症狀",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "掉髮改善74.15%",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "掉髮根本護理epais解決方案",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "從髮根開始強化的掉髮根本護理",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "持續使用後，頭頂和M字額頭好像慢慢長出細髮，整體髮量看起來也比較有蓬度",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "感覺稀疏的地方漸漸填補起來了!",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "如果正在為逐漸稀疏的頭頂感到困擾，不妨先使用4週看看!",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "掉髮量減少",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "經臨床驗證的掉髮核心原因護理",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "防脫髮的關鍵",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "頭皮毛孔專用外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "何首烏外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 12,
+   "phrase": "含何首烏外泌體專利成分",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "鎖定3大基因標記",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "重啟髮際線生機",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "頭皮覆蓋率",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "別讓失衡的髮際線，成為視覺年齡的破口!",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "越過表象的斷落，從根源逆轉『退後』的命運",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "未經處理前缺乏活性細胞訊號",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "調理後成功觸發生長指令，細胞開始活躍",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "遺傳性落髮[基因科技]重拾超“額”的髮際線，找回臉部黃金比例的權利",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "每次療程髮際線+2.4mm",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "阻斷導致落髮的3個基因標記",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "喚醒休眠毛囊，重啟生長開關",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 13,
+   "phrase": "攔截落髮訊號，大幅提升毛囊存活率",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "通過人體測試實驗認證",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "掉髮量改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "幫助緩解掉髮問題之功能性產品",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "緩解頭皮問題功能性",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "終結掉髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "預防頭皮問題",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "感覺頭皮角質好像有變少！之前還在為頭皮癢癢的問題感到困擾，現在頭皮變清爽以後，搔癢問題也跟著消失",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "頭髮生長週期",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "若頭髮在生長期階段缺乏營養可能導致後續出現頭皮問題及掉髮問題",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "把握頭髮生長期階段的營養補充真的十分重要!!!",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "維護秀髮健康的黃金時期就在頭髮生長期",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "減少頭皮皮屑及緩解頭皮搔癢",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "舒緩掉髮成分",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "韓國食藥署認證舒緩頭皮問題 4大成分",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "可有效舒緩掉髮現象",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "舒緩掉髮現象功能性產品",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "經人體測試認證掉髮量減少78.69% 使用Dr.MoriN養髮液4週後，從平均掉髮13根變成只掉1根",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "頭皮及髮量改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "頭皮屑量|頭皮搔癢程度|頭皮髮量",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "細軟髮終結者",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 10,
+   "case_no": 14,
+   "phrase": "頭髮髮量改善功效",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "針對敏弱、稀疏、落髮頭皮加強保養",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "針對落髮、髮量稀疏",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "你的落髮量正常嗎？",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "近4成國人有掉髮問題，其中6成在30歲之前就開始掉髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "每日落髮量大於100根，則有異常落髮情形",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "若發覺排水口髮量變多、髮線往後、皮易敏感出油、頭皮越來越明顯，即應特別注意是否有異常落髮情形",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "這些習慣會影響頭皮的血液循環",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "毛囊阻塞及萎縮，最後導致「落髮」",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "落髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "頭髮長好慢？",
+   "category": "防脫髮/育髮",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "平衡肌膚微生態",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "打造豐盈育髮的健康頭皮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "調理頭皮微生態",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "避免乾燥形成的易落髮頭皮環境",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "提升萌髮力",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "髮際線及髮量較稀疏的部位",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "目前用了精華液三次 掉髮狀況有些許改善的感覺",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "洗完頭有感覺不會那麼容易掉髮了，然後也有長出頭髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "結果真的掉髮有變少",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "使用幾次後，落髮的情形有明顯改善",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "掉髮真的減少很多",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "感覺細毛有長出來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 1,
+   "phrase": "只使用Moonlight豐盈生機毛囊精華液就可以改善落髮問題嗎？",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "淡化斑點90.5%",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "針對有斑點問題困擾者",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "28000根藻針",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "免打針，在家也能開啟水光SHOT",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "水光SHOT針有感",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "藻針",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "NAD外泌體精華",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "NAD+就是肌膚的發電站",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "肌齡指數減少13歲",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "精準填充",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "45000根微晶藻針科技",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "長藻針",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "短藻針",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "無創雙針‧開啟大量吸收通道",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "無痛藍水光",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "含28000根長藻針",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 2,
+   "phrase": "藻針系統全面升級！不僅『長藻針』數量增加至4萬多根，更額外添加約3000根『短藻針』",
+   "category": "醫療器材混淆",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "長效控油淨化痘源",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "深層修護痘印",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "快速退紅",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "修護泛紅",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "撫平痘肌",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "修護痘肌+14.9%",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "速退紅·消痘不留印",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "比藥用A酸更有效",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "有害菌多(金黃色葡萄球菌、痤瘡桿菌等)",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "3倍撫平痘痘",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "加速痘痘粉刺清除",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "撫平痘痘",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "益生菌外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "修護痘印",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "92%美肌菌外泌體",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "刷菌煥膚",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "美肌菌外泌體",
+   "category": "細胞/基因",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "實測3天痘痘消失",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "抗痤瘡丙酸桿菌〉99.9%",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "抗菌",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "髮量感爆澎",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "控油抗菌",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "3週填補髮縫",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "濃密增厚髮絲",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "洗走壞菌",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "養出好菌",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "有效抑制三大菌種",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "金黃色葡萄球菌、皮屑芽孢菌、痤瘡丙酸桿菌",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "抑制頭皮壞菌〉99.9",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 3,
+   "phrase": "洗出濃密髮量",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "再生",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "富含『矽醇甦活複合DNA』",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "全新獨家DNA成分『矽醇甦活複合DNA』",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "高聚合分子DNA",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "煥活肌膚細胞，完成再生",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "微脂囊RNA",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "瑞士蘋果幹細胞：刺激細胞增強活性",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "富含強大的DNA",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "一種對抗落髮和刺激生長",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "刺激頭髮生長，使髮絲更濃密",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "髮絲更濃密",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "促進頭髮生長 減少落髮 加強髮根",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "有助於維持和激活皮膚重要功能。刺激髮絲生長並減少脫髮",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "加強毛囊對頭皮的穩固。延長生長期並延緩脫髮",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "活髮再生",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "細胞再生",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "醫美術後、曬傷後使用",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "快速改善肌膚各種不穩定狀況",
+   "category": "療效宣稱",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "拉提",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "醫療級",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "DNA粹取",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "有效促進蛋白聚醣生成，抑制彈力蛋白酶",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 4,
+   "phrase": "啟動細胞活力反應",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "新長出來的頭髮超級毛",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "頭髮長回來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "長出來的頭髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "長了不少新髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "額頭髮際線的部分長了很多，新長出來的頭髮粗細都有",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "明顯感受落髮變少，先生某天和我說覺得我頭髮變多了",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "肉眼可見的生髮量",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "長了超多小頭髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "禿的地方真的有在長",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "一直以來都是髮際線禿 毛毛一直都長不出來、很稀疏，看到這麼多人跟我有一樣的困擾終於找到心心念念的解藥",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "髮際線也慢慢長回來",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "產後落髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "分線髮縫其實很好養回來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "分線的空洞真的改善好多",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "生髮產品或是生髮的油",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "生髮油",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "小細毛有越來越多髮縫有變細",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "細毛已經長很多",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "小雜毛全部長出來了",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "期待後續的生髮效果",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "很明顯長頭髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "紅腫的問題少很多",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "生髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "改善過敏",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "髮縫越來越寬",
+   "category": "防脫髮/育髮",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "掉髮量明顯減少",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "髮縫真的被新長出的頭髮填補了",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "中間的髮縫明顯密合了",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "真的長細縫髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "不正常落髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "過敏的頭髮也不會容易刺癢",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "我頭髮長出來",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 5,
+   "phrase": "長出baby毛髮",
+   "category": "防脫髮/育髮",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "長效控油淨化痘源",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "深層修護痘印",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "快速退紅",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "零『痘』",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "3天修護痘肌",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "15倍淨化痘粉",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "最高戰痘力",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "速退紅·消痘不留印",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "刷菌煥膚",
+   "category": "誇大功效",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "刷入好菌 刷出壞菌",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "比藥用A酸更有效",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "有害菌多(金黃色葡萄球菌、痤瘡桿菌等)",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "戰『痘』有底氣",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 6,
+   "phrase": "特別推薦有痘痘、粉刺",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "我臉頰直接爆痘",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "痘印一個接一個連遮瑕都蓋不住",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "原本那顆大痘留下來的痘印",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "很容易留痘印的人",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "抗斑抗光老化",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "痘印斑點一直困擾你",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "最有效淡斑成分7天見證淡斑",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "痘痘一個接著一個長",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "留了一堆痘印",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "你們看我這邊原本有個巨痘",
+   "category": "療效宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "痘印是不是淡了很多",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "熬夜爆痘的痘印",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 7,
+   "phrase": "也明顯變淡了",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "抗痘",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "蜂毒胜肽萃取：被視為天然抗生素，具有抗痘作用",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "促進組織再生，具有抗菌消炎作用，助於傷口修護、皮膚再生",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "有效改善皮脂分泌過剩造成的痘痘現象",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "積雪草：治療皮膚濕疹的重要草藥。經實驗證實，能刺激纖維母細胞作用，可以增加膠原蛋白的新生",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "甘草：可以緩解各種皮膚發炎和過敏。其水解後更能抑制金黃色葡萄球菌、並有修復作用，甚至能抑制酪氨酸酶活性、清除氧自由基",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "洋甘菊：具有抗氧化、抗發炎等多重效果",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "綠茶：可以有效清除自由基",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "虎杖根：對多種皮膚病有治療和預防作用。能減少黑色素",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "黃芩：淨痘消炎，清熱解毒、抗敏舒緩，改善皮膚泛紅搔癢及痘痘紅腫狀態，同時具有抗氧化",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "調節肌膚保水代謝的自癒力",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "玻尿酸：增加皮膚結締組織中內源性玻尿酸的含量，並與皮膚中的膠原蛋白結合，具1000倍吸水力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "提高膠原蛋白活力",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "仙人掌萃取：具有抗氧化的功能",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "金盞花萃取：調理敏感性膚質",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "除皺鎮靜等功效",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "能調理敏感性膚質，具有舒緩、消腫、抗菌消炎等功效，亦具有優異抗氧化能力，能抵禦游離自由基在體內造成的細胞傷害能促進細胞再生",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "維他命B5：有消炎功效，促進生長",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "麥蘆卡蜂蜜：能促進組織再生，具有抗菌消炎作用，助於傷口修護、皮膚再生",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "抗敏",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "袪痘調理肌膚免疫力的功效極佳。蜂毒被譽為『天然肉毒桿菌』，用來『欺騙』肌膚，讓肌膚以為被含有蜂毒肽的蜜蜂叮了，使其召集血液流向蜂毒作用的區域，促進該區域膠原蛋白和彈性蛋白新生，進而增加皮膚彈性和抗紫外線傷害的能力",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "能促進組織再生",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "並且具有非常強的抗菌消炎功效",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "它可以輕鬆在抗菌治療的同時形成一道保護屏障，抵禦各種感染",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "蜂蜜：具有強效消炎作用，有助於舒緩發炎皮膚",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "胺基酸：有助於皮膚細胞新生",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "甲基乙二醛：抗菌劑，可幫助調節易長痤瘡的皮膚",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "糖：有助於減少皺紋",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "對痤瘡丙酸桿菌、抗藥性痤瘡丙酸桿菌、表皮葡萄球菌、皆有抗菌效果",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "在組織新生扮演重要角色",
+   "category": "細胞/基因",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "抑制細菌生長",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "免疫調節特性促進傷口癒合和組織再生",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "調節皮膚微生物生長打擊壞菌增加好菌",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 8,
+   "phrase": "治敏",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "不需做貴鬆鬆的醫美又挨皮肉痛",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "深層頸紋",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "醫美手術",
+   "category": "手術效果",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "醫美成分",
+   "category": "醫療器材混淆",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "經過人體適用試驗證實能改善頸紋數",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "皺紋長度改善高達65.3%",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "皺紋數量改善 57.1%",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "皺紋深度改善46.6%",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "皺紋面積改善26.4%",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "僅使用一次皺紋深度改善高達47%",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "僅使用一次皺紋面積改善高達26%",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 9,
+   "phrase": "深層紋路再次生成",
+   "category": "誇大功效",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "減少黑色素堆積",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "超抗氧",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "淡化已生成斑點",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "精準淨斑",
+   "category": "美白/淡斑",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "淡斑",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "淡化多餘黑色素與老化斑點",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "淡化肌底黑色素生長",
+   "category": "數據宣稱",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "已生成斑點",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "臨床實證煥白效果",
+   "category": "醫療器材混淆",
+   "risk": 3
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "+100%改善斑點數量+93.7%有感改善淺色暗沉+90.6%有感改善深色暗沉",
+   "category": "美白/淡斑",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "各年齡層適用的精準斑點修護",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "100%明顯改善斑點",
+   "category": "美白/淡斑",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "93.7%*明顯改善淺色暗沉",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "90.6%*明顯改善深色暗沉",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "100%**明顯改善深層斑點(超過5年的斑點)",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "90.0%**明顯改善手部斑點",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "精準改善可見瑕疵 84.3%*明顯改善痘斑",
+   "category": "數據宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "90.6%*明顯改善嘴角暗沉",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "淡斑效果不只當下可見*更能被肌膚記住",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "深色斑點",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "淺色斑點",
+   "category": "美白/淡斑",
+   "risk": 2
+  },
+  {
+   "month": 11,
+   "case_no": 10,
+   "phrase": "淡斑效果更加快速",
+   "category": "美白/淡斑",
+   "risk": 4
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "phrase": "舒緩敏感",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "phrase": "自古以來老虎為治愈傷口而打滾的草",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "phrase": "幫助快速鎮定因各種刺激變得敏感的肌膚",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "phrase": "舒緩敏感肌膚",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "phrase": "因各種外部刺激導致皮膚敏感者",
+   "category": "誇大功效",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "phrase": "想要舒緩瘙癢，紅腫護理者",
+   "category": "療效宣稱",
+   "risk": 5
+  },
+  {
+   "month": 11,
+   "case_no": 11,
+   "phrase": "迅速舒緩因外部刺激受損的敏感肌膚",
+   "category": "誇大功效",
+   "risk": 5
+  }
+ ],
+ "keywords": {
+  "啟動豐盈動力": "豐盈動力",
+  "高效維持健康的秀髮生長週期": "秀髮生長週期",
+  "打造秀髮豐盈孵化器": "豐盈孵化器",
+  "解鎖秀髮倍速豐盈的核心密碼": "倍速豐盈",
+  "秀髮倍速豐盈": "倍速豐盈",
+  "秀髮增量打氣機": "秀髮增量",
+  "小細毛激增": "小細毛激增",
+  "根源鞏固": "根源鞏固",
+  "毛球不再提早休止": "毛球不再提早休止",
+  "82.7%髮根更加強健穩固 78.7%密度增加蓬鬆豐厚": "髮根更加強健穩固",
+  "密髮生機 不只抗斷更加密 輕鬆養出強韌健康髮": "密髮生機",
+  "毛球萎縮提早衰退": "毛球萎縮",
+  "髮量密碼": "髮量密碼",
+  "強化和鞏固脆弱毛髮結構": "鞏固脆弱毛髮結構",
+  "密度激增擋不住": "密度激增",
+  "生長期的頭髮密度": "生長期的頭髮",
+  "連妹妹味都能消除的": "妹妹味",
+  "私密處的有害菌": "私密處的有害菌",
+  "消滅99%的私密處有害菌": "私密處有害菌",
+  "陰道內益生菌的平衡": "陰道內",
+  "塗抹式私密益生菌凝膠": "私密益生菌凝膠",
+  "益生菌就能直接作用在陰道": "作用在陰道",
+  "陰道內的壞菌": "陰道內",
+  "好菌流失壞菌增生": "壞菌增生",
+  "有助於提升陰莖的血流量喔": "陰莖",
+  "血流量提升的同時也會對陰莖海綿體造成細微的損傷在修復陰莖海棉體損傷的過程中如同肌肉變大的原理陰莖海綿體也會隨之變大": "陰莖",
+  "使用自信無限王子霜後皮膚微細血流量增加150%": "血流量增加",
+  "退黑去黃霸主": "退黑去黃",
+  "縮小出油型大毛孔": "縮小出油型大毛孔",
+  "退黑去黃": "退黑去黃",
+  "跟草莓鼻說 Bye Bye": "跟草莓鼻說",
+  "肌膚屏障+158%": "肌膚屏障+",
+  "肌膚抓得癢癢紅紅的時候都擦B5，很快就不癢了": "很快就不癢了",
+  "縮短恢復期": "縮短恢復期",
+  "抗糖": "抗糖",
+  "改善肌膚屏障功能+56%": "改善肌膚屏障功能",
+  "減少經皮水分流失-29%": "經皮水分流失",
+  "從源頭阻斷黯黑": "源頭阻斷",
+  "從源頭阻斷暗沉，減少因糖化產生的蠟黃肌精準提亮熬夜肌": "源頭阻斷",
+  "為肌膚罩上一層隱形防護罩吸收破壞性光線": "吸收破壞性光線",
+  "外在刺激後的不適": "外在刺激後的不適",
+  "外在刺激後的局部不適": "外在刺激後的局部不適",
+  "緩解冒痘": "緩解冒痘",
+  "壓力大鬼剃頭": "鬼剃頭",
+  "由根本改善頭皮和頭髮各種疑難雜症": "疑難雜症",
+  "九成以上的人4週就有新生毛髮": "新生毛髮",
+  "髮量新生": "髮量新生",
+  "髮縫變寬": "髮縫變寬",
+  "頭頂分線明顯髮量變少": "髮量變少",
+  "比較禿的有長細毛，頭髮分線也沒那麼明顯": "長細毛",
+  "用了第三瓶後開始炸出小細毛": "炸出小細毛",
+  "有長出一些細毛出來": "長出一些細毛",
+  "有持續長毛出來": "持續長毛",
+  "比較禿的有長細毛": "長細毛",
+  "髮量增多": "髮量增多",
+  "擦了三瓶後真的有長出細毛": "長出細毛",
+  "有成效，會長出細毛": "長出細毛",
+  "真的頭髮又長出來": "頭髮又長出來",
+  "改善脆弱髮根": "改善脆弱髮根",
+  "髮量UP": "髮量UP",
+  "髮量明顯提升": "髮量明顯提升",
+  "髮縫明顯改善": "髮縫明顯改善",
+  "分線變窄，頭頂更蓬鬆": "分線變窄",
+  "光滑的頭皮髮量增加": "髮量增加",
+  "髮量茂密，髮量感提升": "髮量茂密",
+  "頭頂稀疏改善": "頭頂稀疏",
+  "髮量增加": "髮量增加",
+  "M字額改善": "M字額",
+  "斷黑": "斷黑",
+  "阻斷暗沉": "阻斷暗沉",
+  "雙管齊下擊退烈日暗沉，全面啟動肌膚的亮白防禦機制": "亮白防禦機制",
+  "塗抹式逆齡童妍針": "童妍針",
+  "免飛韓麗珠蘭保養": "麗珠蘭",
+  "免飛韓的水光肌，解決我的暗沉問題": "免飛韓",
+  "抵抗力UP": "抵抗力UP",
+  "男友一直問說：今天特別的緊": "今天特別的緊",
+  "PH3.6穩定私密酸鹼平衡": "私密酸鹼平衡",
+  "增進親密接觸感受": "增進親密接觸",
+  "刷入好菌，刷出壞菌": "刷出壞菌",
+  "澎彈度+15%": "澎彈度+",
+  "三重喚黑因子": "喚黑",
+  "全面賦活黑髮動能": "黑髮動能",
+  "喚黑": "喚黑",
+  "維持黑逆轉白": "逆轉白",
+  "5倍激活黑耀力": "黑耀力",
+  "2.4倍傳導逆轉白": "逆轉白",
+  "黑髮生機": "黑髮生機",
+  "14天年輕雙眼超有感": "天年輕雙眼",
+  "撫平受損": "撫平受損",
+  "注入式特殊美容": "注入式特殊美容",
+  "中庭變短": "中庭變短",
+  "中庭澎潤": "中庭澎潤",
+  "補膠原": "補膠原",
+  "就像AI一樣，哪裡凹，哪裡補膠原，哪裡支撐": "補膠原",
+  "補充支撐撫平": "補充支撐撫平",
+  "你去打熊貓針": "熊貓針",
+  "就這樣補，我把膠原都補起來了": "膠原都補起來",
+  "不是在化妝，你是在補膠原": "補膠原",
+  "凹陷的地方幫你補充膠原": "凹陷的地方幫你補充膠原",
+  "不用打針，直接擦就有效": "不用打針",
+  "阻抗色素斑": "阻抗色素斑",
+  "99%膠原彈力提升": "膠原彈力提升",
+  "乾紅癢紋黑，通通退下": "通通退下",
+  "具有減少皮膚皺紋的功效表現": "減少皮膚皺紋",
+  "減少皮膚皺紋度達6.8%": "減少皮膚皺紋",
+  "等於是經過每一個穴道": "穴道",
+  "立刻腫的人讓你消，有紋路的讓你提": "立刻腫的人讓你消",
+  "效果保證百分之百": "效果保證",
+  "你可以這樣刮，這樣刮痧": "刮痧",
+  "把氣結刮掉": "氣結",
+  "修復你那些受損的皮膚": "修復你那些受損的皮膚",
+  "氣結沒有鬆開嘛": "氣結",
+  "悶痘": "悶痘",
+  "改善悶痘": "悶痘",
+  "那種悶痘": "悶痘",
+  "100%臨床受試者證實，明顯有感的改善效果": "臨床受試者證實",
+  "守護每一根珍貴的毛髮避免持續掉落": "避免持續掉落",
+  "頭髮稀疏有感?請連續使用4週看看": "頭髮稀疏",
+  "臨床驗證明確改善效果": "臨床驗證明確改善",
+  "原本一次掉落50根頭髮，減少到只剩15根": "掉落50根頭髮",
+  "打造不易掉落且濃密秀髮": "不易掉落且濃密",
+  "頭皮溫度約降低6度": "頭皮溫度約降低",
+  "生物素有助於毛髮生成": "毛髮生成",
+  "持續掉落的頭髮": "持續掉落的頭髮",
+  "100%臨床受試者證實明顯有感的改善效果!": "臨床受試者證實",
+  "感覺稀疏的地方漸漸填補起來了!": "稀疏的地方漸漸填補",
+  "如果正在為逐漸稀疏的頭頂感到困擾，不妨先使用4週看看!": "逐漸稀疏的頭頂",
+  "鎖定3大基因標記": "基因標記",
+  "頭皮覆蓋率": "頭皮覆蓋率",
+  "越過表象的斷落，從根源逆轉『退後』的命運": "根源逆轉",
+  "通過人體測試實驗認證": "人體測試實驗認證",
+  "緩解頭皮問題功能性": "緩解頭皮問題",
+  "韓國食藥署認證舒緩頭皮問題 4大成分": "韓國食藥署認證",
+  "頭皮及髮量改善": "髮量改善",
+  "細軟髮終結者": "細軟髮終結者",
+  "頭髮髮量改善功效": "髮量改善",
+  "頭髮長好慢？": "頭髮長好慢",
+  "平衡肌膚微生態": "肌膚微生態",
+  "調理頭皮微生態": "頭皮微生態",
+  "免打針，在家也能開啟水光SHOT": "免打針",
+  "水光SHOT針有感": "水光SHOT",
+  "肌齡指數減少13歲": "肌齡指數減少",
+  "精準填充": "精準填充",
+  "無創雙針‧開啟大量吸收通道": "無創雙針",
+  "無痛藍水光": "無痛藍水光",
+  "撫平痘肌": "撫平痘肌",
+  "髮量感爆澎": "髮量感爆澎",
+  "濃密增厚髮絲": "增厚髮絲",
+  "洗走壞菌": "洗走壞菌",
+  "養出好菌": "養出好菌",
+  "洗出濃密髮量": "濃密髮量",
+  "富含『矽醇甦活複合DNA』": "複合DNA",
+  "全新獨家DNA成分『矽醇甦活複合DNA』": "複合DNA",
+  "高聚合分子DNA": "高聚合分子DNA",
+  "微脂囊RNA": "微脂囊RNA",
+  "富含強大的DNA": "強大的DNA",
+  "髮絲更濃密": "髮絲更濃密",
+  "快速改善肌膚各種不穩定狀況": "肌膚各種不穩定狀況",
+  "DNA粹取": "DNA粹取",
+  "有效促進蛋白聚醣生成，抑制彈力蛋白酶": "抑制彈力蛋白酶",
+  "新長出來的頭髮超級毛": "新長出來的頭髮",
+  "頭髮長回來": "頭髮長回來",
+  "長出來的頭髮": "長出來的頭髮",
+  "長了不少新髮": "長了不少新髮",
+  "長了超多小頭髮": "長了超多小頭髮",
+  "禿的地方真的有在長": "禿的地方",
+  "分線髮縫其實很好養回來": "髮縫其實很好養回來",
+  "分線的空洞真的改善好多": "分線的空洞",
+  "小細毛有越來越多髮縫有變細": "髮縫有變細",
+  "細毛已經長很多": "細毛已經長",
+  "小雜毛全部長出來了": "小雜毛全部長出來",
+  "很明顯長頭髮": "很明顯長頭髮",
+  "髮縫越來越寬": "髮縫越來越寬",
+  "髮縫真的被新長出的頭髮填補了": "新長出的頭髮",
+  "中間的髮縫明顯密合了": "髮縫明顯密合",
+  "真的長細縫髮": "長細縫髮",
+  "我頭髮長出來": "頭髮長出來",
+  "長出baby毛髮": "長出baby毛髮",
+  "零『痘』": "零『痘』",
+  "15倍淨化痘粉": "倍淨化痘",
+  "刷入好菌 刷出壞菌": "刷出壞菌",
+  "戰『痘』有底氣": "戰『痘』",
+  "我臉頰直接爆痘": "爆痘",
+  "你們看我這邊原本有個巨痘": "巨痘",
+  "也明顯變淡了": "明顯變淡",
+  "在組織新生扮演重要角色": "組織新生",
+  "調節皮膚微生物生長打擊壞菌增加好菌": "打擊壞菌",
+  "治敏": "治敏",
+  "皺紋長度改善高達65.3%": "皺紋長度改善",
+  "皺紋數量改善 57.1%": "皺紋數量改善",
+  "皺紋深度改善46.6%": "皺紋深度改善",
+  "皺紋面積改善26.4%": "皺紋面積改善",
+  "僅使用一次皺紋深度改善高達47%": "皺紋深度改善",
+  "僅使用一次皺紋面積改善高達26%": "皺紋面積改善",
+  "93.7%*明顯改善淺色暗沉": "明顯改善淺色暗沉",
+  "90.6%*明顯改善深色暗沉": "明顯改善深色暗沉",
+  "精準改善可見瑕疵 84.3%*明顯改善痘斑": "改善痘斑"
+ }
+}
