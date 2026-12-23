@@ -43,7 +43,7 @@
     <!-- 常見違規關鍵字 -->
     <section class="wrap block">
       <div class="head"><h2>常見違規關鍵字</h2><router-link to="/ai-audit" class="btn">檢查我的文案</router-link></div>
-      <p class="sub">字越大，代表越常被罰。統計臺北市衛生局 {{ period }}公告的 {{ totalCases }} 件裁罰。</p>
+      <p class="sub">只列 5 分與 4 分的高風險字眼，字越大代表越常被罰。統計臺北市衛生局 {{ period }}公告的 {{ totalCases }} 件裁罰。</p>
       <CommonViolations />
     </section>
 

@@ -8,7 +8,7 @@
         :transform="`translate(${t.x} ${t.y})${t.rotate ? ' rotate(-90)' : ''}`"
       ><title>{{ words[t.i].name }}：{{ words[t.i].cases }} 件</title>{{ words[t.i].name }}</text>
     </svg>
-    <p class="legend"><span class="l5">極高風險</span><span class="l4">高風險</span><span class="l3">中風險</span></p>
+    <p class="legend"><span class="l5">5 分 極高風險</span><span class="l4">4 分 高風險</span></p>
   </div>
 </template>
 
@@ -24,7 +24,6 @@ const label = '常見違規關鍵字與裁罰件數：' + words.map((w) => `${w.
 text { font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 .l5 { fill: #c0261c; color: #c0261c; }
 .l4 { fill: #e0641a; color: #b84a0c; }
-.l3, .l2, .l1 { fill: #a87408; color: #856000; }
 .legend { display: flex; justify-content: center; gap: 1.5rem; margin: 1.25rem 0 0; font-size: 0.875rem; font-weight: 700; }
 .legend span::before { content: ''; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; border-radius: 50%; background: currentColor; }
 @media (max-width: 600px) {
