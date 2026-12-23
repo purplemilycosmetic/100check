@@ -27,31 +27,7 @@ const router = createRouter({
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/AboutView.vue'),
-    },
-      {
-      path: '/login',
-      name: 'login',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/LoginView.vue'),
-    },
-      {
-      path: '/register',
-      name: 'register',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/RegisterView.vue'),
     },     
-     {
-      path: '/forget-password',
-      name: 'forget-password',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/ForgetPassword.vue'),
-    },
      {
       path: '/services',
       name: 'services',
@@ -139,29 +115,9 @@ const router = createRouter({
       name: 'blog-post',
       component: () => import('../views/BlogPostView.vue'),
     },
-    {
-      path: '/admin/blog',
-      name: 'admin-blog',
-      component: () => import('../views/AdminBlogView.vue'),
-    },
-    {
-      path: '/admin/blog/new',
-      name: 'admin-blog-new',
-      component: () => import('../views/AdminBlogEditView.vue'),
-    },
-    {
-      path: '/admin/blog/:id',
-      name: 'admin-blog-edit',
-      component: () => import('../views/AdminBlogEditView.vue'),
-    },
+    // 不存在的網址（含已移除的登入頁）回首頁
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
-})
-
-// 文章後台：不是管理員就回登入頁
-router.beforeEach(async (to) => {
-  if (!to.path.startsWith('/admin')) return true
-  const { isAdmin } = await import('../composables/useAdmin')
-  return (await isAdmin()) || '/login'
 })
 
 export default router

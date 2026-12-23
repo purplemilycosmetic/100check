@@ -57,6 +57,9 @@
       </div>
     </div>
 
+    <!-- 各平台裁罰統計 -->
+    <PlatformStats />
+
     <!-- 新增區塊 1 -->
     <div class="info-sections2">
       <h2 class="section-title">｜一鍵快速AI審查，長篇劇本輕鬆審查，免除人工看字失誤</h2>
@@ -135,11 +138,12 @@
 import { useHead } from '@unhead/vue'
 import AdsenseAd from '@/components/Adsense.vue'
 import UpdateTicker from '@/components/UpdateTicker.vue'
+import PlatformStats from '@/components/PlatformStats.vue'
 import { latestUpdate } from '@/data/siteUpdates'
 import { supabase } from '@/supabaseClient'
 
 export default {
-  components: { AdsenseAd, UpdateTicker },
+  components: { AdsenseAd, UpdateTicker, PlatformStats },
   name: 'HomeView',
   setup() {
     useHead({

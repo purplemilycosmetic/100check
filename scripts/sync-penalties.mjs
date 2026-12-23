@@ -6,7 +6,9 @@
  *
  *  寫入 Supabase penalty_records，供網站「違規廠商查詢」使用：
  *   1. 食藥署開放資料「違規廣告」（data.fda.gov.tw InfoId=158，全國各縣市衛生局）
- *   2. 本站已匯入的臺北市衛生局案例（violation_cases，依案件彙整）
+ *   2. 臺北市衛生局每月處罰案件統計表（data/taipei-penalties.json，含罰鍰、違規詞句與廣告網址）
+ *
+ *  刊播媒體會統一歸類到 platforms；公告載明的廣告網址存到 ad_urls（個人不收錄網址）。
  *
  *  以 uid（來源+廠商+產品+日期）去重，可重複執行。
  *  個人姓名（非公司行號）會遮蔽中間字，例如「王小明」→「王○明」。
@@ -16,6 +18,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { createHash } from 'crypto'
 import { existsSync, readFileSync } from 'fs'
+import { platformsOfMedia, extractUrls, isPerson, hideUrls } from './lib/platform.mjs'
 
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env
 const DRY_RUN = !!process.env.DRY_RUN
@@ -85,61 +88,59 @@ async function fetchTFDA() {
     const product = pickField(r, ['違規產品名稱', '產品名稱'])
     const date = parseDate(pickField(r, ['處分日期', '查處日期', '刊播日期']))
     const penalty = pickField(r, ['查處情形', '處分情形', '罰鍰'])
+    const violation = (v => (v && v !== '*' ? v : null))(pickField(r, ['違規情節', '違規內容']))
+    const adSource = [pickField(r, ['刊播媒體類別']), pickField(r, ['刊播媒體'])].filter(Boolean).join('・') || null
+    const person = isPerson(company)
     out.push({
       uid: uidOf('TFDA', rawCo, product, date, pickField(r, ['刊播日期']), pickField(r, ['刊播媒體']), pickField(r, ['處分法條'])),
       source: '食藥署開放資料',
       company, product,
       product_type: type || '化粧品',
-      violation: (v => (v && v !== '*' ? v : null))(pickField(r, ['違規情節', '違規內容'])),
+      violation: person ? hideUrls(violation) : violation,
       law_ref: pickField(r, ['處分法條', '違反法條']),
       authority: pickField(r, ['處分機關', '查處機關']),
       penalty,
       fine: parseFine(pickField(r, ['罰鍰金額', '罰鍰']) || penalty),
       decision_date: date,
-      ad_source: [pickField(r, ['刊播媒體類別']), pickField(r, ['刊播媒體'])].filter(Boolean).join('・') || null,
+      ad_source: person ? hideUrls(adSource) : adSource,
+      platforms: platformsOfMedia(adSource),
+      ad_urls: person ? null : [...new Set([...extractUrls(adSource), ...extractUrls(violation)])].join('\n') || null,
     })
   }
   return out
 }
 
-async function fetchTaipei() {
-  const rows = []
-  for (let p = 0; ; p++) {
-    const { data, error } = await supabase.from('violation_cases').select('company, product, date, enforce_date, fine, phrase, ad_source, enforce_unit, law_ref').range(p * 1000, p * 1000 + 999)
-    if (error) throw error
-    rows.push(...data); if (data.length < 1000) break
-  }
-  const byCase = new Map()
-  for (const r of rows) {
-    r.date = r.date || r.enforce_date
-    const key = `${r.company}|${r.product}|${r.date}`
-    const c = byCase.get(key) || { ...r, phrases: new Set() }
-    if (r.phrase) c.phrases.add(r.phrase)
-    byCase.set(key, c)
-  }
-  return [...byCase.values()].map((c) => ({
-    uid: uidOf('TPE', c.company, c.product, c.date),
+function loadTaipei() {
+  const { cases } = JSON.parse(readFileSync('data/taipei-penalties.json', 'utf-8'))
+  return cases.map((c) => ({
+    uid: `TPE-${c.id}`,
     source: '裁罰案例彙整',
     company: maskPerson(c.company), product: c.product, product_type: '化粧品',
-    violation: [...c.phrases].slice(0, 12).join('、'),
-    law_ref: c.law_ref, authority: c.enforce_unit || null,
-    penalty: c.fine ? `罰鍰 ${Number(c.fine).toLocaleString()} 元` : null,
-    fine: c.fine ?? null, decision_date: parseDate(c.date), ad_source: c.ad_source,
+    violation: c.quotes,
+    law_ref: c.law, authority: '臺北市政府衛生局',
+    penalty: `罰鍰 ${c.fine.toLocaleString()} 元`,
+    fine: c.fine, decision_date: c.date, ad_source: c.media,
+    platforms: c.platforms, ad_urls: c.urls.join('\n') || null,
   }))
 }
 
 async function main() {
   let all = []
   try { all = all.concat(await fetchTFDA()) } catch (e) { notice('TFDA 失敗', e.message) }
-  all = all.concat(await fetchTaipei())
+  all = all.concat(loadTaipei())
   const uniq = [...new Map(all.map((r) => [r.uid, r])).values()]
   const companies = new Set(uniq.map((r) => r.company)).size
   notice('彙整結果', `共 ${uniq.length} 筆（${companies} 家）：${Object.entries(uniq.reduce((m, r) => ((m[r.source] = (m[r.source] || 0) + 1), m), {})).map((e) => e.join(' ')).join('、')}\n無日期 ${uniq.filter((r) => !r.decision_date).length} 筆\n範例：${JSON.stringify(uniq.slice(0, 2))}`)
+  const plat = {}; uniq.forEach((r) => r.platforms.forEach((x) => { plat[x] = (plat[x] || 0) + 1 }))
+  notice('平台', `${Object.entries(plat).sort((a, b) => b[1] - a[1]).map((e) => e.join(' ')).join('、')}\n附網址 ${uniq.filter((r) => r.ad_urls).length} 筆`)
   if (DRY_RUN) return
   for (let i = 0; i < uniq.length; i += 500) {
     const { error } = await supabase.from('penalty_records').upsert(uniq.slice(i, i + 500), { onConflict: 'uid' })
     if (error) throw new Error(`寫入失敗：${error.message}`)
   }
+  // 舊版由 violation_cases 彙整的臺北案例，已由上面含網址與正確裁處日期的版本取代
+  const { error: delErr } = await supabase.from('penalty_records').delete().eq('source', '裁罰案例彙整').not('uid', 'like', 'TPE-%')
+  if (delErr) throw new Error(`清除舊版臺北案例失敗：${delErr.message}`)
   notice('完成', `已寫入 ${uniq.length} 筆`)
 }
 main().catch((e) => { console.error(e); process.exit(1) })

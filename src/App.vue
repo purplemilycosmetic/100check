@@ -33,16 +33,7 @@
         </div>
         <router-link to="/about" class="nav-contact">聯絡我們</router-link>
       </nav>
-      <div class="right-section">
-        <div class="lang-switcher">
-          <!-- 語言切換器 -->
-        </div>
-        <div v-if="isLoggedIn" class="user-info">
-          <span class="username">{{ username }}</span>
-          <button @click="logout" class="logout-btn">登出</button>
-        </div>
-        <!-- <router-link v-else to="/login" class="auth-btn">註冊/登入</router-link> -->
-      </div>
+      <div class="right-section" aria-hidden="true"></div>
     </header>
 
     <!-- 主內容 -->
@@ -56,7 +47,6 @@
 
 <script>
 import Footer from './components/Footer.vue'
-import { supabase } from './supabaseClient'
 
 export default {
   components: {
@@ -64,21 +54,11 @@ export default {
   },
   data() {
     return {
-      username: localStorage.getItem('username') || '',
-      isLoggedIn: !!localStorage.getItem('token'),
       isMenuOpen: false,
       openDropdown: null
     }
   },
   methods: {
-    async logout() {
-      await supabase.auth.signOut()
-      localStorage.removeItem('token')
-      localStorage.removeItem('username')
-      this.isLoggedIn = false
-      this.username = ''
-      this.$router.push('/login')
-    },
     toggleMenu() {
       this.isMenuOpen = !this.isMenuOpen
     },
@@ -88,8 +68,6 @@ export default {
   },
   watch: {
     '$route'() {
-      this.isLoggedIn = !!localStorage.getItem('token')
-      this.username = localStorage.getItem('username') || ''
       this.isMenuOpen = false // 切換路由時關閉菜單
       this.openDropdown = null
     }
@@ -279,12 +257,6 @@ nav a.nav-contact:hover {
   gap: 0.625rem;
 }
 
-.lang-switcher select {
-  padding: 0.3125rem;
-  border: 1px solid #ddd;
-  border-radius: 0.3125rem;
-  font-size: 0.875rem;
-}
 
 .auth-btn {
   background: #ff5733;
@@ -302,31 +274,9 @@ nav a.nav-contact:hover {
   background: #e04e2d;
 }
 
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-}
 
-.username {
-  font-size: 0.875rem;
-  color: #333;
-}
 
-.logout-btn {
-  background: #ff5733;
-  color: white;
-  padding: 0.5rem 0.9375rem;
-  border: none;
-  border-radius: 0.3125rem;
-  cursor: pointer;
-  font-size: 0.875rem;
-  min-width: 5rem;
-}
 
-.logout-btn:hover {
-  background: #e04e2d;
-}
 
 /* 主內容 */
 .content {
@@ -424,11 +374,6 @@ nav a.nav-contact:hover {
   }
 
   .auth-btn,
-  .logout-btn {
-    padding: 0.375rem 0.75rem;
-    font-size: 0.75rem;
-    min-width: 3rem;
-  }
 
   .content {
     padding: 0.625rem;
@@ -451,10 +396,6 @@ nav a.nav-contact:hover {
   }
 
   .auth-btn,
-  .logout-btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-  }
 
   .content {
     padding: 1rem;
@@ -477,10 +418,6 @@ nav a.nav-contact:hover {
   }
 
   .auth-btn,
-  .logout-btn {
-    padding: 0.625rem 1.25rem;
-    font-size: 1rem;
-  }
 
   .content {
     padding: 1.5rem;
