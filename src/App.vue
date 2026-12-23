@@ -9,7 +9,7 @@
       </div>
       <div class="header-left">
         <router-link to="/" class="logo-btn">
-          <img src="@/assets/logo.png" alt="100check Logo" class="logo-image" />
+          <img src="@/assets/logo.png" alt="審盾橘" class="logo-image" />
         </router-link>
       </div>
       <nav :class="{ 'active': isMenuOpen }">
@@ -158,7 +158,8 @@ nav {
 nav a {
   margin: 0 1rem;
   text-decoration: none;
-  color: #e04e2d;
+  color: #1c1c1c;
+  font-weight: 700;
   font-size: 1rem;
   white-space: nowrap;
 }
@@ -168,7 +169,7 @@ nav a:hover {
 }
 
 nav > a.router-link-active:not(.nav-contact) {
-  font-weight: 700;
+  color: #d9411e;
 }
 
 /* 「聯絡我們」做成按鈕，任何頁面都一眼找得到 */
@@ -195,7 +196,8 @@ nav a.nav-contact:hover {
   background: none;
   border: none;
   cursor: pointer;
-  color: #e04e2d;
+  color: #1c1c1c;
+  font-weight: 700;
   font-size: 1rem;
   font-family: inherit;
   padding: 0;
@@ -257,30 +259,15 @@ nav a.nav-contact:hover {
 
 
 
-.auth-btn {
-  background: #ff5733;
-  color: white;
-  padding: 0.5rem 0.9375rem;
-  border: none;
-  border-radius: 0.6125rem;
-  cursor: pointer;
-  font-size: 0.875rem;
-  text-decoration: none;
-  min-width: 1.25rem;
-}
-
-.auth-btn:hover {
-  background: #e04e2d;
-}
-
 
 
 
 
 /* 主內容 */
 .content {
+  --content-pad: 1.25rem;
   margin-top: 3.75rem;
-  padding: 1.25rem;
+  padding: var(--content-pad);
   background: linear-gradient(to bottom, #ffffff 50%, #fff 50%);
   min-height: calc(100vh - 3.75rem);
 }
@@ -289,12 +276,15 @@ nav a.nav-contact:hover {
 @media (max-width: 600px) {
   .menu-toggle {
     display: flex; /* 顯示漢堡菜單 */
+    position: absolute;
+    left: 1rem;
   }
 
   .fixed-header {
     padding: 0.625rem;
     flex-direction: row; /* 保持水平 */
-    justify-content: flex-start;
+    justify-content: center;
+    height: 3.75rem;
   }
 
   .header-left {
@@ -304,13 +294,12 @@ nav a.nav-contact:hover {
 
   .logo-image {
     height: 2.5rem;
-    margin-left: 1rem; /* 與漢堡菜單分隔 */
   }
 
   nav {
     display: none;
     width: 100%;
-    margin-top: 0.625rem;
+    margin-top: 0;
     text-align: left;
     background: #fff;
     padding: 0.625rem 1.25rem 1rem;
@@ -367,10 +356,8 @@ nav a.nav-contact:hover {
   }
 
 
-  .auth-btn,
-
   .content {
-    padding: 0.625rem;
+    --content-pad: 0.625rem;
     min-height: 0;
   }
 }
@@ -378,7 +365,9 @@ nav a.nav-contact:hover {
 /* 平板模式 (601px - 1024px) */
 @media (min-width: 601px) and (max-width: 1024px) {
   .fixed-header {
-    padding: 1rem 1.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 1rem;
   }
 
   .logo-image {
@@ -390,21 +379,22 @@ nav a.nav-contact:hover {
     font-size: 0.9375rem;
   }
 
-  .auth-btn,
-
   .content {
-    padding: 1rem;
+    --content-pad: 1rem;
+    margin-top: 7.25rem;
   }
 }
 
 /* 桌面模式 (min-width: 1025px) */
 @media (min-width: 1025px) {
   .fixed-header {
-    padding: 1.25rem 2.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 2.5rem 1rem;
   }
 
   .logo-image {
-    height: 4rem;
+    height: 3.5rem;
   }
 
   nav a {
@@ -412,10 +402,9 @@ nav a.nav-contact:hover {
     font-size: 1.0625rem;
   }
 
-  .auth-btn,
-
   .content {
-    padding: 1.5rem;
+    --content-pad: 1.5rem;
+    margin-top: 7.75rem;
   }
 }
 </style>

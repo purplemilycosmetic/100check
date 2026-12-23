@@ -1,7 +1,7 @@
 <!-- 首頁：各平台裁罰統計（資料每週自動更新，來自 penalty_platform_stats） -->
 <template>
   <section v-if="rows.length" class="stats">
-    <h2>｜哪些平台的廣告最常被罰？</h2>
+    <h2>哪些平台的廣告最常被罰？</h2>
     <p class="lead">點平台名稱，可以看被罰的廣告內容、罰鍰和網址。</p>
     <div class="scroll">
       <table>
@@ -47,10 +47,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.stats { max-width: 62rem; margin: 2.5rem auto; padding: 0 1rem; box-sizing: border-box; }
-h2 { color: #ff5733; font-size: 1.75rem; letter-spacing: 0.125rem; margin: 0 0 0.4rem; }
+.stats { margin: 0; }
+h2 { font-size: 2rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.4rem; }
 .lead { color: #555; margin: 0 0 1rem; }
-.scroll { overflow-x: auto; border: 1px solid #ffd2c4; border-radius: 0.625rem; }
+.scroll { overflow-x: auto; border: 1px solid #e6e6e6; border-radius: 1rem; }
 table { width: 100%; border-collapse: collapse; background: #fff; font-size: 1rem; font-variant-numeric: tabular-nums; }
 thead th { background: #fff1ec; color: #8f2f17; font-size: 0.9rem; white-space: nowrap; }
 th, td { padding: 0.65rem 0.9rem; text-align: left; border-bottom: 1px solid #f5e3dc; }
@@ -64,8 +64,7 @@ td.num { position: relative; }
 .more { margin-top: 0.8rem; padding: 0.45rem 1.2rem; border: 1px solid #e04e2d; border-radius: 999px; background: #fff; color: #c43d1e; font: inherit; cursor: pointer; }
 .note { margin: 0.8rem 0 0; color: #666; font-size: 0.82rem; line-height: 1.7; text-align: left; }
 @media (max-width: 600px) {
-  .stats { padding: 0; margin: 1.75rem auto; }
-  h2 { font-size: 1.15rem; letter-spacing: 0; }
+  h2 { font-size: 1.3rem; }
   table { font-size: 0.8125rem; }
   thead th { font-size: 0.78rem; }
   th, td { padding: 0.55rem 0.6rem; }

@@ -2,16 +2,19 @@
 export const period = '114 年 1 月至 115 年 11 月'
 export const totalCases = 305
 export const commonViolations = [
+  { name: "修護", cases: 112, level: 3 },
   { name: "膠原蛋白", cases: 84, level: 4 },
-  { name: "抗氧化", cases: 71, level: 3 },
+  { name: "抗氧化", cases: 71, level: 5 },
   { name: "細胞", cases: 68, level: 4 },
   { name: "發炎", cases: 61, level: 5 },
   { name: "斑點", cases: 58, level: 3 },
   { name: "鬆弛下垂", cases: 56, level: 4 },
   { name: "黑色素", cases: 51, level: 4 },
   { name: "醫美級", cases: 51, level: 4 },
+  { name: "皺紋", cases: 50, level: 3 },
   { name: "拉提", cases: 49, level: 4 },
   { name: "再生", cases: 48, level: 4 },
+  { name: "預防", cases: 47, level: 3 },
   { name: "掉髮", cases: 46, level: 4 },
   { name: "細紋", cases: 44, level: 3 },
   { name: "緊緻", cases: 42, level: 3 },
@@ -26,19 +29,28 @@ export const commonViolations = [
   { name: "紅腫", cases: 29, level: 5 },
   { name: "生髮", cases: 29, level: 5 },
   { name: "血液循環", cases: 27, level: 4 },
+  { name: "代謝", cases: 26, level: 3 },
   { name: "黑眼圈", cases: 26, level: 3 },
+  { name: "抗老逆齡", cases: 25, level: 3 },
   { name: "眼袋", cases: 24, level: 4 },
   { name: "抗菌", cases: 24, level: 4 },
   { name: "治療", cases: 23, level: 5 },
   { name: "過敏", cases: 23, level: 4 },
   { name: "幹細胞", cases: 22, level: 4 },
   { name: "痘疤", cases: 20, level: 5 },
+  { name: "美白", cases: 19, level: 3 },
+  { name: "毛孔", cases: 19, level: 3 },
   { name: "髮際線", cases: 18, level: 4 },
   { name: "傷口", cases: 17, level: 5 },
   { name: "術後", cases: 17, level: 4 },
   { name: "白髮變黑", cases: 17, level: 4 },
+  { name: "鎮靜", cases: 16, level: 4 },
   { name: "蘋果肌", cases: 15, level: 4 },
   { name: "生長因子", cases: 13, level: 4 },
   { name: "微針藻針", cases: 13, level: 5 },
-  { name: "肉毒", cases: 10, level: 5 }
+  { name: "肉毒", cases: 10, level: 5 },
+  { name: "免疫", cases: 7, level: 4 }
 ]
+// 文字雲位置，i 對應 commonViolations 的順序
+export const cloudWide = {width:1000,height:540,items:[{i:0,x:500,y:270,size:149.9,rotate:false},{i:1,x:547.4,y:418.7,size:110.1,rotate:false},{i:2,x:506.4,y:129,size:92.2,rotate:false},{i:3,x:244.9,y:254.1,size:88.2,rotate:false},{i:4,x:748.3,y:258.8,size:78.9,rotate:false},{i:5,x:228.7,y:360.6,size:74.9,rotate:false},{i:6,x:879.5,y:267.6,size:72.3,rotate:true},{i:7,x:231.4,y:157.5,size:65.9,rotate:false},{i:8,x:518.6,y:38.6,size:65.9,rotate:false},{i:9,x:757.3,y:169.7,size:64.6,rotate:false},{i:10,x:88.7,y:275,size:63.3,rotate:true},{i:11,x:240.8,y:440.2,size:62.1,rotate:false},{i:12,x:295.2,y:78.4,size:60.8,rotate:false},{i:13,x:772.5,y:96.5,size:59.6,rotate:false},{i:14,x:963,y:297.6,size:57.1,rotate:true},{i:15,x:84.7,y:387.2,size:54.6,rotate:false},{i:16,x:144.1,y:69.9,size:50.9,rotate:false},{i:17,x:363.4,y:509.3,size:47.3,rotate:false},{i:18,x:820.7,y:464.6,size:46.1,rotate:true},{i:19,x:779.4,y:331,size:41.4,rotate:false},{i:20,x:512.4,y:511.1,size:40.2,rotate:false},{i:21,x:81.3,y:153.7,size:40.2,rotate:false},{i:22,x:966.2,y:148.6,size:39,rotate:true},{i:23,x:664.8,y:38.8,size:39,rotate:false},{i:24,x:602.6,y:513,size:39,rotate:false},{i:25,x:693.6,y:514.7,size:39,rotate:false},{i:26,x:950.6,y:456.8,size:36.7,rotate:true},{i:27,x:223.5,y:496.4,size:35.6,rotate:false},{i:28,x:105.4,y:446.2,size:35.6,rotate:false},{i:29,x:790.3,y:40.1,size:34.5,rotate:false},{i:30,x:679.8,y:96.3,size:33.4,rotate:true},{i:31,x:339.5,y:21.2,size:33.4,rotate:false},{i:32,x:698.6,y:324.5,size:32.3,rotate:false},{i:33,x:891.6,y:94.6,size:32.3,rotate:false},{i:34,x:31,y:275.4,size:31.2,rotate:true},{i:35,x:892.3,y:444,size:29,rotate:false},{i:36,x:137.7,y:495.8,size:28,rotate:false},{i:37,x:266.6,y:24.9,size:28,rotate:false},{i:38,x:21.7,y:121,size:26.9,rotate:true},{i:39,x:802.5,y:392.3,size:25.9,rotate:false},{i:40,x:98.4,y:193.7,size:25.9,rotate:false},{i:41,x:179.5,y:22.8,size:25.9,rotate:false},{i:42,x:672,y:158,size:24.9,rotate:true},{i:43,x:820.9,y:525.7,size:23.9,rotate:false},{i:44,x:49.8,y:480.1,size:21.9,rotate:false},{i:45,x:939,y:41.3,size:21.9,rotate:false},{i:46,x:401.4,y:26.6,size:19.2,rotate:true},{i:47,x:396.7,y:65.4,size:17,rotate:false}]}
+export const cloudNarrow = {width:360,height:470,items:[{i:0,x:180,y:235,size:73.2,rotate:false},{i:1,x:173,y:308.4,size:54.8,rotate:false},{i:2,x:176,y:164.9,size:46.6,rotate:false},{i:3,x:181.1,y:107.8,size:44.8,rotate:false},{i:4,x:176.1,y:363.9,size:40.5,rotate:false},{i:5,x:60.8,y:237.7,size:38.7,rotate:false},{i:6,x:280.4,y:197.9,size:37.5,rotate:true},{i:7,x:164,y:407.4,size:34.5,rotate:false},{i:8,x:158.5,y:62,size:34.5,rotate:false},{i:9,x:65.2,y:170.5,size:33.9,rotate:false},{i:10,x:242.5,y:378.9,size:33.3,rotate:true},{i:11,x:98.8,y:112.7,size:32.7,rotate:false},{i:12,x:93.8,y:369.3,size:32.2,rotate:false},{i:13,x:270.1,y:102.6,size:31.6,rotate:false},{i:14,x:323.5,y:232.9,size:30.4,rotate:true},{i:15,x:247.1,y:53.7,size:29.3,rotate:false},{i:16,x:310.3,y:362.4,size:27.6,rotate:false},{i:17,x:168.3,y:446.9,size:25.9,rotate:false},{i:18,x:316.8,y:313.2,size:25.4,rotate:true},{i:19,x:31,y:287.2,size:23.2,rotate:false},{i:20,x:331.4,y:187.9,size:22.7,rotate:false},{i:21,x:180.1,y:23.3,size:22.7,rotate:false},{i:22,x:45.6,y:358.1,size:22.1,rotate:true},{i:23,x:78.5,y:79.6,size:22.1,rotate:false},{i:24,x:67.5,y:202.7,size:22.1,rotate:false},{i:25,x:86.6,y:401.4,size:22.1,rotate:false},{i:26,x:327.3,y:119.8,size:21.1,rotate:true},{i:27,x:41.8,y:115.5,size:20.6,rotate:false},{i:28,x:117.3,y:29.4,size:20.6,rotate:false},{i:29,x:253.5,y:442.1,size:20,rotate:false},{i:30,x:275.7,y:399.1,size:19.5,rotate:true},{i:31,x:241.9,y:25.4,size:19.5,rotate:false},{i:32,x:86.7,y:438.3,size:19,rotate:false},{i:33,x:332.5,y:275.3,size:19,rotate:false},{i:34,x:17.9,y:172.1,size:18.5,rotate:true},{i:35,x:85.7,y:52,size:17.5,rotate:false},{i:36,x:307.2,y:66.6,size:17,rotate:false},{i:37,x:316.5,y:399.1,size:17,rotate:false},{i:38,x:345.2,y:316.4,size:16.6,rotate:true},{i:39,x:81,y:142,size:16.1,rotate:false},{i:40,x:95,y:460.5,size:16.1,rotate:false},{i:41,x:298.9,y:21.8,size:16.1,rotate:false},{i:42,x:15.6,y:329.3,size:15.6,rotate:true},{i:43,x:302.8,y:48,size:15.2,rotate:false},{i:44,x:35.1,y:49.1,size:14.3,rotate:false},{i:45,x:34.8,y:424.9,size:14.3,rotate:false},{i:46,x:10.8,y:227.9,size:13,rotate:true},{i:47,x:87,y:267.3,size:12,rotate:false}]}
