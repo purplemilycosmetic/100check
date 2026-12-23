@@ -64,8 +64,8 @@ td.num { position: relative; }
 .more { margin-top: 0.8rem; padding: 0.45rem 1.2rem; border: 1px solid #e04e2d; border-radius: 999px; background: #fff; color: #c43d1e; font: inherit; cursor: pointer; }
 .note { margin: 0.8rem 0 0; color: #666; font-size: 0.82rem; line-height: 1.7; text-align: left; }
 @media (max-width: 600px) {
-  .stats { padding: 0; }
-  h2 { font-size: 1.1rem; letter-spacing: 0; }
+  .stats { padding: 0; margin: 1.75rem auto; }
+  h2 { font-size: 1.15rem; letter-spacing: 0; }
   table { font-size: 0.8125rem; }
   thead th { font-size: 0.78rem; }
   th, td { padding: 0.55rem 0.6rem; }

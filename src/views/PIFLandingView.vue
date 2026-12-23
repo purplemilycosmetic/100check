@@ -660,11 +660,11 @@ textarea { resize: vertical; line-height: 1.6; }
 .progress-text { font-weight: 700; color: #e04e2d; font-size: 0.95rem; }
 .checklist { list-style: none; padding: 0; margin: 0; }
 .checklist li { border-bottom: 1px solid #f2f2f2; padding: 0.6rem 0; }
-.checklist label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; flex-wrap: wrap; }
-.checklist input { width: 1.05rem; height: 1.05rem; accent-color: #ff5733; flex-shrink: 0; }
+.checklist label { display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; }
+.checklist input { width: 1.05rem; height: 1.05rem; accent-color: #ff5733; flex-shrink: 0; margin: 0.2rem 0 0; }
 .ck-title { font-weight: 600; }
 .checklist li.done .ck-title { color: #999; text-decoration: line-through; }
-.tag-optional { font-size: 0.75rem; background: #eef4ff; color: #3b62b5; padding: 0.1rem 0.5rem; border-radius: 999px; }
+.tag-optional { flex-shrink: 0; font-size: 0.75rem; background: #eef4ff; color: #3b62b5; padding: 0.1rem 0.5rem; border-radius: 999px; }
 .ck-desc { margin: 0.2rem 0 0 1.6rem; font-size: 0.86rem; color: #777; }
 .ck-note { margin: 0.2rem 0 0 1.6rem; font-size: 0.86rem; color: #b5481f; }
 .missing-box { background: #fff5f2; border-radius: 10px; padding: 1rem 1.25rem; margin-top: 1rem; }

@@ -64,40 +64,27 @@
     <div class="info-sections2">
       <h2 class="section-title">｜一鍵快速AI審查，長篇劇本輕鬆審查，免除人工看字失誤</h2>
       <div class="info-card2">
-        <img src="@/assets/實際案例1.jpg" alt="test" class="card-icon2" />
+        <img src="@/assets/實際案例1.jpg" alt="AI 廣告檢核結果：標示違規字眼並列出被罰案例" class="card-icon2" />
       </div>
       <div class="info-card2">
-        <img src="@/assets/實際案例2.jpg" alt="Cosmetics" class="card-icon2" />
+        <img src="@/assets/實際案例2.jpg" alt="AI 廣告檢核結果：文案通過" class="card-icon2" />
       </div>
     </div>
 
-    <!-- 新增區塊 2 -->
-    <div class="info-sections3">
-      <h2 class="section-title">｜常見違規關鍵字</h2>
-      <div class="info-card4">
-        <img src="@/assets/2025-2026違規文字雲.png" alt="Case 3" class="card-icon4" />
-      </div>
-    </div>
+    <!-- 常見違規關鍵字 -->
+    <CommonViolations />
 
     <!-- 新增區塊 3 -->
     <div class="info-sections4">
       <div class="info-card4">
-        <img src="@/assets/PIF違規.jpg" alt="Case 4" class="card-icon4" />
+        <img src="@/assets/PIF違規.jpg" alt="PIF 違規處罰與風險" class="card-icon4" />
       </div>
-    </div>
-
-    <!-- 插入 Google AdSense 廣告 -->
-    <div class="ad-container" style="margin: 2rem auto; max-width: 970px; text-align: center;">
-      <AdsenseAd 
-        ad-client="ca-pub-XXXXXXXXXXXXXXXX" 
-        ad-slot="YYYYYYYYYY"
-      />
     </div>
 
     <!-- 區塊2 -->
     <div class="info-sections1">
       <div class="info-card">
-        <img src="@/assets/廣告審核放大鏡圖.jpg" alt="test" class="card-icon" />
+        <img src="@/assets/廣告審核放大鏡圖.jpg" alt="" class="card-icon" />
         <h3>降低政府查核廣告風險</h3>
         <h3>減少非必要的支出風險</h3>
         <ul>
@@ -107,7 +94,7 @@
         </ul>
       </div>
       <div class="info-card">
-        <img src="@/assets/一鍵快速審查.png" alt="Cosmetics" class="card-icon" />
+        <img src="@/assets/一鍵快速審查.png" alt="" class="card-icon" />
         <h3>一鍵快速AI審查</h3>
         <h3>掌握你的每分每秒</h3>
         <ul>
@@ -118,7 +105,7 @@
         </ul>
       </div>
       <div class="info-card">
-        <img src="@/assets/簽署圖.jpg" alt="Cosmetics" class="card-icon" />
+        <img src="@/assets/簽署圖.jpg" alt="" class="card-icon" />
         <h3>提供化妝品安全資料簽署</h3>
         <ul>
           <li>◆ 具化妝品安全資料簽署人員證照</li>
@@ -136,14 +123,14 @@
 
 <script>
 import { useHead } from '@unhead/vue'
-import AdsenseAd from '@/components/Adsense.vue'
 import UpdateTicker from '@/components/UpdateTicker.vue'
 import PlatformStats from '@/components/PlatformStats.vue'
+import CommonViolations from '@/components/CommonViolations.vue'
 import { latestUpdate } from '@/data/siteUpdates'
 import { supabase } from '@/supabaseClient'
 
 export default {
-  components: { AdsenseAd, UpdateTicker, PlatformStats },
+  components: { UpdateTicker, PlatformStats, CommonViolations },
   name: 'HomeView',
   setup() {
     useHead({
@@ -475,74 +462,31 @@ export default {
 
 /* 設備斷點 - 手機 (max-width: 600px) */
 @media (max-width: 600px) {
-  .carousel {
-    max-width: 100%;
-  }
+  .hero-section { padding: 0.25rem; }
+  .hero-section-content { padding: 0.75rem 0 0; }
+  .hero-section-content h1 { font-size: 1.5rem; margin: 0.5rem 0 0.75rem; }
+  .hero-section-content p { font-size: 0.9375rem; margin: 0.5rem 0; }
+  .hero-section-content .subtext { font-size: 0.8125rem; }
+  .buttons { margin-top: 1rem; }
+  .primary-btn { padding: 0.6rem 1rem; font-size: 0.9375rem; margin: 0 0.3125rem; }
 
-  .hero-section-content h1 {
-    font-size: 1.5rem;
-  }
+  .demo-video { margin: 1.75rem auto; padding: 0; }
+  .carousel { max-width: 100%; border-radius: 0.5rem; }
 
-  .hero-section-content p {
-    font-size: 0.875rem;
-  }
+  .section-title { font-size: 1.15rem; line-height: 1.5; letter-spacing: 0; margin: 0 0 0.75rem; }
 
-  .subtext {
-    font-size: 0.75rem;
-  }
+  /* 圖片用滿版寬度、完整顯示，區塊之間只留一段間距 */
+  .info-sections1, .info-sections2, .info-sections4 { display: block; padding: 0; margin: 1.75rem 0; }
+  .info-card2, .info-card4 { width: 100%; margin: 0 0 0.75rem; padding: 0; }
+  .info-card2 img, .info-card4 img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid #eee; box-sizing: border-box; }
 
-  .primary-btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-    margin: 0 0.3125rem;
-  }
-
-  .info-card {
-    width: 100%;
-    min-height: auto;
-  }
-
-  .card-icon {
-    width: 10rem;
-    height: 10rem;
-  }
-
-  .info-card h3 {
-    font-size: 1.25rem;
-  }
-
-  .info-card ul li {
-    font-size: 1rem;
-  }
-
-  .info-card ul {
-    max-width: 100%;
-    margin-left: 1.25rem;
-  }
-
-  .info-sections2, .info-sections3, .info-sections4 {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .section-title {
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .info-card2, .info-card4 {
-    margin: 0.625rem 0;
-  }
-
-  .card-icon2 {
-    width: 100%;
-    height: 15rem;
-  }
-
-  .card-icon4 {
-    width: 100%;
-    height: 10rem;
-  }
+  /* 服務特色：左圖右文 */
+  .info-card { display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1rem; align-content: start; width: 100%; min-height: 0; margin: 0; padding: 1rem 0; border-top: 1px solid #f3e0d8; text-align: left; }
+  .info-card > * { grid-column: 2; }
+  .info-card .card-icon { grid-column: 1; grid-row: 1 / span 4; width: 5.5rem; height: 5.5rem; margin: 0; border-radius: 0.5rem; object-fit: cover; }
+  .info-card h3 { font-size: 1.05rem; line-height: 1.45; letter-spacing: 0; margin: 0; }
+  .info-card ul { max-width: none; margin: 0.4rem 0 0; }
+  .info-card ul li { font-size: 0.9375rem; line-height: 1.5; margin: 0 0 0.2rem; padding-left: 1.2em; text-indent: -1.2em; }
 }
 
 /* 設備斷點 - 平板 (601px - 1024px) */
@@ -583,13 +527,13 @@ export default {
   }
 
   .card-icon2 {
-    width: 60rem;
-    height: 21rem;
+    width: 100%;
+    height: auto;
   }
 
   .card-icon4 {
-    width: 60rem;
-    height: 21rem;
+    width: 100%;
+    height: auto;
   }
 }
 
@@ -615,7 +559,8 @@ export default {
 
   .card-icon4 {
     width: 70rem;
-    height: 40rem;
+    max-width: 100%;
+    height: auto;
   }
 }.visit-counter {
   position: fixed;

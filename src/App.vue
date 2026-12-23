@@ -33,7 +33,6 @@
         </div>
         <router-link to="/about" class="nav-contact">聯絡我們</router-link>
       </nav>
-      <div class="right-section" aria-hidden="true"></div>
     </header>
 
     <!-- 主內容 -->
@@ -75,6 +74,10 @@ export default {
 }
 </script>
 
+<style>
+body { margin: 0; }
+</style>
+
 <style scoped>
 /* 整體樣式 */
 #app {
@@ -85,6 +88,7 @@ export default {
 .fixed-header {
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
   background: #fff;
   padding: 1rem 2rem;
@@ -251,11 +255,6 @@ nav a.nav-contact:hover {
   display: block;
 }
 
-.right-section {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-}
 
 
 .auth-btn {
@@ -367,16 +366,12 @@ nav a.nav-contact:hover {
     margin-top: 0.75rem;
   }
 
-  .right-section {
-    margin-top: 0.625rem;
-    width: 100%;
-    justify-content: flex-end;
-  }
 
   .auth-btn,
 
   .content {
     padding: 0.625rem;
+    min-height: 0;
   }
 }
 

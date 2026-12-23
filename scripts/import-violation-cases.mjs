@@ -20,6 +20,7 @@
 
 import { createClient } from '@supabase/supabase-js'
 import { readFileSync } from 'fs'
+import { riskOf } from './lib/risk.mjs'
 
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env
 const DATA_FILE = process.env.DATA_FILE || 'data/taipei-violations-115-05-08.json'
@@ -106,7 +107,7 @@ async function main() {
       unmatched.push(`${p.phrase}${keywords[p.phrase] ? ` → ${kw}` : ''}`)
       let w = byName.get(kw) || newWords.get(kw)
       if (!w) {
-        w = { name: kw, category: p.category, risk_score: p.risk, _new: true }
+        w = { name: kw, category: p.category, risk_score: riskOf(kw).level, _new: true }
         newWords.set(kw, w)
       }
       hits = [w]

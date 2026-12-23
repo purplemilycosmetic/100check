@@ -29,6 +29,17 @@
       <span class="legend-item l2">★★☆☆☆ 低</span>
       <span class="legend-item l1">★☆☆☆☆ 觀察</span>
     </div>
+    <details class="risk-guide">
+      <summary>風險等級怎麼分？</summary>
+      <dl>
+        <dt>極高</dt><dd>涉及醫療效能：疾病或症狀、治療、藥品與醫療處置（雷射、注射、肉毒）、生髮、消除皺紋或疤痕，以及禁止使用部位。</dd>
+        <dt>高</dt><dd>影響生理機能或改變身體結構：細胞、膠原增生、毛囊、落髮、血液循環、拉提輪廓，或暗示醫療等級。</dd>
+        <dt>中</dt><dd>誇大或需要佐證：數據、見效天數、抗氧化、改善斑點痘印等。</dd>
+        <dt>低</dt><dd>法規附件二通常可以使用的詞，但要看產品類別與整體前後文。</dd>
+        <dt>觀察</dt><dd>中性詞，單獨出現不違規，搭配其他宣稱時才要注意。</dd>
+      </dl>
+      <p>罰鍰：虛偽誇大 4～20 萬元；宣稱醫療效能 60～500 萬元（化粧品衛生安全管理法第 20 條）。衛生局會看廣告整體表現認定，等級僅供參考。</p>
+    </details>
 
     <button @click="auditAd" class="audit-button" :disabled="!adText || loading">
       {{ loading ? '詞庫載入中...' : '審核' }}
@@ -37,7 +48,8 @@
     <div v-if="auditResult !== null" class="audit-result">
       <h3>審核結果</h3>
       <div v-html="auditResult"></div>
-      <div v-if="violationCount > 0" class="risk-tag">未通過（共 {{ violationCount }} 項）</div>
+      <div v-if="seriousCount > 0" class="risk-tag">未通過（中風險以上 {{ seriousCount }} 項）</div>
+      <div v-else-if="violationCount > 0" class="risk-tag caution">請留意（低風險 {{ violationCount }} 項）</div>
       <div v-else-if="violationCount === 0 && auditResult" class="risk-tag low-risk">通過</div>
     </div>
   </div>
@@ -66,6 +78,7 @@ export default {
       adText: '',
       auditResult: null,
       violationCount: 0,
+      seriousCount: 0,
       loading: false,
       maxLength: 2000,
       charCount: 0,
@@ -172,9 +185,17 @@ export default {
   },
 
   methods: {
+    noCaseNote(level) {
+      return {
+        5: '資料庫尚無臺北市裁罰案例；此詞涉及醫療效能，化粧品不得宣稱。',
+        4: '資料庫尚無臺北市裁罰案例；此詞涉及生理機能或醫療等級，容易被認定為虛偽誇大。',
+        2: '資料庫尚無臺北市裁罰案例；通常可以使用，仍要看產品類別與整體前後文。',
+        1: '中性詞，單獨出現不違規，請確認前後文沒有其他宣稱。'
+      }[level] || '資料庫尚無臺北市裁罰案例；此詞可能被認定為誇大，請備妥佐證或改寫。'
+    },
     updateCharCount() { this.charCount = this.adText.length },
     riskLabel(s) {
-      return {5:'極高風險（醫療效能）',4:'高風險',3:'中風險',2:'低風險',1:'觀察'}[s]||'未知'
+      return {5:'極高風險（涉及醫療效能）',4:'高風險（影響生理機能）',3:'中風險（誇大或需佐證）',2:'低風險（視產品與前後文）',1:'觀察（中性詞）'}[s]||'未知'
     },
 
     // ★ 核心：單一比對來源，預覽與審核共用，確保結果一致、無子字串重複
@@ -233,6 +254,8 @@ export default {
       }
       const matched = [...matchedMap.values()].sort((a,b)=>(b.risk_score||3)-(a.risk_score||3))
       this.violationCount = matched.length
+      // 低風險與中性詞只提醒，不判定未通過
+      this.seriousCount = matched.filter(i => (i.risk_score || 3) >= 3).length
 
       if (!matched.length) {
         this.auditResult = '<p class="pass">✅ 無違規用語，文案符合規範</p>'; return
@@ -274,7 +297,7 @@ export default {
              </div>`
           : `<div class="card-row">
                <span class="card-label">📋 法規依據</span>
-               <span class="legal-note">此詞句為認定準則附件明文禁用詞，尚無臺北市實際裁罰紀錄，但使用即屬違規。</span>
+               <span class="legal-note">${this.noCaseNote(item.risk_score)}</span>
              </div>`
 
         const fixSection = item.fix_suggestion
@@ -303,7 +326,7 @@ export default {
       }).join('')
 
       this.auditResult = `
-        <p class="summary">共檢出 <strong>${matched.length}</strong> 項違規詞彙，請參考被罰案例與修改建議：</p>
+        <p class="summary">共檢出 <strong>${matched.length}</strong> 項需注意的詞彙，請參考被罰案例與修改建議：</p>
         ${cards}`
     }
   }
@@ -386,9 +409,16 @@ export default {
 
 .risk-tag { display: inline-block; margin-top: 0.75rem; padding: 0.375rem 1rem; background: #d32f2f; color: #fff; border-radius: 0.3125rem; font-size: 0.875rem; font-weight: bold; }
 .low-risk { background: #2e7d32; }
+.caution { background: #8a5a00; }
+.risk-guide { max-width: 56rem; margin: 0 auto 1.25rem; text-align: left; font-size: 0.875rem; color: #444; border: 1px solid #eee; border-radius: 0.375rem; padding: 0.6rem 0.9rem; box-sizing: border-box; }
+.risk-guide summary { cursor: pointer; color: #c43d1e; font-weight: bold; }
+.risk-guide dl { display: grid; grid-template-columns: 3rem 1fr; gap: 0.4rem 0.6rem; margin: 0.7rem 0; line-height: 1.6; }
+.risk-guide dt { font-weight: bold; }
+.risk-guide dd { margin: 0; }
+.risk-guide p { margin: 0; color: #666; line-height: 1.6; }
 
 @media (max-width: 600px) {
-  .ai-audit-page { padding: 1rem; }
+  .ai-audit-page { padding: 1rem 0.5rem; min-height: 0; }
   .ai-audit-page h1 { font-size: 1.5rem; }
   .input-area { height: 8rem; }
   :deep(.card-row) { flex-direction: column; }

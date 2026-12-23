@@ -56,7 +56,9 @@ const year = new Date().getFullYear()
   .footer-content { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
-  .footer-content { grid-template-columns: 1fr; text-align: center; }
+  .footer { padding: 28px 16px 16px; }
+  .footer-content { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .brand, .footer-section:last-child { grid-column: 1 / -1; text-align: center; }
   .brand p { margin: 0 auto; }
   .qrcode-container { align-items: center; }
 }
