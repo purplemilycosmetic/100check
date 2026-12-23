@@ -24,27 +24,19 @@
         />
         <span v-if="errors.password" class="error-message">{{ errors.password }}</span>
       </div>
-      <div class="form-group checkbox-group">
-        <input type="checkbox" id="remember" v-model="rememberMe" />
-        <label for="remember">記住我</label>
-      </div>
       <button type="submit" class="primary-btn" :disabled="isLoading">
         <span v-if="isLoading">載入中...</span>
         <span v-else>登入</span>
       </button>
       <div v-if="loginSuccess" class="success-message">
-        登入成功！即將導向首頁。
+        登入成功！即將前往文章後台。
       </div>
     </form>
-    <div class="login-links">
-      <router-link to="/register" class="link-btn">尚未註冊</router-link>
-      <router-link to="/forget-password" class="link-btn">忘記密碼</router-link>
-    </div>
   </div>
 </template>
 
 <script>
-import axios from 'axios'
+import { supabase } from '@/supabaseClient'
 
 export default {
   data() {
@@ -55,7 +47,6 @@ export default {
         username: '',
         password: ''
       },
-      rememberMe: false,
       isLoading: false,
       loginSuccess: false
     }
@@ -81,7 +72,6 @@ export default {
     const savedUsername = localStorage.getItem('username')
     if (savedUsername) {
       this.username = savedUsername
-      this.rememberMe = true
     }
   },
   methods: {
@@ -115,55 +105,24 @@ export default {
       if (this.validateForm()) {
         this.isLoading = true
         try {
-          const response = await axios.post('http://localhost:3000/api/login', {
-            email: this.username,
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: this.username.trim(),
             password: this.password
           })
-          if (response.status === 200) {
-            // 儲存會話資訊
-            localStorage.setItem('token', response.data.token)
-            localStorage.setItem('username', this.username)
-
-            // 確認會話已儲存
-            const storedToken = localStorage.getItem('token')
-            const storedUsername = localStorage.getItem('username')
-            if (!storedToken || !storedUsername) {
-              throw new Error('會話儲存失敗')
-            }
-            console.log('會話儲存成功:', { token: storedToken, username: storedUsername })
-
-            // 處理「記住我」功能
-            if (this.rememberMe) {
-              localStorage.setItem('username', this.username)
-            } else {
-              localStorage.removeItem('username')
-            }
-
-            this.loginSuccess = true
-            setTimeout(() => {
-              this.loginSuccess = false
-              this.$router.push('/')
-            }, 2000)
+          if (error) {
+            this.errors.password = (error.code === 'invalid_credentials' || error.message === 'Invalid login credentials')
+              ? '帳號或密碼錯誤'
+              : `登入失敗：${error.message}`
+            return
           }
+          // 導覽列用來顯示登入狀態；實際權限由 Supabase 驗證
+          localStorage.setItem('token', '1')
+          localStorage.setItem('username', data.user.email)
+          this.loginSuccess = true
+          setTimeout(() => this.$router.push('/admin/blog'), 800)
         } catch (error) {
-          console.log('登入失敗詳細錯誤:', error)
-          if (!error.response) {
-            this.errors.username = '無法連線到伺服器，請確認後端是否運行'
-          } else {
-            const status = error.response.status
-            const message = error.response.data?.message || '登入失敗，請稍後重試'
-            if (status === 400) {
-              if (message.includes('帳號不存在')) {
-                this.errors.username = message
-              } else if (message.includes('密碼錯誤')) {
-                this.errors.password = message
-              } else {
-                this.errors.username = message
-              }
-            } else {
-              this.errors.username = message
-            }
-          }
+          console.error('登入失敗:', error)
+          this.errors.username = '無法連線，請稍後再試'
         } finally {
           this.isLoading = false
         }

@@ -97,11 +97,6 @@ import { supabase } from '@/supabaseClient'
 const route = useRoute()
 const router = useRouter()
 
-// 未登入則擋回
-if (!localStorage.getItem('token')) {
-  router.push('/login')
-}
-
 const isNew = route.params.id === undefined
 const saving = ref(false)
 const errorMsg = ref('')
@@ -170,7 +165,8 @@ async function save() {
   if (isNew) {
     ;({ error } = await supabase.from('articles').insert(payload))
   } else {
-    ;({ error } = await supabase.from('articles').update(payload).eq('id', route.params.id))
+    const res = await supabase.from('articles').update(payload).eq('id', route.params.id).select('id')
+    error = res.error || (res.data.length ? null : { message: '沒有權限，請重新登入' })
   }
 
   saving.value = false

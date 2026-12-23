@@ -41,17 +41,10 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 import { supabase } from '@/supabaseClient'
 
-const router = useRouter()
 const articles = ref([])
 const loading = ref(true)
-
-// 未登入則擋回登入頁
-if (!localStorage.getItem('token')) {
-  router.push('/login')
-}
 
 onMounted(async () => {
   const { data } = await supabase
@@ -65,7 +58,11 @@ onMounted(async () => {
 
 async function deleteArticle(id, title) {
   if (!confirm(`確定要刪除「${title}」？`)) return
-  await supabase.from('articles').delete().eq('id', id)
+  const { data, error } = await supabase.from('articles').delete().eq('id', id).select('id')
+  if (error || !data.length) {
+    alert(`刪除失敗：${error?.message || '沒有權限，請重新登入'}`)
+    return
+  }
   articles.value = articles.value.filter(a => a.id !== id)
 }
 

@@ -56,6 +56,7 @@
 
 <script>
 import Footer from './components/Footer.vue'
+import { supabase } from './supabaseClient'
 
 export default {
   components: {
@@ -70,12 +71,13 @@ export default {
     }
   },
   methods: {
-    logout() {
+    async logout() {
+      await supabase.auth.signOut()
       localStorage.removeItem('token')
       localStorage.removeItem('username')
       this.isLoggedIn = false
       this.username = ''
-      this.$router.push('/loginview')
+      this.$router.push('/login')
     },
     toggleMenu() {
       this.isMenuOpen = !this.isMenuOpen

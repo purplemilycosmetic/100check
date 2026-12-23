@@ -157,4 +157,11 @@ const router = createRouter({
   ],
 })
 
+// 文章後台：不是管理員就回登入頁
+router.beforeEach(async (to) => {
+  if (!to.path.startsWith('/admin')) return true
+  const { isAdmin } = await import('../composables/useAdmin')
+  return (await isAdmin()) || '/login'
+})
+
 export default router
