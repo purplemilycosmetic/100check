@@ -10,7 +10,7 @@
             <th scope="col">刊播平台</th>
             <th scope="col" class="num">2024 年起</th>
             <th scope="col" class="num">2012 年起累計</th>
-            <th scope="col" class="num">平均罰鍰</th>
+            <th scope="col" class="num">常見罰鍰</th>
             <th scope="col" class="num">罰鍰範圍</th>
           </tr>
         </thead>
@@ -19,14 +19,14 @@
             <th scope="row"><router-link :to="{ path: '/penalty-search', query: { platform: r.platform } }">{{ r.platform }}</router-link></th>
             <td class="num"><span class="bar" :style="{ width: (r.recent / max) * 100 + '%' }"></span><b>{{ r.recent.toLocaleString() }}</b> 件</td>
             <td class="num">{{ r.total.toLocaleString() }} 件</td>
-            <td class="num">{{ r.fine_avg ? wan(r.fine_avg) + ' 萬' : '—' }}</td>
-            <td class="num">{{ r.fine_avg ? (r.fine_min === r.fine_max ? wan(r.fine_min) : `${wan(r.fine_min)}～${wan(r.fine_max)}`) + ' 萬' : '—' }}</td>
+            <td class="num">{{ r.fine_median ? wan(r.fine_median) + ' 萬' : '—' }}</td>
+            <td class="num">{{ r.fine_median ? (r.fine_min === r.fine_max ? wan(r.fine_min) : `${wan(r.fine_min)}～${wan(r.fine_max)}`) + ' 萬' : '—' }}</td>
           </tr>
         </tbody>
       </table>
     </div>
     <button v-if="rows.length > TOP" type="button" class="more" @click="all = !all">{{ all ? '只看前 10 名' : `看全部 ${rows.length} 個平台` }}</button>
-    <p class="note">件數：食藥署開放資料（全國），不含輔導結案與未違規結案；同一則廣告刊在多個平台時各計一件。罰鍰：食藥署資料未提供金額，依臺北市衛生局 113 年 4 月至 115 年 11 月公告的 423 件計算。</p>
+    <p class="note">件數：食藥署開放資料（全國），不含輔導結案與未違規結案；同一則廣告刊在多個平台時各計一件。罰鍰：食藥署資料未提供金額，依臺北市衛生局 113 年 4 月至 115 年 11 月公告的 423 件計算，「常見罰鍰」為中位數；標示「—」代表這批公告中沒有該平台的案件。</p>
   </section>
 </template>
 
@@ -67,6 +67,8 @@ td.num { position: relative; }
   h2 { font-size: 1.25rem; }
   table { font-size: 0.875rem; }
   th, td { padding: 0.55rem 0.6rem; }
-  tbody th { min-width: 6.5rem; }
+  /* 小螢幕隱藏累計欄，讓罰鍰不用左右滑就看得到 */
+  tr > :nth-child(3) { display: none; }
+  th, td { padding: 0.55rem 0.45rem; }
 }
 </style>
