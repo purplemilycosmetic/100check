@@ -1286,13 +1286,6 @@
   {
    "month": 9,
    "case_no": 7,
-   "phrase": "潛在副作用區域",
-   "category": "誇大功效",
-   "risk": 3
-  },
-  {
-   "month": 9,
-   "case_no": 7,
    "phrase": "降低過敏風險並確保安全性",
    "category": "療效宣稱",
    "risk": 5
@@ -1394,13 +1387,6 @@
    "phrase": "為肌膚罩上一層隱形防護罩吸收破壞性光線",
    "category": "誇大功效",
    "risk": 4
-  },
-  {
-   "month": 9,
-   "case_no": 8,
-   "phrase": "受內包粉刺",
-   "category": "誇大功效",
-   "risk": 5
   },
   {
    "month": 9,
@@ -2427,7 +2413,7 @@
   {
    "month": 10,
    "case_no": 2,
-   "phrase": "有害菌多（金黃色葡萄球菌、 痤瘡桿菌等",
+   "phrase": "有害菌多（金黃色葡萄球菌、 痤瘡桿菌等）",
    "category": "療效宣稱",
    "risk": 5
   },
