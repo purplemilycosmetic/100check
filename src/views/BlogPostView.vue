@@ -9,7 +9,7 @@
           <p class="post-date">{{ formatDate(article.created_at) }}</p>
           <h1>{{ article.title }}</h1>
           <p class="post-summary">{{ article.summary }}</p>
-          <img v-if="article.cover_image" :src="article.cover_image" :alt="article.title" class="post-cover" />
+          <ArticleCover :article="article" class="post-cover" />
         </header>
 
         <div class="post-content" v-html="renderedContent"></div>
@@ -37,6 +37,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import { marked } from 'marked'
+import ArticleCover from '@/components/ArticleCover.vue'
 import { supabase } from '@/supabaseClient'
 
 const route = useRoute()

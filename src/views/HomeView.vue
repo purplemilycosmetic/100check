@@ -67,8 +67,7 @@
         <div class="head"><h2>法規專欄</h2><router-link to="/blog" class="btn">更多文章</router-link></div>
         <div class="articles">
           <router-link v-for="a in articles" :key="a.id" :to="`/blog/${a.slug}`">
-            <img v-if="a.cover_image" :src="a.cover_image" alt="" loading="lazy" />
-            <span v-else class="noimg" aria-hidden="true"></span>
+            <ArticleCover :article="a" />
             <span class="body"><time>{{ formatDate(a.created_at) }}</time><strong>{{ a.title }}</strong><span class="summary">{{ a.summary }}</span><u>閱讀全文 →</u></span>
           </router-link>
         </div>
@@ -86,6 +85,7 @@ import { useHead } from '@unhead/vue'
 import UpdateTicker from '@/components/UpdateTicker.vue'
 import PlatformStats from '@/components/PlatformStats.vue'
 import CommonViolations from '@/components/CommonViolations.vue'
+import ArticleCover from '@/components/ArticleCover.vue'
 import HomeHero from '@/components/HomeHero.vue'
 import { period, totalCases } from '@/data/commonViolations'
 import adImg from '@/assets/廣告審核放大鏡圖.jpg'
@@ -116,7 +116,7 @@ const SERVICES = [
 ]
 
 export default {
-  components: { HomeHero, UpdateTicker, PlatformStats, CommonViolations },
+  components: { ArticleCover, HomeHero, UpdateTicker, PlatformStats, CommonViolations },
   name: 'HomeView',
   setup() {
     useHead({
@@ -245,7 +245,6 @@ i { font-style: normal; font-weight: 400; }
 
 .articles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 .articles a { display: flex; flex-direction: column; overflow: hidden; border-radius: 0.6rem; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09); color: inherit; text-decoration: none; }
-.articles img, .noimg { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: linear-gradient(135deg, #ff5733, #ff8c42); }
 .body { display: flex; flex: 1; flex-direction: column; gap: 0.6rem; padding: 1rem 1.1rem 1.25rem; }
 .body time { color: #666; font-size: 0.8125rem; }
 .body strong { font-size: 1.0625rem; line-height: 1.5; }
