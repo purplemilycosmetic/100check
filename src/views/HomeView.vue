@@ -1,5 +1,7 @@
 <template>
   <section class="hero-section">
+    <UpdateTicker />
+
     <!-- 區塊1 -->
     <div class="hero-section-content">
       <h1>審盾橘 | 免費 AI 快速審核廣告 - PIF代辦諮詢 - 化妝品檢測 </h1>
@@ -26,13 +28,30 @@
     <!-- 幻燈片場景 -->
     <div class="carousel">
       <div class="carousel-slides">
+        <!-- 最新更新（內容在 src/data/siteUpdates.js） -->
         <div class="carousel-slide" :class="{ active: currentSlide === 0 }">
-          <img src="@/assets/幻燈片1.png" alt="Slide 1" class="carousel-image" />
+          <router-link :to="latestUpdate.to" class="update-slide" :tabindex="currentSlide === 0 ? null : -1">
+            <span class="update-date">{{ latestUpdate.date }} 更新</span>
+            <strong class="update-title">{{ latestUpdate.title }}</strong>
+            <span class="update-source">{{ latestUpdate.source }}</span>
+            <span class="update-stats">
+              <span v-for="s in latestUpdate.stats" :key="s.label" class="update-stat">
+                <span class="update-num">{{ s.value }}<small>{{ s.unit }}</small></span>
+                <span class="update-label">{{ s.label }}</span>
+              </span>
+            </span>
+            <span class="update-words">
+              <span v-for="w in latestUpdate.keywords" :key="w">{{ w }}</span>
+            </span>
+          </router-link>
         </div>
         <div class="carousel-slide" :class="{ active: currentSlide === 1 }">
-          <img src="@/assets/幻燈片2.png" alt="Slide 2" class="carousel-image" />
+          <img src="@/assets/幻燈片1.png" alt="Slide 1" class="carousel-image" />
         </div>
         <div class="carousel-slide" :class="{ active: currentSlide === 2 }">
+          <img src="@/assets/幻燈片2.png" alt="Slide 2" class="carousel-image" />
+        </div>
+        <div class="carousel-slide" :class="{ active: currentSlide === 3 }">
           <img src="@/assets/PIF違規.jpg" alt="Slide 3" class="carousel-image" />
         </div>
       </div>
@@ -115,10 +134,12 @@
 <script>
 import { useHead } from '@unhead/vue'
 import AdsenseAd from '@/components/Adsense.vue'
+import UpdateTicker from '@/components/UpdateTicker.vue'
+import { latestUpdate } from '@/data/siteUpdates'
 import { supabase } from '@/supabaseClient'
 
 export default {
-  components: { AdsenseAd },
+  components: { AdsenseAd, UpdateTicker },
   name: 'HomeView',
   setup() {
     useHead({
@@ -140,7 +161,8 @@ export default {
   data() {
     return {
       currentSlide: 0,
-      slidesCount: 3,
+      slidesCount: 4,
+      latestUpdate,
       autoPlayInterval: null,
       todayCount: 0,
       totalCount: 0,
@@ -247,6 +269,22 @@ export default {
   top: 0;
   left: 0;
 }
+
+/* 輪播：最新更新 */
+.carousel-slide { pointer-events: none; }
+.carousel-slide.active { pointer-events: auto; }
+.update-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(0.3rem, 1.4vw, 1.1rem); padding: 1rem; box-sizing: border-box; background: #ff7a1f; color: #1f1410; text-decoration: none; }
+.update-date { padding: 0.2em 0.9em; border-radius: 999px; background: #1f1410; color: #fff; font-size: clamp(0.7rem, 1.7vw, 1.25rem); font-weight: bold; }
+.update-title { font-size: clamp(1.4rem, 5.4vw, 4.25rem); line-height: 1.15; }
+.update-source { font-size: clamp(0.75rem, 1.9vw, 1.5rem); }
+.update-stats { display: flex; justify-content: center; gap: clamp(0.4rem, 1.6vw, 1.25rem); }
+.update-stat { display: flex; flex-direction: column; min-width: clamp(5.4rem, 18vw, 14rem); padding: clamp(0.3rem, 1.3vw, 1rem) 0.4rem; box-sizing: border-box; border-radius: 0.6rem; background: #fff; }
+.update-num { color: #c43d1e; font-size: clamp(1.25rem, 4.6vw, 3.5rem); font-weight: bold; line-height: 1.1; }
+.update-num small { margin-left: 0.15em; font-size: 0.45em; }
+.update-label { font-size: clamp(0.65rem, 1.5vw, 1.125rem); }
+.update-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.update-words span { padding: 0.2em 0.8em; border: 1.5px solid #1f1410; border-radius: 999px; font-size: clamp(0.7rem, 1.5vw, 1.125rem); }
+@media (max-width: 600px) { .update-words { display: none; } }
 
 .carousel-prev,
 .carousel-next {
