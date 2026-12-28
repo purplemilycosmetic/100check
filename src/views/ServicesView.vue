@@ -127,6 +127,7 @@ const TOOLS = [
   { to: '/restricted-ingredients', title: '禁限用成分查詢', desc: '食藥署 5 張公告表' },
   { to: '/ingredients-dictionary', title: '成分字典', desc: '300+ 常見成分說明' },
   { to: '/label-generator', title: '中文標籤產生器', desc: '依法規格式產出標示' },
+  { to: '/regulations/compare', title: '各國法規比較', desc: '台灣、歐盟上架與廣告差異' },
   { to: '/blog', title: '法規專欄', desc: '每週裁罰與國際召回' },
 ]
 

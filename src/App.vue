@@ -17,6 +17,7 @@
         <router-link to="/ai-audit">AI廣告檢核</router-link>
         <router-link to="/pif">PIF 預檢</router-link>
         <router-link to="/services">服務與方案</router-link>
+        <router-link to="/regulations/tw" :class="{ 'router-link-active': $route.path.startsWith('/regulations') }">各國法規</router-link>
         <router-link to="/blog">法規專欄</router-link>
         <div class="nav-dropdown" :class="{ open: openDropdown === 'tools' }">
           <button type="button" class="dropdown-trigger" @click="toggleDropdown('tools')">

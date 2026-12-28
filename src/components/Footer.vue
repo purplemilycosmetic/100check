@@ -18,6 +18,7 @@
         <router-link to="/restricted-ingredients">禁限用成分查詢</router-link>
         <router-link to="/ingredients-dictionary">成分字典</router-link>
         <router-link to="/label-generator">標籤產生器</router-link>
+        <router-link to="/regulations/tw">各國法規</router-link>
         <router-link to="/blog">法規專欄</router-link>
       </div>
       <div class="footer-section">

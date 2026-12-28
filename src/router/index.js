@@ -80,6 +80,13 @@ const router = createRouter({
       name: 'label-generator',
       component: () => import('../views/LabelGeneratorView.vue'),
     },
+    { path: '/regulations', redirect: '/regulations/tw' },
+    {
+      // 各國法規：tab 為地區 id、compare 或 checklist，不認得的值由頁面導回台灣
+      path: '/regulations/:tab',
+      name: 'regulations',
+      component: () => import('../views/RegulationsView.vue'),
+    },
     {
       path: '/reference-links',
       name: 'reference-links',
