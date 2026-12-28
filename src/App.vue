@@ -24,7 +24,7 @@
             {{ L('小工具', 'Tools') }} <span class="caret">▾</span>
           </button>
           <div class="dropdown-menu">
-            <router-link :to="P('/penalty-search')">{{ L('違規廠商查詢', 'Penalty search') }}</router-link>
+            <router-link :to="P('/penalty-search')">{{ L('違規廠商查詢', 'Penalty search (Chinese)') }}</router-link>
             <router-link :to="P('/restricted-ingredients')">{{ L('禁限用成分查詢', 'Restricted ingredients') }}</router-link>
             <router-link :to="P('/ingredients-dictionary')">{{ L('成分字典', 'Ingredient dictionary') }}</router-link>
             <router-link :to="P('/label-generator')">{{ L('標籤產生器', 'Label generator') }}</router-link>

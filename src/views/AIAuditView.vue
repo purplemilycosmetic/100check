@@ -1,5 +1,6 @@
 <template>
-  <div class="ai-audit-page">
+  <!-- 廣告審查只支援中文，英文版也維持中文 -->
+  <div class="ai-audit-page" data-zh>
     <h1>AI廣告檢核</h1>
     <p class="zh-only"><strong>僅支援中文文案</strong>，依台灣法規判斷。<span lang="en">Chinese text only, checked against Taiwan rules.</span></p>
     <p>本審核結果僅供參考，缺少字眼歡迎加line告知，增加我們資料庫</p>
@@ -59,7 +60,6 @@
 <script>
 import { useHead } from '@unhead/vue'
 import { supabase } from '../supabaseClient'
-import { isEn, lookup } from '../i18n'
 
 export default {
   name: 'AIAuditView',
@@ -134,10 +134,6 @@ export default {
         allData = allData.concat(data)
         if (data.length < PAGE) break
         page++
-      }
-      if (isEn()) {
-        const en = await lookup(supabase, allData.map((w) => w.fix_suggestion))
-        allData.forEach((w) => { w.fix_suggestion = en.get(w.fix_suggestion) || w.fix_suggestion })
       }
       this.forbiddenWordsList = allData
       console.log(`詞庫載入完成：${allData.length} 筆（共 ${page + 1} 頁）`)

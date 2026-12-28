@@ -8,7 +8,7 @@
         <header class="post-header">
           <p class="post-date">{{ formatDate(article.created_at) }}</p>
           <h1>{{ article.title }}</h1>
-          <p v-if="article.title_zh" class="mt" lang="en">Machine translation from Chinese, for reference. {{ article.translated ? '' : 'This article has not been translated yet.' }}</p>
+          <p v-if="article.title_zh" class="mt" lang="en">{{ article.translated ? 'Machine translation from Chinese, for reference.' : 'This article is in Chinese only.' }}</p>
           <p class="post-summary">{{ article.summary }}</p>
           <ArticleCover :article="article" class="post-cover" />
         </header>

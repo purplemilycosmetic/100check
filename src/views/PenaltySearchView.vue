@@ -5,10 +5,12 @@
    - 臺北市衛生局每月處罰案件統計表（含罰鍰、違規詞句、廣告網址）
 -->
 <template>
-  <main class="penalty-page">
+  <!-- 罰款紀錄維持中文，英文版也不翻 -->
+  <main class="penalty-page" data-zh>
     <section class="hero">
       <p class="eyebrow">免費工具</p>
       <h1>違規廠商查詢</h1>
+      <p v-if="en" class="subtitle" lang="en">Penalty records are in Chinese only.</p>
       <p class="subtitle">
         輸入公司或產品名稱，查詢是否曾因化粧品廣告違規被衛生局裁處。
         收錄全國衛生局公告紀錄 <b>{{ stats.total ? stats.total.toLocaleString() : '—' }}</b> 筆、
@@ -110,8 +112,10 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import { supabase } from '@/supabaseClient'
+import { useLang } from '@/i18n'
 import PenaltyCase from '@/components/PenaltyCase.vue'
 
+const { en } = useLang()
 const LIMIT = 600
 const OFFICIAL_URL = 'https://pmds.fda.gov.tw/illegalad'
 const PUFF_URL = 'https://www.fda.gov.tw/TC/news.aspx?cid=5085'

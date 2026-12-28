@@ -3,7 +3,7 @@
  *
  * 頁面照常用中文寫，英文網址下由這裡把畫面文字換成 en.json 的英文，頁面不必各寫兩份。
  * - 變數以 {0} 表示，例如「共 {0} 筆」
- * - 不想翻的區塊（使用者輸入、中文標籤預覽）加上 data-zh
+ * - 不想翻的區塊（使用者輸入、中文標籤預覽、罰款紀錄、違規字詞、廣告審查）加上 data-zh
  * - 新增或改文案後執行 node scripts/extract-i18n.mjs，會列出還缺英文的字串
  * - 文章、成分資料的英文在資料庫 translations 表，讀 *_en 檢視表即可（見 T）
  */
@@ -14,16 +14,6 @@ export const isEnPath = (p) => p === '/en' || p.startsWith('/en/')
 export const isEn = () => isEnPath(window.location.pathname)
 /** 英文頁讀英文檢視表，欄位名稱相同 */
 export const T = (table) => (isEn() ? `${table}_en` : table)
-/** 查一批中文的英文（資料庫 translations 表），回傳 Map；查不到就沒有 */
-export async function lookup(db, list) {
-  const map = new Map()
-  const zh = [...new Set(list)].filter(Boolean)
-  for (let i = 0; i < zh.length; i += 15) {
-    const { data } = await db.from('translations').select('zh, en').in('zh', zh.slice(i, i + 15))
-    data?.forEach((r) => map.set(r.zh, r.en))
-  }
-  return map
-}
 export const dateLocale = () => (isEn() ? 'en-GB' : 'zh-TW')
 
 export function useLang() {

@@ -14,7 +14,7 @@
       <div class="footer-section">
         <h3>{{ L('免費工具', 'Free tools') }}</h3>
         <router-link :to="P('/ai-audit')">{{ L('AI 廣告檢核', 'AI ad check (Chinese only)') }}</router-link>
-        <router-link :to="P('/penalty-search')">{{ L('違規廠商查詢', 'Penalty search') }}</router-link>
+        <router-link :to="P('/penalty-search')">{{ L('違規廠商查詢', 'Penalty search (Chinese only)') }}</router-link>
         <router-link :to="P('/restricted-ingredients')">{{ L('禁限用成分查詢', 'Restricted ingredients') }}</router-link>
         <router-link :to="P('/ingredients-dictionary')">{{ L('成分字典', 'Ingredient dictionary') }}</router-link>
         <router-link :to="P('/label-generator')">{{ L('標籤產生器', 'Label generator') }}</router-link>

@@ -1,7 +1,8 @@
 /**
  * 把資料庫裡的中文內容翻成英文，存進 translations 表（英文版網站使用）
  *
- * 範圍：文章、成分字典、禁限用成分的說明欄、廣告檢核的修改建議
+ * 範圍：文章、成分字典、禁限用成分的說明欄
+ * 不翻：罰款相關文章、違規字詞與修改建議（英文版維持中文；articles_en 檢視表用同一條規則）
  * - 以原文 md5 對應；原文改了會自動重翻，沒翻到的英文頁會先顯示中文
  * - 每次只翻缺的；翻完會核對數字，數字對不上的不存
  * 需要：GEMINI_API_KEY、SUPABASE_URL、SUPABASE_SERVICE_ROLE_KEY
@@ -20,7 +21,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const SOURCES = [
   ['restricted_ingredients', ['scope', 'limit_standard', 'restriction', 'notes']],
-  ['forbidden_words', ['fix_suggestion']],
   ['ingredients_dictionary', ['summary', 'content', 'cautions', 'suitable_for']],
   ['articles', ['title', 'summary', 'content']],
 ]
@@ -76,8 +76,10 @@ const ok = (zh, en) => typeof en === 'string' && en.trim() && strict(zh).every((
 // 翻譯規則有重大修正時更新這個時間，之前翻的會重翻覆蓋
 const RULES_SINCE = Date.parse('2026-12-28T03:25:00Z')
 const have = new Set((await all('translations', 'hash, created_at')).filter((r) => Date.parse(r.created_at) >= RULES_SINCE).map((r) => r.hash))
+const PENALTY = /裁罰|受罰|遭罰|重罰|被罰|開罰|罰款|處罰/
+const isPenalty = (a) => PENALTY.test(`${a.title}${a.summary || ''}`) || (a.content || '').includes('違規裁罰廠商')
 const todo = new Map()
-for (const [table, cols] of SOURCES) for (const row of await all(table, cols.join(','))) for (const c of cols) {
+for (const [table, cols] of SOURCES) for (const row of await all(table, cols.join(','))) for (const c of table === 'articles' && isPenalty(row) ? [] : cols) {
   const t = row[c]
   if (t && CJK.test(t) && !have.has(md5(t))) todo.set(md5(t), t)
 }
