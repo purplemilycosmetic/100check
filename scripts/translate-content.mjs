@@ -14,15 +14,15 @@ if (!GEMINI_API_KEY || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) { console.er
 const db = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 const md5 = (s) => createHash('md5').update(s).digest('hex')
 const CJK = /[\u3400-\u9fff]/
-const MODELS = ['gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-3.5-flash']
+const MODELS = ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.5-flash']
 const BATCH_CHARS = 4500
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const SOURCES = [
-  ['articles', ['title', 'summary', 'content']],
   ['restricted_ingredients', ['scope', 'limit_standard', 'restriction', 'notes']],
   ['forbidden_words', ['fix_suggestion']],
   ['ingredients_dictionary', ['summary', 'content', 'cautions', 'suitable_for']],
+  ['articles', ['title', 'summary', 'content']],
 ]
 
 async function all(table, cols) {
@@ -41,7 +41,9 @@ Rules:
 - Translate faithfully. Do not add, drop, soften or explain anything. Keep every number, percentage, date, CAS number, INCI name and URL exactly.
 - Convert ROC years (e.g. 115年) to CE (2026). Convert 萬 amounts to full figures (60萬元 = NT$600,000).
 - Keep Markdown structure, tables and links unchanged.
-- Company names, product names and quoted Chinese ad phrases: keep the Chinese, then give a short English gloss in parentheses.
+- Names of companies, brands and products: keep them in the original Chinese characters only. Never romanise, translate, or add an English name, parent company or explanation, because a wrong name could identify the wrong company.
+- Quoted Chinese advertising phrases (not names): keep the Chinese, then a short English meaning in parentheses.
+- 審盾橘 = aicheck. Do not use dramatic words that are not in the source.
 - 食藥署 = TFDA, 衛生局 = health bureau, 化粧品衛生安全管理法 = Cosmetic Hygiene and Safety Act, 產品資訊檔案 = Product Information File (PIF), 安全資料簽署人員 = safety signatory, 認定準則 = official ad criteria.`
 
 async function gemini(obj) {
@@ -51,14 +53,16 @@ async function gemini(obj) {
     generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 32768, temperature: 0.1 },
   })
   let last = ''
-  for (const model of MODELS) for (let a = 1; a <= 3; a++) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY }, body })
+  const t0 = Date.now()
+  for (const model of MODELS) for (let a = 1; a <= 2; a++) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY }, body, signal: AbortSignal.timeout(120000) }).catch((e) => ({ ok: false, status: e.name === 'TimeoutError' ? 503 : 0 }))
     if (res.ok) {
       const j = await res.json()
       const text = (j.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('')
       try { return JSON.parse(text.replace(/^```json\s*|```\s*$/g, '')) } catch { last = `${model} JSON 解析失敗（${j.candidates?.[0]?.finishReason}）`; break }
     }
     last = `${model} ${res.status}`
+    console.log(`  ${last}（${Math.round((Date.now() - t0) / 1000)}s）`)
     if (![429, 500, 503].includes(res.status)) break
     await sleep(a * 15000)
   }
@@ -69,7 +73,9 @@ async function gemini(obj) {
 const strict = (s) => [...new Set(s.match(/\d+(?:\.\d+)?\s?[%％]|\d+\.\d+|\d{2,7}-\d{2}-\d(?!\d)/g) || [])].map((x) => x.replace(/\s|[%％]/g, ''))
 const ok = (zh, en) => typeof en === 'string' && en.trim() && strict(zh).every((n) => en.includes(n))
 
-const have = new Set((await all('translations', 'hash')).map((r) => r.hash))
+// 翻譯規則有重大修正時更新這個時間，之前翻的會重翻覆蓋
+const RULES_SINCE = Date.parse('2026-12-28T03:25:00Z')
+const have = new Set((await all('translations', 'hash, created_at')).filter((r) => Date.parse(r.created_at) >= RULES_SINCE).map((r) => r.hash))
 const todo = new Map()
 for (const [table, cols] of SOURCES) for (const row of await all(table, cols.join(','))) for (const c of cols) {
   const t = row[c]
@@ -89,7 +95,7 @@ let saved = 0, bad = 0, fails = 0
 for (const [i, b] of batches.entries()) {
   try {
     const en = await gemini(Object.fromEntries(b.map(([, t], k) => [k, t])))
-    const rows = b.map(([hash, zh], k) => ({ hash, zh, en: en[k] })).filter((r) => { const good = ok(r.zh, r.en); if (!good) { bad++; console.log(`  ⚠ 未通過核對：${r.zh.slice(0, 40)}`) } return good })
+    const rows = b.map(([hash, zh], k) => ({ hash, zh, en: en[k], created_at: new Date().toISOString() })).filter((r) => { const good = ok(r.zh, r.en); if (!good) { bad++; console.log(`  ⚠ 未通過核對：${r.zh.slice(0, 40)}`) } return good })
     if (rows.length) { const { error } = await db.from('translations').upsert(rows); if (error) throw error }
     saved += rows.length
     fails = 0
