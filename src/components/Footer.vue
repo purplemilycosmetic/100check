@@ -28,7 +28,10 @@
           <p class="qrcode-text">{{ L('Line 免費諮詢', 'Free consultation on LINE') }}</p>
           <img src="@/assets/line-qrcode.png" alt="Line QR Code" class="qrcode-image" />
         </div>
-        <a v-if="INSTAGRAM" :href="`https://www.instagram.com/${INSTAGRAM}/`" target="_blank" rel="noopener noreferrer">Instagram @{{ INSTAGRAM }}</a>
+        <a v-if="INSTAGRAM" :href="`https://www.instagram.com/${INSTAGRAM}/`" target="_blank" rel="noopener noreferrer" class="ig">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5L9 4.5h6L16.5 7H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z" /><circle cx="12" cy="12.8" r="3.6" /></svg>
+          <span>Instagram<br /><b>@{{ INSTAGRAM }}</b></span>
+        </a>
         <router-link :to="P('/about')" class="contact-link">{{ L('聯絡方式與諮詢準備 →', 'Contact details →') }}</router-link>
       </div>
     </div>
@@ -69,4 +72,8 @@ const year = new Date().getFullYear()
   .brand p { margin: 0 auto; }
   .qrcode-container { align-items: center; }
 }
+a.ig.ig.ig { display: flex; width: fit-content; align-items: center; gap: 0.6rem; margin: 0.4rem 0; line-height: 1.35; text-align: left; }
+.ig svg { box-sizing: border-box; flex: none; width: 2.4rem; height: 2.4rem; padding: 0.5rem; border-radius: 50%; background: #d9441e; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.ig b { color: #d9441e; }
+@media (max-width: 560px) { a.ig.ig.ig { margin-inline: auto; } }
 </style>
