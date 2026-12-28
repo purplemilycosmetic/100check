@@ -7,7 +7,7 @@ export default {
   notices: [
     { tag: '2026/6/30', text: '第 43 次 ACC 會議通過的附件修正已發布，涉及附件二（禁用）、三（限用）、四（色素）、六（防腐劑）。各國納入本國法規的時間不同，過渡期要逐國查。' },
     { tag: '印尼清真', text: '化妝品強制清真認證的過渡期已延長到 2028 年 10 月 17 日（原為 2026 年 10 月 17 日）。' },
-    { tag: '越南', text: '新的化妝品管理法令仍在研擬，通報與 PIF 要求可能調整。進越南前請先確認最新狀態。' },
+    { tag: '越南', text: '2026/2/15 起取消化妝品廣告內容的事前確認。新的化妝品管理法令仍是草案，提議 2027/1/1 生效，將以風險分級並調整通報號制度；查證時未見正式公布。' },
   ],
   sections: [
     {
@@ -18,6 +18,7 @@ export default {
         '各國自訂的部分：通報系統、費用、效期、標示語言、清真、廣告審查與罰則。',
         '主管機關舉例：新加坡 HSA、馬來西亞 NPRA、泰國 FDA、印尼 BPOM、菲律賓 FDA、越南衛生部藥品管理局。',
         '在新加坡完成通報，不代表可以在馬來西亞販售。',
+        '各國效期、費用與處理時間，請看下方的六國速查表。',
       ],
     },
     {
@@ -38,7 +39,7 @@ export default {
         '通報不是核准，主管機關仍會在上市後抽查。',
         '新加坡：通報後才能販售，每年須重新通報；停售要取消。',
         '新加坡的例外：廣告促銷用樣品、研發測試用品，以及醫療人員為自己病患製作或供應的產品。',
-        '其他國家的效期、費用與審理時間不同，請逐國確認。',
+        '馬來西亞效期 2 年、泰國 3 年、印尼 3 年、越南 5 年；到期前要續辦。',
       ],
     },
     {
@@ -88,10 +89,18 @@ export default {
       points: [
         'GMP 依《東協化妝品 GMP 指引》，也常接受 ISO 22716；各國對證明文件要求不同。',
         '印尼：清真義務上路後，未認證或含非清真成分的產品須依規定標示。原料、製程與供應鏈都要提早盤點。',
-        '嚴重不良反應、產品缺陷與回收，須通報當地主管機關，期限依各國指引。',
+        '嚴重不良反應、產品缺陷與回收，須通報當地主管機關。新加坡：致死或危及生命者 7 天內通報並在其後 8 天內補報告；其他嚴重者 15 天內。',
         '罰則依各國法律。新加坡違反化妝品規定，最高可罰 2 萬新幣或 12 個月監禁，或併罰。',
       ],
     },
+  ],
+  countries: [
+    { n: '新加坡', a: 'HSA', v: '1 年', t: '收到通報確認後才能販售', f: '依 HSA 收費表', o: '標籤須有英文；供應紀錄保存 2 年' },
+    { n: '馬來西亞', a: 'NPRA', v: '2 年', t: '付款確認後約 1–3 個工作天＊', f: '每項（含每個變化款）RM50', o: '到期前至少 1 個月續辦' },
+    { n: '泰國', a: 'Thai FDA', v: '3 年', t: '約 3–4 週＊', f: '證照上限 5,000 泰銖，申請費上限 500 泰銖', o: '外包裝須有泰文標示' },
+    { n: '越南', a: '藥品管理局（DAV）', v: '5 年', t: '文件齊全後 5 個工作天', f: '依主管機關收費表', o: '可線上申請；新法令草案審議中' },
+    { n: '印尼', a: 'BPOM', v: '3 年', t: '審查上限 14 個工作天（香水 3 天）；整體約 3–4 個月＊', f: '非東協產品 150 萬印尼盾＊', o: '須由印尼公司申請；清真過渡期到 2028/10/17' },
+    { n: '菲律賓', a: 'FDA', v: '1–3 年＊', t: '入帳 5 個工作天＋審查 12 個工作天', f: '每年 500 披索起', o: '申請者須持有有效營業許可（LTO）' },
   ],
   links: [
     { name: 'ASEAN：化妝品協議與技術文件', url: 'https://asean.org/our-communities/economic-community/standard-and-conformance/agreements-and-declarations', note: 'ACD、PIF、GMP、安全評估指引' },
@@ -101,6 +110,10 @@ export default {
     { name: 'ACD PIF 指引', url: 'https://hsa.gov.sg/docs/default-source/hprg/cosmetic-products/guidance/guidelines-for-product-information-file-(pif).pdf', note: '四大部分內容' },
     { name: '菲律賓 FDA：第 40–42 次 ACC 附件修正', url: 'https://www.fda.gov.ph/fda-circular-no-2026-0001-consolidated-amendments-to-the-asean-cosmetic-directive-acd-as-adopted-during-the-40th-to-42nd-asean-cosmetic-committee-acc-meeting-and-their-related-meetings/', note: '修正成分整理' },
     { name: '第 43 次 ACC 附件修正整理', url: 'https://www.cirs-group.com/en/cosmetics/asean-cosmetic-directive-updated-involving-annexes-ii-iii-iv-and-vi', note: '業界整理，非官方' },
+    { name: '馬來西亞 NPRA：化妝品通報指引', url: 'https://www.npra.gov.my/index.php/en/component/content/article/147-english/guidelines-cosmetic/1595-2-0-cosmetic-notification.html', note: '效期 2 年、費用' },
+    { name: '泰國化妝品法 B.E. 2558（英譯）', url: 'https://catalog.fda.moph.go.th/dataset/1e51956a-5718-4aa9-8b23-076349ed1856/resource/848bf9fe-ee17-4d7d-89e3-f4d6e304e6eb/download/cosmetics-act-b.e.-2015.pdf', note: 'Thai FDA 提供' },
+    { name: '菲律賓 FDA：通報流程與費用', url: 'https://www.fda.gov.ph/wp-content/uploads/2023/05/Cosmetic-Product-Notif-page-8-9.pdf', note: '12 個工作天' },
+    { name: '越南新法令草案說明', url: 'https://dewsia.com/vietnam-cosmetics-regulation-draft-2026/', note: '業界整理，非官方' },
     { name: '印尼清真延期說明', url: 'https://en.reach24h.com/news/industry-news/cosmetic/global-cosmetics-regulatory-updates-october-2026', note: '業界整理，非官方' },
   ],
   compare: {
@@ -108,7 +121,7 @@ export default {
     classify: '防曬、染髮、止汗制臭原則上可為化妝品，個別國家可能不同',
     who: '在當地負責上市的公司或個人',
     notify: '逐國通報，不能一次通行',
-    valid: '各國不同；新加坡 1 年',
+    valid: '新加坡 1 年、馬來西亞 2 年、泰國與印尼 3 年、越南 5 年',
     pif: '必備，分 4 部分',
     keep: '最後上市後至少 3 年；放在標籤所列地址',
     assessor: '安全評估須由評估人簽署並附資歷，指引未指定科系',
@@ -123,8 +136,8 @@ export default {
     adMedical: '禁止，會被視為藥品',
     adPre: '多數採事後查核；部分國家另有審查，須逐國確認',
     adGreen: '沒有共同規定，須有佐證',
-    adverse: '須通報當地主管機關，期限依各國',
-    trace: '依各國規定，新加坡要求保存供應紀錄',
+    adverse: '依各國；新加坡致死或危及生命者 7 天，其他嚴重者 15 天',
+    trace: '依各國規定；新加坡供應紀錄保存 2 年',
     penalty: '依各國；新加坡最高 2 萬新幣或 12 個月監禁',
   },
   checklist: {

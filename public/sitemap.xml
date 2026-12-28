@@ -85,7 +85,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <!-- ═══ 各國化妝品法規 ═══ -->
+  <!-- ═══ 各國化妝品法規（中、英） ═══ -->
   <url>
     <loc>https://www.aicheck.com.tw/regulations/tw</loc>
     <changefreq>monthly</changefreq>
@@ -117,12 +117,62 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.aicheck.com.tw/regulations/timeline</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.aicheck.com.tw/regulations/compare</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.aicheck.com.tw/regulations/checklist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/tw</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/eu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/us</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/jp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/kr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/asean</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/timeline</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/compare</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/en/regulations/checklist</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

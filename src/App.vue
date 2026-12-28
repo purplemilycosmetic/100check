@@ -13,26 +13,26 @@
         </router-link>
       </div>
       <nav :class="{ 'active': isMenuOpen }">
-        <router-link to="/" exact>首頁</router-link>
-        <router-link to="/ai-audit">AI廣告檢核</router-link>
-        <router-link to="/pif">PIF 預檢</router-link>
-        <router-link to="/services">服務與方案</router-link>
-        <router-link to="/regulations/tw" :class="{ 'router-link-active': $route.path.startsWith('/regulations') }">各國化妝品法規</router-link>
-        <router-link to="/blog">法規專欄</router-link>
+        <router-link to="/" exact>{{ L('首頁', 'Home') }}</router-link>
+        <router-link to="/ai-audit">{{ L('AI廣告檢核', 'Ad Check (Chinese)') }}</router-link>
+        <router-link to="/pif">{{ L('PIF 預檢', 'PIF') }}</router-link>
+        <router-link to="/services">{{ L('服務與方案', 'Services') }}</router-link>
+        <router-link :to="L('', '/en') + '/regulations/tw'" :class="{ 'router-link-active': $route.path.includes('/regulations/') }">{{ L('各國化妝品法規', 'Regulations') }}</router-link>
+        <router-link to="/blog">{{ L('法規專欄', 'Blog') }}</router-link>
         <div class="nav-dropdown" :class="{ open: openDropdown === 'tools' }">
           <button type="button" class="dropdown-trigger" @click="toggleDropdown('tools')">
-            小工具 <span class="caret">▾</span>
+            {{ L('小工具', 'Tools') }} <span class="caret">▾</span>
           </button>
           <div class="dropdown-menu">
-            <router-link to="/penalty-search">違規廠商查詢</router-link>
-            <router-link to="/restricted-ingredients">禁限用成分查詢</router-link>
-            <router-link to="/ingredients-dictionary">成分字典</router-link>
-            <router-link to="/label-generator">標籤產生器</router-link>
-            <router-link to="/reference-links">常用參考網站</router-link>
-            <router-link to="/dv-greencard">美國綠卡抽籤審核模擬</router-link>
+            <router-link to="/penalty-search">{{ L('違規廠商查詢', 'Penalty search') }}</router-link>
+            <router-link to="/restricted-ingredients">{{ L('禁限用成分查詢', 'Restricted ingredients') }}</router-link>
+            <router-link to="/ingredients-dictionary">{{ L('成分字典', 'Ingredient dictionary') }}</router-link>
+            <router-link to="/label-generator">{{ L('標籤產生器', 'Label generator') }}</router-link>
+            <router-link to="/reference-links">{{ L('常用參考網站', 'Reference sites') }}</router-link>
+            <router-link to="/dv-greencard">{{ L('美國綠卡抽籤審核模擬', 'US DV lottery simulator') }}</router-link>
           </div>
         </div>
-        <router-link to="/about" class="nav-contact">聯絡我們</router-link>
+        <router-link to="/about" class="nav-contact">{{ L('聯絡我們', 'Contact') }}</router-link>
       </nav>
     </header>
 
@@ -59,6 +59,8 @@ export default {
     }
   },
   methods: {
+    // 目前只有法規頁有英文版，路徑以 /en/ 開頭
+    L(zh, en) { return this.$route.path.startsWith('/en/') ? en : zh },
     toggleMenu() {
       this.isMenuOpen = !this.isMenuOpen
     },

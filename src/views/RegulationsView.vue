@@ -1,29 +1,31 @@
 <!--
-  各國化妝品法規（/regulations/:tab）
-  tab：地區 id（tw、eu…）、compare（比較）、checklist（審核流程）
-  內容全部來自 src/data/regulations.js，新增地區只要改資料檔。
+  各國化妝品法規（/regulations/:tab，英文版 /en/regulations/:tab）
+  tab：地區 id、timeline（上市時程）、compare（法規比較）、checklist（審核流程）
+  中文內容在 src/data/regulations.js 與 regions/，英文在 src/data/en/。
 -->
 <template>
-  <main class="reg" :class="{ wide: tab === 'compare' }">
+  <main class="reg" :class="{ wide: tab === 'compare' }" :lang="en ? 'en' : 'zh-Hant'">
     <header class="head">
-      <h1>各國化妝品法規</h1>
-      <p>各地法規重點、官方連結、差異比較，以及上架與廣告的審核流程。</p>
+      <h1>{{ t.h1 }}</h1>
+      <p>{{ t.lead }}</p>
+      <p class="langs"><router-link :to="otherLang" :lang="en ? 'zh-Hant' : 'en'">{{ en ? '中文版' : 'English version' }}</router-link></p>
     </header>
 
-    <nav class="tabs" aria-label="法規分頁">
-      <router-link v-for="r in REGIONS" :key="r.id" :to="`/regulations/${r.id}`">{{ r.name }}</router-link>
-      <router-link to="/regulations/compare">各國比較</router-link>
-      <router-link to="/regulations/checklist">審核流程</router-link>
+    <nav class="tabs" :aria-label="t.tabs">
+      <router-link v-for="r in REGIONS" :key="r.id" :to="path(r.id)">{{ r.name }}</router-link>
+      <router-link :to="path('timeline')">{{ t.timeline }}</router-link>
+      <router-link :to="path('compare')">{{ t.compare }}</router-link>
+      <router-link :to="path('checklist')">{{ t.checklist }}</router-link>
     </nav>
 
     <!-- ═══ 單一地區 ═══ -->
     <template v-if="region">
       <section class="lead">
         <p>{{ region.intro }}</p>
-        <p class="meta">主管機關：{{ region.authority }}　｜　最後更新：{{ region.checked }}</p>
+        <p class="meta">{{ t.authority }}{{ region.authority }}<br />{{ t.updated }}{{ region.checked }}</p>
       </section>
 
-      <section class="notices" aria-label="近期重點">
+      <section class="notices" :aria-label="t.recent">
         <div v-for="n in region.notices" :key="n.text" class="notice"><b>{{ n.tag }}</b><span>{{ n.text }}</span></div>
       </section>
 
@@ -35,8 +37,24 @@
         </article>
       </section>
 
+      <section v-if="region.countries">
+        <h2 class="h">{{ t.countries }}</h2>
+        <div class="scroll">
+          <table class="ctry">
+            <thead><tr><th v-for="c in t.cHead" :key="c" scope="col">{{ c }}</th></tr></thead>
+            <tbody>
+              <tr v-for="c in region.countries" :key="c.n">
+                <th scope="row">{{ c.n }}</th>
+                <td :data-r="t.cHead[1]">{{ c.a }}</td><td :data-r="t.cHead[2]">{{ c.v }}</td><td :data-r="t.cHead[3]">{{ c.t }}</td><td :data-r="t.cHead[4]">{{ c.f }}</td><td :data-r="t.cHead[5]">{{ c.o }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sub">{{ t.star }}</p>
+      </section>
+
       <section>
-        <h2 class="h">法規與官方連結</h2>
+        <h2 class="h">{{ t.links }}</h2>
         <ul class="links">
           <li v-for="l in region.links" :key="l.url">
             <a :href="l.url" target="_blank" rel="noopener noreferrer">{{ l.name }} ↗</a>
@@ -46,83 +64,97 @@
       </section>
 
       <p class="next">
-        <router-link to="/regulations/compare">和其他地區比較</router-link>
-        <router-link :to="{ path: '/regulations/checklist', query: { r: region.id } }">{{ region.name }}上架與廣告審核流程</router-link>
+        <router-link :to="path('timeline')">{{ t.goTimeline }}</router-link>
+        <router-link :to="path('compare')">{{ t.goCompare }}</router-link>
+        <router-link :to="{ path: path('checklist'), query: { r: region.id } }">{{ t.goChecklist(region.name) }}</router-link>
       </p>
     </template>
 
+    <RegTimeline v-else-if="tab === 'timeline'" :lang="lang" :regions="REGIONS" />
+
     <!-- ═══ 比較 ═══ -->
     <template v-else-if="tab === 'compare'">
-      <div v-if="REGIONS.length > 2" class="pickers">
-        <span>選擇要比較的地區：</span>
+      <div class="pickers">
+        <span>{{ t.pick }}</span>
         <label v-for="r in REGIONS" :key="r.id"><input v-model="picked" type="checkbox" :value="r.id" />{{ r.name }}</label>
-        <button type="button" class="all" @click="picked = REGIONS.map((r) => r.id)">全選</button>
+        <button type="button" class="all" @click="picked = REGIONS.map((r) => r.id)">{{ t.all }}</button>
       </div>
 
-      <h2 class="h">上架、標示、廣告一次對照</h2>
+      <h2 class="h">{{ t.cmpH }}</h2>
+      <p class="sub">{{ t.cmpSub }}</p>
       <div class="scroll" :style="{ '--n': shown.length }">
         <table>
-          <thead><tr><th scope="col">項目</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
+          <thead><tr><th scope="col">{{ t.item }}</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
           <tbody v-for="g in groups" :key="g.name">
             <tr class="grp"><th :colspan="shown.length + 1" scope="colgroup">{{ g.name }}</th></tr>
-            <tr v-for="row in g.rows" :key="row.key">
-              <th scope="row">{{ row.label }}</th>
-              <td v-for="r in shown" :key="r.id" :data-r="r.name">{{ r.compare[row.key] || '整理中' }}</td>
-            </tr>
+            <template v-for="row in g.rows" :key="row.key">
+              <tr class="main">
+                <th scope="row">{{ row.label }}</th>
+                <td v-for="r in shown" :key="r.id" :data-r="r.name">
+                  {{ r.compare[row.key] || t.tbd }}
+                  <small v-if="cite(r.id, row.key, lang)">{{ cite(r.id, row.key, lang) }}</small>
+                </td>
+              </tr>
+              <tr v-if="DIFFS[row.key]" class="diff">
+                <th scope="row">{{ t.diff }}</th>
+                <td class="d" :colspan="shown.length">{{ DIFFS[row.key][lang] }}</td>
+              </tr>
+            </template>
           </tbody>
         </table>
       </div>
 
-      <h2 class="h">同一句文案，各地怎麼看</h2>
-      <p class="sub">以下是方向判斷，實際仍看整體廣告內容與佐證資料。</p>
+      <h2 class="h">{{ t.claimH }}</h2>
+      <p class="sub">{{ t.claimSub }}</p>
       <div class="scroll" :style="{ '--n': shown.length }">
         <table>
-          <thead><tr><th scope="col">文案</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
+          <thead><tr><th scope="col">{{ t.claim }}</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
           <tbody>
-            <tr v-for="c in CLAIM_EXAMPLES" :key="c.claim">
-              <th scope="row">「{{ c.claim }}」</th>
+            <tr v-for="c in data.claims" :key="c.claim">
+              <th scope="row">{{ en ? `“${c.claim}”` : `「${c.claim}」` }}</th>
               <td v-for="r in shown" :key="r.id" :data-r="r.name">
-                <template v-if="c[r.id]"><span class="v" :class="c[r.id].r">{{ VERDICT[c[r.id].r] }}</span>{{ c[r.id].t }}</template>
-                <template v-else>整理中</template>
+                <template v-if="c[r.id]"><span class="v" :class="c[r.id].r">{{ t.verdict[c[r.id].r] }}</span>{{ c[r.id].t }}</template>
+                <template v-else>{{ t.tbd }}</template>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="next"><router-link to="/regulations/checklist">開始跑審核流程</router-link></p>
+      <p class="next"><router-link :to="path('checklist')">{{ t.start }}</router-link></p>
     </template>
 
     <!-- ═══ 審核流程 ═══ -->
     <template v-else>
       <div class="controls">
-        <div class="seg" role="group" aria-label="目標市場">
+        <div class="seg" role="group" :aria-label="t.market">
           <button v-for="r in REGIONS" :key="r.id" type="button" :aria-pressed="ckRegion === r.id" @click="ckRegion = r.id">{{ r.name }}</button>
         </div>
-        <div class="seg" role="group" aria-label="流程類型">
-          <button type="button" :aria-pressed="ckType === 'listing'" @click="ckType = 'listing'">上架準備</button>
-          <button type="button" :aria-pressed="ckType === 'ads'" @click="ckType = 'ads'">廣告審核</button>
+        <div class="seg" role="group" :aria-label="t.flow">
+          <button type="button" :aria-pressed="ckType === 'listing'" @click="ckType = 'listing'">{{ t.listing }}</button>
+          <button type="button" :aria-pressed="ckType === 'ads'" @click="ckType = 'ads'">{{ t.ads }}</button>
         </div>
       </div>
 
-      <h2 class="h">{{ ckObj.name }}{{ ckType === 'listing' ? '上架前要準備什麼' : '廣告刊登前要檢查什麼' }}</h2>
-      <p class="sub">完成 {{ doneCount }} / {{ steps.length }}。勾選紀錄只存在你的瀏覽器。</p>
+      <h2 class="h">{{ t.ckH(ckObj.name, ckType) }}</h2>
+      <p v-if="ckType === 'ads'" class="only">{{ t.adOnly }} <router-link to="/ai-audit">{{ t.adLink }}</router-link></p>
+      <p class="sub">{{ t.done(doneCount, steps.length) }}</p>
       <div class="bar" aria-hidden="true"><i :style="{ width: (doneCount / steps.length) * 100 + '%' }"></i></div>
 
       <ol class="steps">
         <li v-for="(s, i) in steps" :key="s.t" :class="{ done: isDone(i) }">
           <label><input type="checkbox" :checked="isDone(i)" @change="toggle(i)" /><b>{{ i + 1 }}. {{ s.t }}</b></label>
-          <p>{{ s.d }} <router-link v-if="s.to" :to="s.to">使用工具 →</router-link></p>
+          <p>{{ s.d }} <router-link v-if="s.to" :to="s.to">{{ t.tool }}</router-link></p>
         </li>
       </ol>
 
       <div class="acts">
-        <button type="button" class="btn" @click="copyTodo">{{ copied ? '已複製' : '複製未完成項目' }}</button>
-        <button type="button" class="btn ghost" @click="reset">清除勾選</button>
-        <router-link class="btn ghost" to="/about">需要協助，聯絡我們</router-link>
+        <button type="button" class="btn" @click="copyTodo">{{ copied ? t.copied : t.copy }}</button>
+        <button type="button" class="btn ghost" @click="reset">{{ t.reset }}</button>
+        <router-link class="btn ghost" to="/about">{{ t.help }}</router-link>
       </div>
     </template>
 
-    <p class="disc">本頁為法規重點整理，不是法律意見。條文與附件會更新，正式送件或上市前請以官方公告的最新版本為準。</p>
+    <p class="disc">{{ t.disc }}</p>
   </main>
 </template>
 
@@ -130,40 +162,78 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useHead } from '@unhead/vue'
-import { REGIONS, COMPARE_ROWS, CLAIM_EXAMPLES } from '@/data/regulations'
+import { getData, cite } from '@/data/regulations-i18n'
+import { DIFFS } from '@/data/en/common'
+import RegTimeline from '@/components/RegTimeline.vue'
 
-const VERDICT = { ok: '可用', warn: '有條件', no: '不可用' }
+const TXT = {
+  zh: {
+    h1: '各國化妝品法規', lead: '各地法規重點、上市時程、條文差異，以及上架與廣告的審核流程。', tabs: '法規分頁',
+    timeline: '上市時程', compare: '法規比較', checklist: '審核流程', authority: '主管機關：', updated: '最後更新：', recent: '近期重點',
+    countries: '東協六國速查表', cHead: ['國家', '主管機關', '通報效期', '處理時間', '費用', '注意'], star: '＊為業界整理的資料，未取得官方來源，送件前請向主管機關確認。',
+    links: '法規與官方連結', goTimeline: '看上市時程', goCompare: '和其他地區比較', goChecklist: (n) => `${n}上架與廣告審核流程`,
+    pick: '選擇要比較的地區：', all: '全選', cmpH: '逐條比較：哪裡不同', cmpSub: '每格下方的小字是條文出處，每列下方是差異重點。', item: '項目', tbd: '整理中', diff: '差異重點',
+    claimH: '同一句文案，各地怎麼看', claimSub: '以下是方向判斷，實際仍看整體廣告內容與佐證資料。', claim: '文案', verdict: { ok: '可用', warn: '有條件', no: '不可用' }, start: '開始跑審核流程',
+    market: '目標市場', flow: '流程類型', listing: '上架準備', ads: '廣告審核', ckH: (n, k) => n + (k === 'listing' ? '上架前要準備什麼' : '廣告刊登前要檢查什麼'),
+    adOnly: '本站的 AI 廣告檢核僅支援中文文案，並以台灣法規判斷。其他語言或其他國家的廣告，請用下方清單人工檢查。', adLink: '前往 AI 廣告檢核',
+    done: (a, b) => `完成 ${a} / ${b}。勾選紀錄只存在你的瀏覽器。`, tool: '使用工具 →', copy: '複製未完成項目', copied: '已複製', reset: '清除勾選', help: '需要協助，聯絡我們',
+    todo: '未完成項目', allDone: '全部完成', manual: '請手動複製：',
+    disc: '本頁為法規重點整理，不是法律意見。條文與附件會更新，正式送件或上市前請以官方公告的最新版本為準。',
+  },
+  en: {
+    h1: 'Global Cosmetics Regulations', lead: 'Key rules, launch timelines, article-by-article differences, and checklists for launch and advertising.', tabs: 'Regulation sections',
+    timeline: 'Launch timeline', compare: 'Compare rules', checklist: 'Checklists', authority: 'Authority: ', updated: 'Last updated: ', recent: 'Recent changes',
+    countries: 'Six ASEAN countries at a glance', cHead: ['Country', 'Authority', 'Validity', 'Processing', 'Fee', 'Note'], star: '* From industry sources, without an official source. Confirm with the authority before filing.',
+    links: 'Laws and official links', goTimeline: 'See launch timelines', goCompare: 'Compare with other markets', goChecklist: (n) => `${n} launch and ad checklist`,
+    pick: 'Markets to compare:', all: 'Select all', cmpH: 'Where the rules differ', cmpSub: 'Small print gives the legal source. The line under each row sums up the difference.', item: 'Item', tbd: 'In progress', diff: 'Key difference',
+    claimH: 'One claim, six markets', claimSub: 'A general direction only. The outcome depends on the whole ad and your evidence.', claim: 'Claim', verdict: { ok: 'OK', warn: 'Conditional', no: 'Not allowed' }, start: 'Start the checklist',
+    market: 'Target market', flow: 'Checklist type', listing: 'Launch', ads: 'Advertising', ckH: (n, k) => `${n}: ${k === 'listing' ? 'what to prepare before launch' : 'what to check before advertising'}`,
+    adOnly: 'Our AI ad check supports Chinese text only and applies Taiwan’s rules. For other languages or markets, use the checklist below.', adLink: 'Open the AI ad check (Chinese)',
+    done: (a, b) => `${a} of ${b} done. Your ticks are stored only in this browser.`, tool: 'Open tool (Chinese) →', copy: 'Copy open items', copied: 'Copied', reset: 'Clear ticks', help: 'Need help? Contact us',
+    todo: 'open items', allDone: 'All done', manual: 'Copy manually:',
+    disc: 'This page summarises key rules and is not legal advice. Laws and annexes change; rely on the latest official text before filing or launch.',
+  },
+}
+
 const route = useRoute()
-const tab = computed(() => route.params.tab)
-const region = computed(() => REGIONS.find((r) => r.id === tab.value))
 const router = useRouter()
-watch(tab, (t) => {
-  if (route.name === 'regulations' && !region.value && t !== 'compare' && t !== 'checklist') router.replace(`/regulations/${REGIONS[0].id}`)
+const en = computed(() => route.path.startsWith('/en/'))
+const lang = computed(() => (en.value ? 'en' : 'zh'))
+const t = computed(() => TXT[lang.value])
+const data = computed(() => getData(lang.value))
+const REGIONS = computed(() => data.value.regions)
+const tab = computed(() => route.params.tab)
+const path = (x) => `${en.value ? '/en' : ''}/regulations/${x}`
+const otherLang = computed(() => ({ path: `${en.value ? '' : '/en'}/regulations/${tab.value}`, query: route.query }))
+const region = computed(() => REGIONS.value.find((r) => r.id === tab.value))
+const PAGES = ['timeline', 'compare', 'checklist']
+watch(tab, (x) => {
+  if (String(route.name).startsWith('regulations') && !region.value && !PAGES.includes(x)) router.replace(path('tw'))
 }, { immediate: true })
 
 // ─── 比較 ───
 // 手機版面窄，先放前兩個地區，其他由使用者勾選
 const isNarrow = typeof window !== 'undefined' && window.innerWidth <= 700
-const picked = ref((isNarrow ? REGIONS.slice(0, 2) : REGIONS).map((r) => r.id))
+const picked = ref((isNarrow ? REGIONS.value.slice(0, 2) : REGIONS.value).map((r) => r.id))
 const shown = computed(() => {
-  const s = REGIONS.filter((r) => picked.value.includes(r.id))
-  return s.length ? s : REGIONS
+  const s = REGIONS.value.filter((r) => picked.value.includes(r.id))
+  return s.length ? s : REGIONS.value
 })
-const groups = [...new Set(COMPARE_ROWS.map((r) => r.group))].map((name) => ({ name, rows: COMPARE_ROWS.filter((r) => r.group === name) }))
+const groups = computed(() => [...new Set(data.value.rows.map((r) => r.group))].map((name) => ({ name, rows: data.value.rows.filter((r) => r.group === name) })))
 
-// ─── 審核流程 ───
-const KEY = 'reg-checklist-v1'
+// ─── 審核流程（以序號記錄，中英文共用進度）───
+const KEY = 'reg-checklist-v2'
 const q = String(route.query.r || '')
-const ckRegion = ref(REGIONS.some((r) => r.id === q) ? q : REGIONS[0].id)
+const ckRegion = ref(REGIONS.value.some((r) => r.id === q) ? q : 'tw')
 const ckType = ref('listing')
-watch(() => route.query.r, (r) => { if (REGIONS.some((x) => x.id === r)) ckRegion.value = r })
+watch(() => route.query.r, (r) => { if (REGIONS.value.some((x) => x.id === r)) ckRegion.value = r })
 const done = ref({})
 try { done.value = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch { /* 無法讀取就從空白開始 */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done.value)) } catch { /* 無痕模式略過 */ } }
 
-const ckObj = computed(() => REGIONS.find((r) => r.id === ckRegion.value))
+const ckObj = computed(() => REGIONS.value.find((r) => r.id === ckRegion.value))
 const steps = computed(() => ckObj.value.checklist[ckType.value])
-const idOf = (i) => `${ckRegion.value}.${ckType.value}.${steps.value[i].t}`
+const idOf = (i) => `${ckRegion.value}.${ckType.value}.${i}`
 const isDone = (i) => !!done.value[idOf(i)]
 const doneCount = computed(() => steps.value.filter((_, i) => isDone(i)).length)
 function toggle(i) { done.value = { ...done.value, [idOf(i)]: !isDone(i) }; save() }
@@ -176,22 +246,35 @@ function reset() {
 const copied = ref(false)
 async function copyTodo() {
   const todo = steps.value.filter((_, i) => !isDone(i))
-  const text = [`${ckObj.value.name}｜${ckType.value === 'listing' ? '上架準備' : '廣告審核'}未完成項目`, ...(todo.length ? todo.map((s) => `□ ${s.t}：${s.d}`) : ['全部完成'])].join('\n')
+  const head = [ckObj.value.name, t.value[ckType.value], t.value.todo].join(en.value ? ' – ' : '｜')
+  const text = [head, ...(todo.length ? todo.map((s) => `□ ${s.t}${en.value ? ': ' : '：'}${s.d}`) : [t.value.allDone])].join('\n')
   try {
     await navigator.clipboard.writeText(text)
     copied.value = true
     setTimeout(() => (copied.value = false), 2000)
-  } catch { window.prompt('請手動複製：', text) }
+  } catch { window.prompt(t.value.manual, text) }
 }
 
 // ─── SEO ───
 const seo = computed(() => {
-  if (region.value) return { t: `${region.value.name}化妝品法規重點與官方連結｜上架、標示、廣告 - 審盾橘`, d: region.value.intro }
-  if (tab.value === 'compare') return { t: `${REGIONS.map((r) => r.name).join('、')}化妝品法規比較｜PIF、標示、廣告差異 - 審盾橘`, d: '對照各國化妝品上市前登錄、PIF、安全評估、標示、香料過敏原、廣告宣稱與罰則差異。' }
+  const r = region.value
+  if (en.value) {
+    if (r) return { t: `${r.name} Cosmetics Regulations: Launch, Labelling and Ads | aicheck`, d: r.intro }
+    if (tab.value === 'timeline') return { t: 'Cosmetics Launch Timelines Compared by Country | aicheck', d: 'Gantt charts comparing how long cosmetics take to launch in Taiwan, the EU, USA, Japan, Korea and ASEAN, for products and factories.' }
+    if (tab.value === 'compare') return { t: 'Cosmetics Regulations Compared: EU, USA, Japan, Korea, ASEAN, Taiwan | aicheck', d: 'Compare listing, PIF, safety assessment, labelling, allergens, claims and penalties, with article references.' }
+    return { t: 'Cosmetics Launch and Advertising Checklists by Country | aicheck', d: 'Step-by-step launch and advertising checklists for six cosmetics markets.' }
+  }
+  if (r) return { t: `${r.name}化妝品法規重點與官方連結｜上架、標示、廣告 - 審盾橘`, d: r.intro }
+  if (tab.value === 'timeline') return { t: '各國化妝品上市時程比較｜產品與工廠甘特圖 - 審盾橘', d: '用甘特圖比較台灣、歐盟、美國、日本、韓國、東協的化妝品上市時間，產品端與工廠端分開看。' }
+  if (tab.value === 'compare') return { t: `${REGIONS.value.map((x) => x.name).join('、')}化妝品法規比較｜PIF、標示、廣告差異 - 審盾橘`, d: '逐條對照各國化妝品登錄、PIF、安全評估、標示、香料過敏原、廣告宣稱與罰則，附條文出處與差異重點。' }
   return { t: '化妝品上架與廣告審核流程檢查表｜各國適用 - 審盾橘', d: '依目標市場逐項檢查化妝品上架準備與廣告審核，可勾選進度並複製未完成項目。' }
 })
-const url = computed(() => `https://www.aicheck.com.tw/regulations/${tab.value}`)
+const SITE = 'https://www.aicheck.com.tw'
+const zhUrl = computed(() => `${SITE}/regulations/${tab.value}`)
+const enUrl = computed(() => `${SITE}/en/regulations/${tab.value}`)
+const url = computed(() => (en.value ? enUrl.value : zhUrl.value))
 useHead({
+  htmlAttrs: { lang: () => (en.value ? 'en' : 'zh-Hant-TW') },
   title: () => seo.value.t,
   meta: [
     { name: 'description', content: () => seo.value.d },
@@ -199,7 +282,11 @@ useHead({
     { property: 'og:description', content: () => seo.value.d },
     { property: 'og:url', content: () => url.value },
   ],
-  link: [{ rel: 'canonical', href: () => url.value }],
+  link: [
+    { rel: 'canonical', href: () => url.value },
+    { rel: 'alternate', hreflang: 'zh-Hant', href: () => zhUrl.value },
+    { rel: 'alternate', hreflang: 'en', href: () => enUrl.value },
+  ],
 })
 </script>
 
@@ -208,6 +295,15 @@ useHead({
 .head { text-align: center; padding: 1.25rem 0; }
 .head h1 { margin: 0 0 0.5rem; font-size: 2rem; color: #222; }
 .head p { margin: 0; color: #555; }
+.head .langs { margin-top: 0.6rem; }
+.langs a { color: #c53a18; }
+.only { margin: 0 0 0.9rem; padding: 0.75rem 1rem; background: #fdf0cf; border-radius: 8px; color: #4d3600; }
+.only a { color: #a32e10; }
+td small { display: block; margin-top: 0.2rem; color: #6a6a6a; font-size: 0.8rem; }
+.main th, .main td { border-bottom: 0; }
+.wide .diff th, .diff td { background: #f6f7f9; font-size: 0.9rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.diff th { color: #3d5a80; }
+.ctry { min-width: 760px; }
 .tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid #f0e2dc; margin-bottom: 1.5rem; overflow-x: auto; }
 .tabs a { padding: 0.6rem 1.1rem; color: #555; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; }
 .tabs a:hover { color: #d9431f; }
@@ -279,7 +375,12 @@ tbody th { width: 10.5rem; color: #222; font-weight: 600; }
   /* 表格改成逐項堆疊，不需左右捲動 */
   thead { display: none; }
   table, tbody, tr, th, td { display: block; width: auto; }
-  .wide table { min-width: 0; }
+  .wide table, .ctry { min-width: 0; }
+  .ctry td { padding-left: 6rem; }
+  tbody tr.main { border-bottom: 0; padding-bottom: 0; }
+  .diff th { padding: 0.5rem 0.6rem 0; }
+  .diff td.d { padding: 0.1rem 0.6rem 0.5rem; }
+  .diff td.d::before { content: none; }
   .wide tbody th { position: static; width: auto; }
   .seg { flex-wrap: wrap; }
   tbody th { width: auto; border: 0; padding: 0.8rem 0.2rem 0.2rem; }

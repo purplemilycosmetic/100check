@@ -1,6 +1,7 @@
 <template>
   <div class="ai-audit-page">
     <h1>AI廣告檢核</h1>
+    <p class="zh-only"><strong>僅支援中文文案</strong>，依台灣法規判斷。<span lang="en">Chinese text only, checked against Taiwan rules.</span></p>
     <p>本審核結果僅供參考，缺少字眼歡迎加line告知，增加我們資料庫</p>
 
     <div class="audit-input">

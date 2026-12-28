@@ -87,6 +87,9 @@ const router = createRouter({
       name: 'regulations',
       component: () => import('../views/RegulationsView.vue'),
     },
+    { path: '/en', redirect: '/en/regulations/tw' },
+    { path: '/en/regulations', redirect: '/en/regulations/tw' },
+    { path: '/en/regulations/:tab', name: 'regulations-en', component: () => import('../views/RegulationsView.vue') },
     {
       path: '/reference-links',
       name: 'reference-links',
