@@ -41,7 +41,7 @@ import { useLang } from '@/i18n'
 
 const { L, P } = useLang()
 // IG 帳號（不含 @）。填好後頁尾會自動出現連結
-const INSTAGRAM = ''
+const INSTAGRAM = 'cosmetic_tw'
 const year = new Date().getFullYear()
 </script>
 
