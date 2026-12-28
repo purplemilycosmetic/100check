@@ -4,124 +4,23 @@
   中文內容在 src/data/regulations.js 與 regions/，英文在 src/data/en/。
 -->
 <template>
-  <main class="reg" :class="{ wide: tab === 'compare' }" :lang="en ? 'en' : 'zh-Hant'">
+  <main class="reg" :lang="en ? 'en' : 'zh-Hant'">
     <header class="head">
       <h1>{{ t.h1 }}</h1>
       <p>{{ t.lead }}</p>
-      <p class="langs"><router-link :to="otherLang" :lang="en ? 'zh-Hant' : 'en'">{{ en ? '中文版' : 'English version' }}</router-link></p>
     </header>
 
     <nav class="tabs" :aria-label="t.tabs">
-      <router-link v-for="r in REGIONS" :key="r.id" :to="path(r.id)">{{ r.name }}</router-link>
-      <router-link :to="path('timeline')">{{ t.timeline }}</router-link>
+      <router-link :to="path('overview')" :class="{ on: region }">{{ t.overview }}</router-link>
       <router-link :to="path('compare')">{{ t.compare }}</router-link>
+      <router-link :to="path('timeline')">{{ t.timeline }}</router-link>
       <router-link :to="path('checklist')">{{ t.checklist }}</router-link>
     </nav>
 
-    <!-- ═══ 單一地區 ═══ -->
-    <template v-if="region">
-      <section class="lead">
-        <p>{{ region.intro }}</p>
-        <p class="meta">{{ t.authority }}{{ region.authority }}<br />{{ t.updated }}{{ region.checked }}</p>
-      </section>
-
-      <section class="notices" :aria-label="t.recent">
-        <div v-for="n in region.notices" :key="n.text" class="notice"><b>{{ n.tag }}</b><span>{{ n.text }}</span></div>
-      </section>
-
-      <section class="grid">
-        <article v-for="s in region.sections" :key="s.title" class="box">
-          <h2>{{ s.title }}</h2>
-          <ul><li v-for="p in s.points" :key="p">{{ p }}</li></ul>
-          <router-link v-if="s.link" :to="s.link.to" class="go">{{ s.link.label }} →</router-link>
-        </article>
-      </section>
-
-      <section v-if="region.countries">
-        <h2 class="h">{{ t.countries }}</h2>
-        <div class="scroll">
-          <table class="ctry">
-            <thead><tr><th v-for="c in t.cHead" :key="c" scope="col">{{ c }}</th></tr></thead>
-            <tbody>
-              <tr v-for="c in region.countries" :key="c.n">
-                <th scope="row">{{ c.n }}</th>
-                <td :data-r="t.cHead[1]">{{ c.a }}</td><td :data-r="t.cHead[2]">{{ c.v }}</td><td :data-r="t.cHead[3]">{{ c.t }}</td><td :data-r="t.cHead[4]">{{ c.f }}</td><td :data-r="t.cHead[5]">{{ c.o }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="sub">{{ t.star }}</p>
-      </section>
-
-      <section>
-        <h2 class="h">{{ t.links }}</h2>
-        <ul class="links">
-          <li v-for="l in region.links" :key="l.url">
-            <a :href="l.url" target="_blank" rel="noopener noreferrer">{{ l.name }} ↗</a>
-            <span>{{ l.note }}</span>
-          </li>
-        </ul>
-      </section>
-
-      <p class="next">
-        <router-link :to="path('timeline')">{{ t.goTimeline }}</router-link>
-        <router-link :to="path('compare')">{{ t.goCompare }}</router-link>
-        <router-link :to="{ path: path('checklist'), query: { r: region.id } }">{{ t.goChecklist(region.name) }}</router-link>
-      </p>
-    </template>
-
+    <RegMarket v-if="region" :lang="lang" :regions="REGIONS" :region="region" :type="type" :path="path" @type="setType" />
+    <RegOverview v-else-if="tab === 'overview'" :lang="lang" :regions="REGIONS" :type="type" :path="path" @type="setType" />
     <RegTimeline v-else-if="tab === 'timeline'" :lang="lang" :regions="REGIONS" />
-
-    <!-- ═══ 比較 ═══ -->
-    <template v-else-if="tab === 'compare'">
-      <div class="pickers">
-        <span>{{ t.pick }}</span>
-        <label v-for="r in REGIONS" :key="r.id"><input v-model="picked" type="checkbox" :value="r.id" />{{ r.name }}</label>
-        <button type="button" class="all" @click="picked = REGIONS.map((r) => r.id)">{{ t.all }}</button>
-      </div>
-
-      <h2 class="h">{{ t.cmpH }}</h2>
-      <p class="sub">{{ t.cmpSub }}</p>
-      <div class="scroll" :style="{ '--n': shown.length }">
-        <table>
-          <thead><tr><th scope="col">{{ t.item }}</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
-          <tbody v-for="g in groups" :key="g.name">
-            <tr class="grp"><th :colspan="shown.length + 1" scope="colgroup">{{ g.name }}</th></tr>
-            <template v-for="row in g.rows" :key="row.key">
-              <tr class="main">
-                <th scope="row">{{ row.label }}</th>
-                <td v-for="r in shown" :key="r.id" :data-r="r.name">
-                  {{ r.compare[row.key] || t.tbd }}
-                  <small v-if="cite(r.id, row.key, lang)">{{ cite(r.id, row.key, lang) }}</small>
-                </td>
-              </tr>
-              <tr v-if="DIFFS[row.key]" class="diff">
-                <th scope="row">{{ t.diff }}</th>
-                <td class="d" :colspan="shown.length">{{ DIFFS[row.key][lang] }}</td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 class="h">{{ t.claimH }}</h2>
-      <p class="sub">{{ t.claimSub }}</p>
-      <div class="scroll" :style="{ '--n': shown.length }">
-        <table>
-          <thead><tr><th scope="col">{{ t.claim }}</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
-          <tbody>
-            <tr v-for="c in data.claims" :key="c.claim">
-              <th scope="row">{{ en ? `“${c.claim}”` : `「${c.claim}」` }}</th>
-              <td v-for="r in shown" :key="r.id" :data-r="r.name">
-                <template v-if="c[r.id]"><span class="v" :class="c[r.id].r">{{ t.verdict[c[r.id].r] }}</span>{{ c[r.id].t }}</template>
-                <template v-else>{{ t.tbd }}</template>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="next"><router-link :to="path('checklist')">{{ t.start }}</router-link></p>
-    </template>
+    <RegCompare v-else-if="tab === 'compare'" :lang="lang" :regions="REGIONS" :claims="data.claims" />
 
     <!-- ═══ 審核流程 ═══ -->
     <template v-else>
@@ -162,14 +61,16 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useHead } from '@unhead/vue'
-import { getData, cite } from '@/data/regulations-i18n'
-import { DIFFS } from '@/data/en/common'
+import { getData } from '@/data/regulations-i18n'
+import RegOverview from '@/components/RegOverview.vue'
+import RegMarket from '@/components/RegMarket.vue'
+import RegCompare from '@/components/RegCompare.vue'
 import RegTimeline from '@/components/RegTimeline.vue'
 
 const TXT = {
   zh: {
-    h1: '各國化妝品法規', lead: '各地法規重點、上市時程、條文差異，以及上架與廣告的審核流程。', tabs: '法規分頁',
-    timeline: '上市時程', compare: '法規比較', checklist: '審核流程', authority: '主管機關：', updated: '最後更新：', recent: '近期重點',
+    h1: '各國化妝品法規', lead: '選產品、選市場，直接看能不能賣、要準備什麼。', overview: '選市場', tabs: '法規分頁',
+    timeline: '要多久', compare: '比較差異', checklist: '準備清單', authority: '主管機關：', updated: '最後更新：', recent: '近期重點',
     countries: '東協六國速查表', cHead: ['國家', '主管機關', '通報效期', '處理時間', '費用', '注意'], star: '＊為業界整理的資料，未取得官方來源，送件前請向主管機關確認。',
     links: '法規與官方連結', goTimeline: '看上市時程', goCompare: '和其他地區比較', goChecklist: (n) => `${n}上架與廣告審核流程`,
     pick: '選擇要比較的地區：', all: '全選', cmpH: '逐條比較：哪裡不同', cmpSub: '每格下方的小字是條文出處，每列下方是差異重點。', item: '項目', tbd: '整理中', diff: '差異重點',
@@ -181,8 +82,8 @@ const TXT = {
     disc: '本頁為法規重點整理，不是法律意見。條文與附件會更新，正式送件或上市前請以官方公告的最新版本為準。',
   },
   en: {
-    h1: 'Global Cosmetics Regulations', lead: 'Key rules, launch timelines, article-by-article differences, and checklists for launch and advertising.', tabs: 'Regulation sections',
-    timeline: 'Launch timeline', compare: 'Compare rules', checklist: 'Checklists', authority: 'Authority: ', updated: 'Last updated: ', recent: 'Recent changes',
+    h1: 'Global Cosmetics Regulations', lead: 'Choose a product and a market to see whether you can sell and what you need.', overview: 'Markets', tabs: 'Regulation sections',
+    timeline: 'How long', compare: 'Compare', checklist: 'Checklists', authority: 'Authority: ', updated: 'Last updated: ', recent: 'Recent changes',
     countries: 'Six ASEAN countries at a glance', cHead: ['Country', 'Authority', 'Validity', 'Processing', 'Fee', 'Note'], star: '* From industry sources, without an official source. Confirm with the authority before filing.',
     links: 'Laws and official links', goTimeline: 'See launch timelines', goCompare: 'Compare with other markets', goChecklist: (n) => `${n} launch and ad checklist`,
     pick: 'Markets to compare:', all: 'Select all', cmpH: 'Where the rules differ', cmpSub: 'Small print gives the legal source. The line under each row sums up the difference.', item: 'Item', tbd: 'In progress', diff: 'Key difference',
@@ -204,22 +105,15 @@ const data = computed(() => getData(lang.value))
 const REGIONS = computed(() => data.value.regions)
 const tab = computed(() => route.params.tab)
 const path = (x) => `${en.value ? '/en' : ''}/regulations/${x}`
-const otherLang = computed(() => ({ path: `${en.value ? '' : '/en'}/regulations/${tab.value}`, query: route.query }))
 const region = computed(() => REGIONS.value.find((r) => r.id === tab.value))
-const PAGES = ['timeline', 'compare', 'checklist']
+const PAGES = ['overview', 'timeline', 'compare', 'checklist']
 watch(tab, (x) => {
-  if (String(route.name).startsWith('regulations') && !region.value && !PAGES.includes(x)) router.replace(path('tw'))
+  if (String(route.name).startsWith('regulations') && !region.value && !PAGES.includes(x)) router.replace(path('overview'))
 }, { immediate: true })
 
-// ─── 比較 ───
-// 手機版面窄，先放前兩個地區，其他由使用者勾選
-const isNarrow = typeof window !== 'undefined' && window.innerWidth <= 700
-const picked = ref((isNarrow ? REGIONS.value.slice(0, 2) : REGIONS.value).map((r) => r.id))
-const shown = computed(() => {
-  const s = REGIONS.value.filter((r) => picked.value.includes(r.id))
-  return s.length ? s : REGIONS.value
-})
-const groups = computed(() => [...new Set(data.value.rows.map((r) => r.group))].map((name) => ({ name, rows: data.value.rows.filter((r) => r.group === name) })))
+// ─── 產品類型（放在網址，分享時會一起帶）───
+const type = computed(() => (['sun', 'white'].includes(route.query.type) ? route.query.type : 'basic'))
+const setType = (x) => { const query = { ...route.query, type: x }; if (x === 'basic') delete query.type; router.replace({ path: route.path, query }) }
 
 // ─── 審核流程（以序號記錄，中英文共用進度）───
 const KEY = 'reg-checklist-v2'
@@ -259,11 +153,13 @@ async function copyTodo() {
 const seo = computed(() => {
   const r = region.value
   if (en.value) {
+    if (tab.value === 'overview') return { t: 'Global Cosmetics Regulations: Can You Sell, and What Do You Need? | aicheck', d: 'Pick a product and see at a glance how to launch cosmetics in Taiwan, the EU, USA, Japan, Korea and ASEAN.' }
     if (r) return { t: `${r.name} Cosmetics Regulations: Launch, Labelling and Ads | aicheck`, d: r.intro }
     if (tab.value === 'timeline') return { t: 'Cosmetics Launch Timelines Compared by Country | aicheck', d: 'Gantt charts comparing how long cosmetics take to launch in Taiwan, the EU, USA, Japan, Korea and ASEAN, for products and factories.' }
     if (tab.value === 'compare') return { t: 'Cosmetics Regulations Compared: EU, USA, Japan, Korea, ASEAN, Taiwan | aicheck', d: 'Compare listing, PIF, safety assessment, labelling, allergens, claims and penalties, with article references.' }
     return { t: 'Cosmetics Launch and Advertising Checklists by Country | aicheck', d: 'Step-by-step launch and advertising checklists for six cosmetics markets.' }
   }
+  if (tab.value === 'overview') return { t: '各國化妝品法規｜台灣、歐盟、美國、日本、韓國、東協怎麼上市 - 審盾橘', d: '選產品類型，一眼看懂台灣、歐盟、美國、日本、韓國、東協能不能賣、要多久、要準備什麼。' }
   if (r) return { t: `${r.name}化妝品法規重點與官方連結｜上架、標示、廣告 - 審盾橘`, d: r.intro }
   if (tab.value === 'timeline') return { t: '各國化妝品上市時程比較｜產品與工廠甘特圖 - 審盾橘', d: '用甘特圖比較台灣、歐盟、美國、日本、韓國、東協的化妝品上市時間，產品端與工廠端分開看。' }
   if (tab.value === 'compare') return { t: `${REGIONS.value.map((x) => x.name).join('、')}化妝品法規比較｜PIF、標示、廣告差異 - 審盾橘`, d: '逐條對照各國化妝品登錄、PIF、安全評估、標示、香料過敏原、廣告宣稱與罰則，附條文出處與差異重點。' }
@@ -274,7 +170,6 @@ const zhUrl = computed(() => `${SITE}/regulations/${tab.value}`)
 const enUrl = computed(() => `${SITE}/en/regulations/${tab.value}`)
 const url = computed(() => (en.value ? enUrl.value : zhUrl.value))
 useHead({
-  htmlAttrs: { lang: () => (en.value ? 'en' : 'zh-Hant-TW') },
   title: () => seo.value.t,
   meta: [
     { name: 'description', content: () => seo.value.d },
@@ -291,66 +186,22 @@ useHead({
 </script>
 
 <style scoped>
-.reg { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; color: #333; text-align: left; line-height: 1.75; }
-.head { text-align: center; padding: 1.25rem 0; }
-.head h1 { margin: 0 0 0.5rem; font-size: 2rem; color: #222; }
+.reg { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; color: #333; text-align: left; line-height: 1.7; }
+.head { text-align: center; padding: 1rem 0 1.25rem; }
+.head h1 { margin: 0 0 0.4rem; font-size: 2rem; color: #222; }
 .head p { margin: 0; color: #555; }
-.head .langs { margin-top: 0.6rem; }
-.langs a { color: #c53a18; }
+.tabs { display: flex; justify-content: center; gap: 0.25rem; border-bottom: 2px solid #f0e2dc; margin-bottom: 1.75rem; }
+.tabs a { padding: 0.65rem 1.4rem; color: #555; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; font-size: 1.05rem; }
+.tabs a:hover { color: #d9431f; }
+.tabs a.router-link-active, .tabs a.on { color: #d9431f; font-weight: 700; border-bottom-color: #ff5733; }
+.h { font-size: 1.35rem; color: #222; margin: 1.75rem 0 0.75rem; }
+.sub { margin: 0 0 0.75rem; color: #666; font-size: 0.93rem; }
 .only { margin: 0 0 0.9rem; padding: 0.75rem 1rem; background: #fdf0cf; border-radius: 8px; color: #4d3600; }
 .only a { color: #a32e10; }
-td small { display: block; margin-top: 0.2rem; color: #6a6a6a; font-size: 0.8rem; }
-.main th, .main td { border-bottom: 0; }
-.wide .diff th, .diff td { background: #f6f7f9; font-size: 0.9rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
-.diff th { color: #3d5a80; }
-.ctry { min-width: 760px; }
-.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid #f0e2dc; margin-bottom: 1.5rem; overflow-x: auto; }
-.tabs a { padding: 0.6rem 1.1rem; color: #555; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; }
-.tabs a:hover { color: #d9431f; }
-.tabs a.router-link-active { color: #d9431f; font-weight: 700; border-bottom-color: #ff5733; }
-.lead p { margin: 0 0 0.4rem; font-size: 1.05rem; }
-.lead .meta { font-size: 0.88rem; color: #666; }
-.notices { margin: 1.25rem 0 1.75rem; background: #fff6f2; border-radius: 10px; padding: 0.4rem 1.1rem; }
-.notice { display: grid; grid-template-columns: 7rem 1fr; gap: 0.9rem; padding: 0.7rem 0; }
-.notice + .notice { border-top: 1px solid #f6ddd3; }
-.notice b { color: #c53a18; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.box { border: 1px solid #eadfda; border-radius: 10px; padding: 1.1rem 1.25rem; background: #fff; }
-.box h2 { margin: 0 0 0.5rem; font-size: 1.12rem; color: #222; }
-.box ul { margin: 0; padding-left: 1.15rem; }
-.box li { margin-bottom: 0.35rem; font-size: 0.95rem; }
-.go { display: inline-block; margin-top: 0.4rem; color: #c53a18; font-weight: 700; text-decoration: none; }
-.go:hover { text-decoration: underline; }
-.h { font-size: 1.35rem; color: #222; margin: 2.25rem 0 0.75rem; }
-.sub { margin: 0 0 0.75rem; color: #666; font-size: 0.93rem; }
-.links { list-style: none; margin: 0; padding: 0; }
-.links li { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid #f0e8e4; }
-.links a { color: #c53a18; font-weight: 600; text-decoration: none; }
-.links a:hover { text-decoration: underline; }
-.links span { color: #666; font-size: 0.88rem; }
-.next { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2rem 0 0; }
-.next a, .btn { display: inline-block; padding: 0.6rem 1.2rem; background: #d9431f; color: #fff; border: 1px solid #d9431f; border-radius: 8px; text-decoration: none; font: inherit; cursor: pointer; }
-.next a + a, .btn.ghost { background: #fff; color: #c53a18; }
-.reg.wide { max-width: 1400px; }
-.wide .scroll { overflow-x: auto; }
-.wide table { min-width: calc(8rem + var(--n, 2) * 10.5rem); table-layout: fixed; }
-.wide tbody th, .wide thead th:first-child { width: 8.5rem; position: sticky; left: 0; z-index: 1; }
-.wide tbody th { background: #fff; }
-.wide .grp th { background: #fff1ec; position: static; }
-.pickers { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
-.pickers .all { border: 1px solid #e3cfc7; background: #fff; color: #c53a18; border-radius: 6px; padding: 0.15rem 0.8rem; font: inherit; cursor: pointer; }
-.pickers label { cursor: pointer; }
-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.8rem; border-bottom: 1px solid #f0e8e4; }
-thead th { background: #2f3a4a; color: #fff; }
-tbody th { width: 10.5rem; color: #222; font-weight: 600; }
-.grp th { background: #fff1ec; color: #c53a18; width: auto; font-weight: 700; }
-.v { display: inline-block; margin-right: 0.5rem; padding: 0 0.5rem; border-radius: 4px; font-size: 0.82rem; font-weight: 700; }
-.v.ok { background: #e3f3e5; color: #1f6b2b; }
-.v.warn { background: #fdf0cf; color: #7a5200; }
-.v.no { background: #fde3e0; color: #a61f14; }
+.btn { display: inline-block; padding: 0.6rem 1.2rem; background: #d9431f; color: #fff; border: 1px solid #d9431f; border-radius: 8px; text-decoration: none; font: inherit; cursor: pointer; }
+.btn.ghost { background: #fff; color: #c53a18; }
 .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.seg { display: inline-flex; border: 1px solid #e3cfc7; border-radius: 8px; overflow: hidden; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid #e3cfc7; border-radius: 8px; overflow: hidden; }
 .seg button { border: 0; background: #fff; padding: 0.55rem 1.2rem; font: inherit; color: #555; cursor: pointer; }
 .seg button[aria-pressed='true'] { background: #d9431f; color: #fff; font-weight: 700; }
 .bar { height: 8px; background: #f3e9e5; border-radius: 99px; overflow: hidden; }
@@ -365,28 +216,8 @@ tbody th { width: 10.5rem; color: #222; font-weight: 600; }
 .acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .disc { margin: 2.5rem 0 0; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.85rem; color: #666; }
 .reg a:focus-visible, .reg button:focus-visible { outline: 2px solid #2f3a4a; outline-offset: 2px; }
-
 @media (max-width: 700px) {
   .head h1 { font-size: 1.6rem; }
-  .tabs { flex-wrap: wrap; overflow: visible; }
-  .tabs a { padding: 0.5rem 0.75rem; margin-bottom: 0; }
-  .grid { grid-template-columns: 1fr; }
-  .notice { grid-template-columns: 1fr; gap: 0.1rem; }
-  /* 表格改成逐項堆疊，不需左右捲動 */
-  thead { display: none; }
-  table, tbody, tr, th, td { display: block; width: auto; }
-  .wide table, .ctry { min-width: 0; }
-  .ctry td { padding-left: 6rem; }
-  tbody tr.main { border-bottom: 0; padding-bottom: 0; }
-  .diff th { padding: 0.5rem 0.6rem 0; }
-  .diff td.d { padding: 0.1rem 0.6rem 0.5rem; }
-  .diff td.d::before { content: none; }
-  .wide tbody th { position: static; width: auto; }
-  .seg { flex-wrap: wrap; }
-  tbody th { width: auto; border: 0; padding: 0.8rem 0.2rem 0.2rem; }
-  .grp th { padding: 0.45rem 0.7rem; margin-top: 0.8rem; }
-  td { border: 0; padding: 0.15rem 0.2rem 0.15rem 3.6rem; position: relative; }
-  td::before { content: attr(data-r); position: absolute; left: 0.2rem; color: #c53a18; font-weight: 700; }
-  tbody tr:not(.grp) { border-bottom: 1px solid #f0e8e4; padding-bottom: 0.6rem; }
+  .tabs a { flex: 1; text-align: center; padding: 0.6rem 0.2rem; font-size: 0.97rem; }
 }
 </style>

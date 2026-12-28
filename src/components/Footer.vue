@@ -2,24 +2,24 @@
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-section brand">
-        <h3>審盾橘</h3>
+        <h3>{{ L('審盾橘', 'aicheck') }}</h3>
         <p>{{ L('化粧品廣告審查與 PIF 合規服務。免費工具先檢查，專業人員簽署把關。', 'Cosmetic ad review and PIF compliance for Taiwan. Free tools first, qualified sign-off when needed.') }}</p>
       </div>
       <div class="footer-section">
         <h3>{{ L('服務與方案', 'Services') }}</h3>
-        <router-link to="/services">{{ L('服務與方案總覽', 'All services') }}</router-link>
-        <router-link to="/pif">{{ L('PIF 預檢・建檔', 'PIF pre-check and filing') }}</router-link>
-        <router-link to="/safety-assessment">{{ L('安全評估簽署', 'Safety assessment') }}</router-link>
+        <router-link :to="P('/services')">{{ L('服務與方案總覽', 'All services') }}</router-link>
+        <router-link :to="P('/pif')">{{ L('PIF 預檢・建檔', 'PIF pre-check and filing') }}</router-link>
+        <router-link :to="P('/safety-assessment')">{{ L('安全評估簽署', 'Safety assessment') }}</router-link>
       </div>
       <div class="footer-section">
         <h3>{{ L('免費工具', 'Free tools') }}</h3>
-        <router-link to="/ai-audit">{{ L('AI 廣告檢核', 'AI ad check (Chinese only)') }}</router-link>
-        <router-link to="/penalty-search">{{ L('違規廠商查詢', 'Penalty search') }}</router-link>
-        <router-link to="/restricted-ingredients">{{ L('禁限用成分查詢', 'Restricted ingredients') }}</router-link>
-        <router-link to="/ingredients-dictionary">{{ L('成分字典', 'Ingredient dictionary') }}</router-link>
-        <router-link to="/label-generator">{{ L('標籤產生器', 'Label generator') }}</router-link>
-        <router-link :to="L('', '/en') + '/regulations/tw'">{{ L('各國化妝品法規', 'Global regulations') }}</router-link>
-        <router-link to="/blog">{{ L('法規專欄', 'Blog') }}</router-link>
+        <router-link :to="P('/ai-audit')">{{ L('AI 廣告檢核', 'AI ad check (Chinese only)') }}</router-link>
+        <router-link :to="P('/penalty-search')">{{ L('違規廠商查詢', 'Penalty search') }}</router-link>
+        <router-link :to="P('/restricted-ingredients')">{{ L('禁限用成分查詢', 'Restricted ingredients') }}</router-link>
+        <router-link :to="P('/ingredients-dictionary')">{{ L('成分字典', 'Ingredient dictionary') }}</router-link>
+        <router-link :to="P('/label-generator')">{{ L('標籤產生器', 'Label generator') }}</router-link>
+        <router-link :to="P('/regulations')">{{ L('各國化妝品法規', 'Global regulations') }}</router-link>
+        <router-link :to="P('/blog')">{{ L('法規專欄', 'Blog') }}</router-link>
       </div>
       <div class="footer-section">
         <h3>{{ L('聯絡我們', 'Contact') }}</h3>
@@ -28,19 +28,20 @@
           <p class="qrcode-text">{{ L('Line 免費諮詢', 'Free consultation on LINE') }}</p>
           <img src="@/assets/line-qrcode.png" alt="Line QR Code" class="qrcode-image" />
         </div>
-        <router-link to="/about" class="contact-link">{{ L('聯絡方式與諮詢準備 →', 'Contact details →') }}</router-link>
+        <a v-if="INSTAGRAM" :href="`https://www.instagram.com/${INSTAGRAM}/`" target="_blank" rel="noopener noreferrer">Instagram @{{ INSTAGRAM }}</a>
+        <router-link :to="P('/about')" class="contact-link">{{ L('聯絡方式與諮詢準備 →', 'Contact details →') }}</router-link>
       </div>
     </div>
-    <div class="footer-bottom">© {{ year }} 審盾橘 aicheck.com.tw</div>
+    <div class="footer-bottom">© {{ year }} {{ L('審盾橘 ', '') }}aicheck.com.tw</div>
   </footer>
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router'
+import { useLang } from '@/i18n'
 
-const route = useRoute()
-// 目前只有法規頁有英文版，路徑以 /en/ 開頭
-const L = (zh, en) => (route.path.startsWith('/en/') ? en : zh)
+const { L, P } = useLang()
+// IG 帳號（不含 @）。填好後頁尾會自動出現連結
+const INSTAGRAM = ''
 const year = new Date().getFullYear()
 </script>
 

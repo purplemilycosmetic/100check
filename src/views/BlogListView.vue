@@ -34,6 +34,7 @@ import { ref, onMounted } from 'vue'
 import { useHead } from '@unhead/vue'
 import ArticleCover from '@/components/ArticleCover.vue'
 import { supabase } from '@/supabaseClient'
+import { T, dateLocale } from '@/i18n'
 
 useHead({
   title: '化妝品法規專欄｜化粧品廣告合規知識 - 審盾橘',
@@ -49,7 +50,7 @@ const loading = ref(true)
 
 onMounted(async () => {
   const { data } = await supabase
-    .from('articles')
+    .from(T('articles'))
     .select('id, title, slug, summary, cover_image, created_at')
     .eq('published', true)
     .order('created_at', { ascending: false })
@@ -59,7 +60,7 @@ onMounted(async () => {
 })
 
 function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })
+  return new Date(iso).toLocaleDateString(dateLocale(), { year: 'numeric', month: 'long', day: 'numeric' })
 }
 </script>
 

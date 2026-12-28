@@ -3,7 +3,7 @@
     <section class="hero">
       <h1>化粧品中文標籤產生器</h1>
       <p class="subtitle">依《化粧品衛生安全管理法》必要標示事項，填好欄位自動組成合規標籤內容</p>
-      <p class="subtitle">要賣到其他國家？先看 <router-link to="/regulations/compare" style="color:#c53a18">各國化妝品標示與法規比較</router-link></p>
+      <p class="subtitle">要賣到其他國家？先看 <router-link to="/regulations" style="color:#c53a18">各國化妝品標示與法規比較</router-link></p>
     </section>
 
     <section class="form-section">
@@ -146,7 +146,7 @@
       <template v-if="!missingFields.length">
         <div class="label-preview">
           <h3>標籤內容預覽</h3>
-          <pre>{{ labelText }}</pre>
+          <pre data-zh lang="zh-Hant">{{ labelText }}</pre>
         </div>
         <button class="copy-btn" @click="copyText">{{ copied ? '已複製 ✓' : '複製標籤內容' }}</button>
       </template>

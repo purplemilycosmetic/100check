@@ -112,6 +112,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useHead } from '@unhead/vue'
 import { supabase } from '@/supabaseClient'
+import { T } from '@/i18n'
 
 useHead({
   title: '保養品成分字典 - 審盾橘',
@@ -132,7 +133,7 @@ const generateError = ref('')
 onMounted(async () => {
   try {
     const { data, error } = await supabase
-      .from('ingredients_dictionary')
+      .from(T('ingredients_dictionary'))
       .select('*')
       .order('name_zh', { ascending: true })
     if (error) throw error

@@ -15,7 +15,7 @@
           :maxlength="maxLength"
           @input="updateCharCount"
         ></textarea>
-        <div class="highlight-area" v-html="highlightedText"></div>
+        <div class="highlight-area" data-zh v-html="highlightedText"></div>
       </div>
       <div class="char-count" :class="{ warning: charCount > maxLength }">
         字數：{{ charCount }} / {{ maxLength }}
@@ -59,6 +59,7 @@
 <script>
 import { useHead } from '@unhead/vue'
 import { supabase } from '../supabaseClient'
+import { isEn, lookup } from '../i18n'
 
 export default {
   name: 'AIAuditView',
@@ -133,6 +134,10 @@ export default {
         allData = allData.concat(data)
         if (data.length < PAGE) break
         page++
+      }
+      if (isEn()) {
+        const en = await lookup(supabase, allData.map((w) => w.fix_suggestion))
+        allData.forEach((w) => { w.fix_suggestion = en.get(w.fix_suggestion) || w.fix_suggestion })
       }
       this.forbiddenWordsList = allData
       console.log(`詞庫載入完成：${allData.length} 筆（共 ${page + 1} 頁）`)

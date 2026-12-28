@@ -8,37 +8,38 @@
         <span></span>
       </div>
       <div class="header-left">
-        <router-link to="/" class="logo-btn">
+        <router-link :to="P('/')" class="logo-btn">
           <img src="@/assets/logo.png" alt="審盾橘" class="logo-image" />
         </router-link>
       </div>
       <nav :class="{ 'active': isMenuOpen }">
-        <router-link to="/" exact>{{ L('首頁', 'Home') }}</router-link>
-        <router-link to="/ai-audit">{{ L('AI廣告檢核', 'Ad Check (Chinese)') }}</router-link>
-        <router-link to="/pif">{{ L('PIF 預檢', 'PIF') }}</router-link>
-        <router-link to="/services">{{ L('服務與方案', 'Services') }}</router-link>
-        <router-link :to="L('', '/en') + '/regulations/tw'" :class="{ 'router-link-active': $route.path.includes('/regulations/') }">{{ L('各國化妝品法規', 'Regulations') }}</router-link>
-        <router-link to="/blog">{{ L('法規專欄', 'Blog') }}</router-link>
+        <router-link :to="P('/')" exact>{{ L('首頁', 'Home') }}</router-link>
+        <router-link :to="P('/ai-audit')">{{ L('AI廣告檢核', 'Ad Check (Chinese)') }}</router-link>
+        <router-link :to="P('/pif')">{{ L('PIF 預檢', 'PIF') }}</router-link>
+        <router-link :to="P('/services')">{{ L('服務與方案', 'Services') }}</router-link>
+        <router-link :to="P('/regulations')" :class="{ 'router-link-active': $route.path.includes('/regulations/') }">{{ L('各國化妝品法規', 'Regulations') }}</router-link>
+        <router-link :to="P('/blog')">{{ L('法規專欄', 'Blog') }}</router-link>
         <div class="nav-dropdown" :class="{ open: openDropdown === 'tools' }">
           <button type="button" class="dropdown-trigger" @click="toggleDropdown('tools')">
             {{ L('小工具', 'Tools') }} <span class="caret">▾</span>
           </button>
           <div class="dropdown-menu">
-            <router-link to="/penalty-search">{{ L('違規廠商查詢', 'Penalty search') }}</router-link>
-            <router-link to="/restricted-ingredients">{{ L('禁限用成分查詢', 'Restricted ingredients') }}</router-link>
-            <router-link to="/ingredients-dictionary">{{ L('成分字典', 'Ingredient dictionary') }}</router-link>
-            <router-link to="/label-generator">{{ L('標籤產生器', 'Label generator') }}</router-link>
-            <router-link to="/reference-links">{{ L('常用參考網站', 'Reference sites') }}</router-link>
-            <router-link to="/dv-greencard">{{ L('美國綠卡抽籤審核模擬', 'US DV lottery simulator') }}</router-link>
+            <router-link :to="P('/penalty-search')">{{ L('違規廠商查詢', 'Penalty search') }}</router-link>
+            <router-link :to="P('/restricted-ingredients')">{{ L('禁限用成分查詢', 'Restricted ingredients') }}</router-link>
+            <router-link :to="P('/ingredients-dictionary')">{{ L('成分字典', 'Ingredient dictionary') }}</router-link>
+            <router-link :to="P('/label-generator')">{{ L('標籤產生器', 'Label generator') }}</router-link>
+            <router-link :to="P('/reference-links')">{{ L('常用參考網站', 'Reference sites') }}</router-link>
+            <router-link :to="P('/dv-greencard')">{{ L('美國綠卡抽籤審核模擬', 'US DV lottery simulator') }}</router-link>
           </div>
         </div>
-        <router-link to="/about" class="nav-contact">{{ L('聯絡我們', 'Contact') }}</router-link>
+        <router-link :to="P('/about')" class="nav-contact">{{ L('聯絡我們', 'Contact') }}</router-link>
+        <a :href="other" class="nav-lang" data-lang :lang="en ? 'zh-Hant' : 'en'" @click.prevent="switchLang(other)">{{ en ? '中文' : 'EN' }}</a>
       </nav>
     </header>
 
     <!-- 主內容 -->
     <main class="content">
-      <router-view />
+      <router-view :key="en ? 'en' : 'zh'" />
     </main>
     <!-- 頁尾 -->
     <Footer />
@@ -46,11 +47,19 @@
 </template>
 
 <script>
+import { useHead } from '@unhead/vue'
 import Footer from './components/Footer.vue'
+import { switchLang } from './router'
+import { useLang } from './i18n'
 
 export default {
   components: {
     Footer
+  },
+  setup() {
+    const lang = useLang()
+    useHead({ htmlAttrs: { lang: () => (lang.en.value ? 'en' : 'zh-Hant-TW') } })
+    return { ...lang, switchLang }
   },
   data() {
     return {
@@ -59,8 +68,6 @@ export default {
     }
   },
   methods: {
-    // 目前只有法規頁有英文版，路徑以 /en/ 開頭
-    L(zh, en) { return this.$route.path.startsWith('/en/') ? en : zh },
     toggleMenu() {
       this.isMenuOpen = !this.isMenuOpen
     },
@@ -79,6 +86,8 @@ export default {
 
 <style>
 body { margin: 0; }
+/* 英文封面標題較長，縮小字級 */
+html[lang='en'] svg.cover .label { font-size: 15px; }
 </style>
 
 <style scoped>
@@ -86,6 +95,8 @@ body { margin: 0; }
 #app {
   font-family: Arial, sans-serif;
 }
+
+nav a.nav-lang { padding: 0.3rem 0.8rem; border: 1px solid #ccc; border-radius: 99px; font-size: 0.95rem; }
 
 /* 固定首欄 */
 .fixed-header {
@@ -378,8 +389,8 @@ nav a.nav-contact:hover {
   }
 
   nav a {
-    margin: 0 0.75rem;
-    font-size: 0.9375rem;
+    margin: 0 0.45rem;
+    font-size: 0.9rem;
   }
 
   .content {
@@ -401,7 +412,7 @@ nav a.nav-contact:hover {
   }
 
   nav a {
-    margin: 0 1.25rem;
+    margin: 0 clamp(0.5rem, 1.3vw, 1.25rem);
     font-size: 1.0625rem;
   }
 

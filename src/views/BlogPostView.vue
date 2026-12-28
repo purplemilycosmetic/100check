@@ -8,6 +8,7 @@
         <header class="post-header">
           <p class="post-date">{{ formatDate(article.created_at) }}</p>
           <h1>{{ article.title }}</h1>
+          <p v-if="article.title_zh" class="mt" lang="en">Machine translation from Chinese, for reference. {{ article.translated ? '' : 'This article has not been translated yet.' }}</p>
           <p class="post-summary">{{ article.summary }}</p>
           <ArticleCover :article="article" class="post-cover" />
         </header>
@@ -39,6 +40,7 @@ import { useHead } from '@unhead/vue'
 import { marked } from 'marked'
 import ArticleCover from '@/components/ArticleCover.vue'
 import { supabase } from '@/supabaseClient'
+import { T, dateLocale } from '@/i18n'
 
 const route = useRoute()
 const article = ref(null)
@@ -46,7 +48,7 @@ const loading = ref(true)
 
 onMounted(async () => {
   const { data } = await supabase
-    .from('articles')
+    .from(T('articles'))
     .select('*')
     .eq('slug', route.params.slug)
     .eq('published', true)
@@ -67,15 +69,18 @@ useHead(computed(() => ({
     { property: 'og:title', content: article.value ? `${article.value.title} - 審盾橘` : '審盾橘' },
     { property: 'og:description', content: article.value?.summary || '' },
     { property: 'og:image', content: article.value?.cover_image || 'https://www.aicheck.com.tw/og-image.png' },
+    { property: 'og:url', content: `https://www.aicheck.com.tw/blog/${route.params.slug}` },
   ],
+  link: [{ rel: 'canonical', href: `https://www.aicheck.com.tw/blog/${route.params.slug}` }],
 })))
 
 function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })
+  return new Date(iso).toLocaleDateString(dateLocale(), { year: 'numeric', month: 'long', day: 'numeric' })
 }
 </script>
 
 <style scoped>
+.mt { font-size: 0.88rem; color: #666; }
 .blog-post-page {
   max-width: 760px;
   margin: 0 auto;

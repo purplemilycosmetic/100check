@@ -1,5 +1,128 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import { isEnPath, startEnglish, sweep } from '../i18n'
+
+const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView,
+  },
+  {
+    path: '/contact',
+    redirect: (to) => ({ path: '/about', query: to.query }),
+  },
+  {
+    path: '/about',
+    name: 'about',
+    // route level code-splitting
+    // this generates a separate chunk (About.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () => import('../views/AboutView.vue'),
+  },     
+   {
+    path: '/services',
+    name: 'services',
+    // route level code-splitting
+    // this generates a separate chunk (About.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () => import('../views/ServicesView.vue'),
+  },
+   {
+    // 舊網址 /PIF 轉到 /pif（sensitive：只攔大寫，避免 /pif 也被導向而無限迴圈）
+    path: '/PIF',
+    redirect: '/pif',
+    sensitive: true,
+  },
+   {
+    // 方案介紹已併入「服務與方案」
+    path: '/plan',
+    redirect: '/services#plans',
+  },
+  {
+    path: '/NewsView',
+    name: 'NewsView',
+    // route level code-splitting
+    // this generates a separate chunk (About.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () => import('../views/NewsView.vue'),
+  },
+     {
+    path: '/ai-audit',
+    name: 'ai-audit',
+    component: () => import('../views/AIAuditView.vue'),
+  },
+  {
+    path: '/ad-review',
+    name: 'ad-review',
+    component: () => import('../views/AdReviewView.vue'),
+  },
+  {
+    path: '/pif',
+    name: 'pif-landing',
+    component: () => import('../views/PIFLandingView.vue'),
+  },
+  {
+    path: '/safety-assessment',
+    name: 'safety-assessment',
+    component: () => import('../views/SafetyAssessmentView.vue'),
+  },
+  {
+    path: '/label-generator',
+    name: 'label-generator',
+    component: () => import('../views/LabelGeneratorView.vue'),
+  },
+  { path: '/regulations', redirect: '/regulations/overview' },
+  {
+    // 各國化妝品法規：tab 為地區 id 或 overview、compare、timeline、checklist
+    path: '/regulations/:tab',
+    name: 'regulations',
+    component: () => import('../views/RegulationsView.vue'),
+  },
+  {
+    path: '/reference-links',
+    name: 'reference-links',
+    component: () => import('../views/ReferenceLinksView.vue'),
+  },
+  {
+    path: '/restricted-ingredients',
+    name: 'restricted-ingredients',
+    component: () => import('../views/RestrictedIngredientsView.vue'),
+  },
+  {
+    path: '/penalty-search',
+    name: 'penalty-search',
+    component: () => import('../views/PenaltySearchView.vue'),
+  },
+  {
+    path: '/ingredients-dictionary',
+    name: 'ingredients-dictionary',
+    component: () => import('../views/IngredientsDictionaryView.vue'),
+  },
+  {
+    path: '/dv-greencard',
+    name: 'dv-greencard',
+    component: () => import('../views/DvGreencardView.vue'),
+  },
+  {
+    path: '/blog',
+    name: 'blog',
+    component: () => import('../views/BlogListView.vue'),
+  },
+  {
+    path: '/blog/:slug',
+    name: 'blog-post',
+    component: () => import('../views/BlogPostView.vue'),
+  },
+]
+
+// 英文版：每個頁面都有對應的 /en 網址，用同一個元件
+const enRoutes = routes
+  .filter((r) => r.component || typeof r.redirect === 'string')
+  .map((r) => {
+    const path = r.path === '/' ? '/en' : `/en${r.path}`
+    return r.component ? { ...r, path, name: `${r.name}-en` } : { ...r, path, redirect: `/en${r.redirect}` }
+  })
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -11,123 +134,27 @@ const router = createRouter({
     return { top: 0 }
   },
   routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView,
-    },
-    {
-      path: '/contact',
-      redirect: (to) => ({ path: '/about', query: to.query }),
-    },
-    {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
-    },     
-     {
-      path: '/services',
-      name: 'services',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/ServicesView.vue'),
-    },
-     {
-      // 舊網址 /PIF 轉到 /pif（sensitive：只攔大寫，避免 /pif 也被導向而無限迴圈）
-      path: '/PIF',
-      redirect: '/pif',
-      sensitive: true,
-    },
-     {
-      // 方案介紹已併入「服務與方案」
-      path: '/plan',
-      redirect: '/services#plans',
-    },
-    {
-      path: '/NewsView',
-      name: 'NewsView',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/NewsView.vue'),
-    },
-       {
-      path: '/ai-audit',
-      name: 'ai-audit',
-      component: () => import('../views/AIAuditView.vue'),
-    },
-    {
-      path: '/ad-review',
-      name: 'ad-review',
-      component: () => import('../views/AdReviewView.vue'),
-    },
-    {
-      path: '/pif',
-      name: 'pif-landing',
-      component: () => import('../views/PIFLandingView.vue'),
-    },
-    {
-      path: '/safety-assessment',
-      name: 'safety-assessment',
-      component: () => import('../views/SafetyAssessmentView.vue'),
-    },
-    {
-      path: '/label-generator',
-      name: 'label-generator',
-      component: () => import('../views/LabelGeneratorView.vue'),
-    },
-    { path: '/regulations', redirect: '/regulations/tw' },
-    {
-      // 各國法規：tab 為地區 id、compare 或 checklist，不認得的值由頁面導回台灣
-      path: '/regulations/:tab',
-      name: 'regulations',
-      component: () => import('../views/RegulationsView.vue'),
-    },
-    { path: '/en', redirect: '/en/regulations/tw' },
-    { path: '/en/regulations', redirect: '/en/regulations/tw' },
-    { path: '/en/regulations/:tab', name: 'regulations-en', component: () => import('../views/RegulationsView.vue') },
-    {
-      path: '/reference-links',
-      name: 'reference-links',
-      component: () => import('../views/ReferenceLinksView.vue'),
-    },
-    {
-      path: '/restricted-ingredients',
-      name: 'restricted-ingredients',
-      component: () => import('../views/RestrictedIngredientsView.vue'),
-    },
-    {
-      path: '/penalty-search',
-      name: 'penalty-search',
-      component: () => import('../views/PenaltySearchView.vue'),
-    },
-    {
-      path: '/ingredients-dictionary',
-      name: 'ingredients-dictionary',
-      component: () => import('../views/IngredientsDictionaryView.vue'),
-    },
-    {
-      path: '/dv-greencard',
-      name: 'dv-greencard',
-      component: () => import('../views/DvGreencardView.vue'),
-    },
-    {
-      path: '/blog',
-      name: 'blog',
-      component: () => import('../views/BlogListView.vue'),
-    },
-    {
-      path: '/blog/:slug',
-      name: 'blog-post',
-      component: () => import('../views/BlogPostView.vue'),
-    },
+    ...routes,
+    ...enRoutes,
+    { path: '/en/:pathMatch(.*)*', redirect: '/en' },
     // 不存在的網址（含已移除的登入頁）回首頁
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
+
+let switching = false
+// 在英文版裡點站內連結時留在英文版；切換語言（switchLang）除外
+router.beforeEach(async (to, from) => {
+  if (isEnPath(to.path)) { await startEnglish(); return true }
+  if (from.matched.length && isEnPath(from.path) && !switching) return `/en${to.fullPath === '/' ? '' : to.fullPath}`
+  return true
+})
+router.afterEach(() => { switching = false; setTimeout(sweep) })
+
+/** 切換語言 */
+export function switchLang(path) {
+  switching = true
+  return router.push(path)
+}
 
 export default router

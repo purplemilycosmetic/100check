@@ -92,6 +92,7 @@ import adImg from '@/assets/廣告審核放大鏡圖.jpg'
 import aiImg from '@/assets/一鍵快速審查.png'
 import signImg from '@/assets/簽署圖.jpg'
 import { supabase } from '@/supabaseClient'
+import { T } from '@/i18n'
 
 // 圖示為自行繪製的線條圖（24x24）
 const TOOLS = [
@@ -154,7 +155,7 @@ export default {
   },
   methods: {
     async loadArticles() {
-      const { data, error } = await supabase.from('articles').select('id, title, slug, summary, cover_image, created_at')
+      const { data, error } = await supabase.from(T('articles')).select('id, title, slug, summary, cover_image, created_at')
         .eq('published', true).order('created_at', { ascending: false }).limit(4)
       if (error) console.error('文章載入失敗:', error)
       this.articles = data || []

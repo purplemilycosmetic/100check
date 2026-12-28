@@ -59,23 +59,23 @@
     </div>
 
     <div class="cards">
-      <section v-for="row in FACTORY_ROWS" :key="row.en">
-        <h3>{{ row[lang] }}</h3>
+      <details v-for="row in FACTORY_ROWS" :key="row.en">
+        <summary>{{ row[lang] }}</summary>
         <dl><template v-for="r in regions" :key="r.id"><dt>{{ r.name }}</dt><dd>{{ row[r.id]?.[lang] || '—' }}</dd></template></dl>
-      </section>
+      </details>
     </div>
   </div>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
-import { PHASES, PRODUCT_TYPES, PRODUCT, FACTORY, FACTORY_ROWS } from '@/data/timelines'
+import { PHASES, PRODUCT_TYPES, TESTS, PRODUCT, FACTORY, FACTORY_ROWS } from '@/data/timelines'
 
 const props = defineProps({ lang: { type: String, required: true }, regions: { type: Array, required: true } })
 const TXT = {
   zh: {
     h1: '產品端：從定配方到上市要多久', type: '產品類型', about: '約', wk: '週', axis: '橫軸為月份，色塊內的數字是週數。點地區名稱可看詳細甘特圖。',
-    assume: '假設台灣製造、配方已定案、找得到當地負責公司，且安定性採加速試驗。除下方列出的法定時間外，週數都是規劃用的估計值，不是官方時程。',
+    assume: '假設台灣製造、配方已定案、找得到當地負責公司，且安定性採加速試驗。除下方列出的法定時間外，週數都是規劃用的估計值，不是官方時程。試驗看產品不看國家，所以各地都是 12 週；安定性、微生物和功效試驗同時進行。',
     h2: '甘特圖', pick: '淡色虛框表示可以提前開始準備，直線是可上市的時間點。',
     gnote: '斜線為建議但非強制，或上市後才到期的期限。', legal: '法定或官方公布的時間',
     h3: '工廠端：前置準備比較', fassume: '以還沒有 ISO 22716 證明的工廠估算：改善約 12 週，驗證約 6 週。已有證明的工廠只需要看橘紅色那一段。',
@@ -84,7 +84,7 @@ const TXT = {
   },
   en: {
     h1: 'Product side: from final formula to launch', type: 'Product type', about: 'About', wk: 'weeks', axis: 'Axis in months; numbers in the bars are weeks. Select a market name for its detailed Gantt chart.',
-    assume: 'Assumes manufacture in Taiwan, a final formula, an available local partner and accelerated stability testing. Apart from the legal times listed below, the weeks are planning estimates, not official schedules.',
+    assume: 'Assumes manufacture in Taiwan, a final formula, an available local partner and accelerated stability testing. Apart from the legal times listed below, the weeks are planning estimates, not official schedules. Testing depends on the product, not the country, so it is 12 weeks everywhere; stability, microbiology and efficacy tests run in parallel.',
     h2: ' Gantt chart', pick: 'Dashed boxes show work that can start early. The vertical line marks the earliest launch.',
     gnote: 'Hatched bars are recommended but not mandatory, or deadlines that fall after launch.', legal: 'Legal or officially published times',
     h3: 'Factory side: preparation compared', fassume: 'For a plant without ISO 22716: about 12 weeks of improvements plus 6 weeks of certification. A certified plant only needs the red part.',
@@ -111,7 +111,8 @@ const gantt = computed(() => {
   const out = []
   let at = 0
   s.forEach((w, i) => {
-    if (w) out.push({ label: t.value.short[i], s: at, w, c: PHASES[i].c, lead: i === 2 ? Math.min(6, s[1]) : 0 })
+    if (i === 1) TESTS.filter((x) => !x.extra || type.value !== 'basic').forEach((x) => out.push({ label: x[props.lang], s: at, w: x.w, c: PHASES[1].c }))
+    else if (w) out.push({ label: t.value.short[i], s: at, w, c: PHASES[i].c, lead: i === 2 ? Math.min(6, s[1]) : 0 })
     at += w
   })
   out.push({ label: t.value.fgmp, s: 0, w: f.gmp, c: '#4f7cac', opt: !f.must })
@@ -151,8 +152,9 @@ button.nm[aria-pressed='true'] { color: #222; text-decoration: none; }
 .unit { margin: 0.6rem 0 0; font-size: 0.85rem; color: #666; }
 .lg { margin-bottom: 0.2rem; }
 .dots { margin: 0; padding-left: 1.2rem; }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-top: 1.25rem; }
-.cards h3 { margin: 1.1rem 0 0.4rem; font-size: 1.05rem; color: #222; }
+.cards { margin-top: 1.25rem; }
+.cards details { border-bottom: 1px solid #f0e8e4; }
+.cards summary { padding: 0.75rem 0; font-weight: 600; color: #222; cursor: pointer; }
 .cards dl { display: grid; grid-template-columns: 4rem 1fr; margin: 0; font-size: 0.93rem; }
 .cards dt, .cards dd { margin: 0; padding: 0.35rem 0; border-bottom: 1px solid #f0e8e4; }
 .cards dt { font-weight: 600; color: #c53a18; }
@@ -162,7 +164,6 @@ button:focus-visible { outline: 2px solid #2f3a4a; outline-offset: 2px; }
   .axis { margin-left: 0; }
   .row { display: block; padding: 0.35rem 0; }
   .nm { display: block; padding: 0 0 0.15rem; }
-  .cards { grid-template-columns: 1fr; }
   .tot { position: absolute; right: 0; top: -1.4rem; }
 }
 </style>

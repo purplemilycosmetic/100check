@@ -167,6 +167,7 @@
 import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { supabase } from '@/supabaseClient'
+import { T } from '@/i18n'
 
 useHead({
   title: '台灣禁用／限用成分查詢 - 審盾橘',
@@ -207,7 +208,7 @@ async function queryIngredient(term) {
   const q = `%${term}%`
   // CAS 號碼不做模糊比對（號碼相似不代表是同一物質），只比對成分名／INCI名
   const { data, error } = await supabase
-    .from('restricted_ingredients')
+    .from(T('restricted_ingredients'))
     .select('*')
     .or(`name.ilike.${q},inci_name.ilike.${q},cas_no.eq.${term}`)
     .order('category', { ascending: true })
