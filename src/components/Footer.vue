@@ -24,14 +24,16 @@
       <div class="footer-section">
         <h3>{{ L('聯絡我們', 'Contact') }}</h3>
         <a href="mailto:adchecktw@gmail.com">adchecktw@gmail.com</a>
-        <div class="qrcode-container">
-          <p class="qrcode-text">{{ L('Line 免費諮詢', 'Free consultation on LINE') }}</p>
-          <img src="@/assets/line-qrcode.png" alt="Line QR Code" class="qrcode-image" />
+        <div class="qrs">
+          <div>
+            <p class="qrcode-text">{{ L('LINE 免費諮詢', 'Chat on LINE') }}</p>
+            <img src="@/assets/line-qrcode.png" alt="LINE QR Code" class="qrcode-image" />
+          </div>
+          <a :href="`https://www.instagram.com/${INSTAGRAM}/`" target="_blank" rel="noopener noreferrer">
+            <span class="qrcode-text">@{{ INSTAGRAM }}</span>
+            <img src="@/assets/ig-qrcode.png" :alt="`Instagram @${INSTAGRAM} QR Code`" class="qrcode-image" />
+          </a>
         </div>
-        <a v-if="INSTAGRAM" :href="`https://www.instagram.com/${INSTAGRAM}/`" target="_blank" rel="noopener noreferrer" class="ig">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5L9 4.5h6L16.5 7H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z" /><circle cx="12" cy="12.8" r="3.6" /></svg>
-          <span>Instagram<br /><b>@{{ INSTAGRAM }}</b></span>
-        </a>
         <router-link :to="P('/about')" class="contact-link">{{ L('聯絡方式與諮詢準備 →', 'Contact details →') }}</router-link>
       </div>
     </div>
@@ -43,7 +45,7 @@
 import { useLang } from '@/i18n'
 
 const { L, P } = useLang()
-// IG 帳號（不含 @）。填好後頁尾會自動出現連結
+// IG 帳號（不含 @）；換帳號時 ig-qrcode.png 也要一起換
 const INSTAGRAM = 'cosmetic_tw'
 const year = new Date().getFullYear()
 </script>
@@ -56,9 +58,10 @@ const year = new Date().getFullYear()
 .footer-section a { display: block; font-size: 14px; margin: 6px 0; color: #444; text-decoration: none; line-height: 1.6; }
 .footer-section a:hover { color: #ff5733; }
 .brand p { color: #666; max-width: 260px; }
-.qrcode-container { display: flex; flex-direction: column; align-items: flex-start; margin-top: 8px; }
-.qrcode-text { font-size: 13px; color: #ff5733 !important; margin: 0 0 4px !important; font-weight: bold; }
-.qrcode-image { width: 80px; height: 80px; object-fit: contain; }
+.qrs { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0; }
+.footer-section .qrs a { margin: 0; }
+.footer-section .qrcode-text { display: block; margin: 0 0 4px; font-size: 13px; line-height: 1.6; color: #e04e2d; font-weight: bold; }
+.qrcode-image { display: block; width: 96px; height: 96px; object-fit: contain; background: #fff; }
 .contact-link { color: #e04e2d !important; font-weight: 600; }
 .footer-bottom { max-width: 1200px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid #e6e6e6; font-size: 12px; color: #999; text-align: center; }
 
@@ -70,10 +73,7 @@ const year = new Date().getFullYear()
   .footer-content { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
   .brand, .footer-section:last-child { grid-column: 1 / -1; text-align: center; }
   .brand p { margin: 0 auto; }
-  .qrcode-container { align-items: center; }
+  .qrs { justify-content: center; }
+  .qrcode-image { margin-inline: auto; }
 }
-a.ig.ig.ig { display: flex; width: fit-content; align-items: center; gap: 0.6rem; margin: 0.4rem 0; line-height: 1.35; text-align: left; }
-.ig svg { box-sizing: border-box; flex: none; width: 2.4rem; height: 2.4rem; padding: 0.5rem; border-radius: 50%; background: #d9441e; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
-.ig b { color: #d9441e; }
-@media (max-width: 560px) { a.ig.ig.ig { margin-inline: auto; } }
 </style>
