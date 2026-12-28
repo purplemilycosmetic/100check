@@ -1,12 +1,12 @@
 <!--
-  各國法規（/regulations/:tab）
+  各國化妝品法規（/regulations/:tab）
   tab：地區 id（tw、eu…）、compare（比較）、checklist（審核流程）
   內容全部來自 src/data/regulations.js，新增地區只要改資料檔。
 -->
 <template>
-  <main class="reg">
+  <main class="reg" :class="{ wide: tab === 'compare' }">
     <header class="head">
-      <h1>各國化粧品法規</h1>
+      <h1>各國化妝品法規</h1>
       <p>各地法規重點、官方連結、差異比較，以及上架與廣告的審核流程。</p>
     </header>
 
@@ -20,7 +20,7 @@
     <template v-if="region">
       <section class="lead">
         <p>{{ region.intro }}</p>
-        <p class="meta">主管機關：{{ region.authority }}　｜　最後查證：{{ region.checked }}</p>
+        <p class="meta">主管機關：{{ region.authority }}　｜　最後更新：{{ region.checked }}</p>
       </section>
 
       <section class="notices" aria-label="近期重點">
@@ -54,12 +54,13 @@
     <!-- ═══ 比較 ═══ -->
     <template v-else-if="tab === 'compare'">
       <div v-if="REGIONS.length > 2" class="pickers">
-        <span>比較地區：</span>
+        <span>選擇要比較的地區：</span>
         <label v-for="r in REGIONS" :key="r.id"><input v-model="picked" type="checkbox" :value="r.id" />{{ r.name }}</label>
+        <button type="button" class="all" @click="picked = REGIONS.map((r) => r.id)">全選</button>
       </div>
 
       <h2 class="h">上架、標示、廣告一次對照</h2>
-      <div class="scroll">
+      <div class="scroll" :style="{ '--n': shown.length }">
         <table>
           <thead><tr><th scope="col">項目</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
           <tbody v-for="g in groups" :key="g.name">
@@ -74,7 +75,7 @@
 
       <h2 class="h">同一句文案，各地怎麼看</h2>
       <p class="sub">以下是方向判斷，實際仍看整體廣告內容與佐證資料。</p>
-      <div class="scroll">
+      <div class="scroll" :style="{ '--n': shown.length }">
         <table>
           <thead><tr><th scope="col">文案</th><th v-for="r in shown" :key="r.id" scope="col">{{ r.name }}</th></tr></thead>
           <tbody>
@@ -141,7 +142,9 @@ watch(tab, (t) => {
 }, { immediate: true })
 
 // ─── 比較 ───
-const picked = ref(REGIONS.map((r) => r.id))
+// 手機版面窄，先放前兩個地區，其他由使用者勾選
+const isNarrow = typeof window !== 'undefined' && window.innerWidth <= 700
+const picked = ref((isNarrow ? REGIONS.slice(0, 2) : REGIONS).map((r) => r.id))
 const shown = computed(() => {
   const s = REGIONS.filter((r) => picked.value.includes(r.id))
   return s.length ? s : REGIONS
@@ -183,9 +186,9 @@ async function copyTodo() {
 
 // ─── SEO ───
 const seo = computed(() => {
-  if (region.value) return { t: `${region.value.name}化粧品法規重點與官方連結｜上架、標示、廣告 - 審盾橘`, d: region.value.intro }
-  if (tab.value === 'compare') return { t: `${REGIONS.map((r) => r.name).join('、')}化粧品法規比較｜PIF、標示、廣告差異 - 審盾橘`, d: '對照各國化粧品上市前登錄、PIF、安全評估、標示、香料過敏原、廣告宣稱與罰則差異。' }
-  return { t: '化粧品上架與廣告審核流程檢查表｜各國適用 - 審盾橘', d: '依目標市場逐項檢查化粧品上架準備與廣告審核，可勾選進度並複製未完成項目。' }
+  if (region.value) return { t: `${region.value.name}化妝品法規重點與官方連結｜上架、標示、廣告 - 審盾橘`, d: region.value.intro }
+  if (tab.value === 'compare') return { t: `${REGIONS.map((r) => r.name).join('、')}化妝品法規比較｜PIF、標示、廣告差異 - 審盾橘`, d: '對照各國化妝品上市前登錄、PIF、安全評估、標示、香料過敏原、廣告宣稱與罰則差異。' }
+  return { t: '化妝品上架與廣告審核流程檢查表｜各國適用 - 審盾橘', d: '依目標市場逐項檢查化妝品上架準備與廣告審核，可勾選進度並複製未完成項目。' }
 })
 const url = computed(() => `https://www.aicheck.com.tw/regulations/${tab.value}`)
 useHead({
@@ -232,7 +235,14 @@ useHead({
 .next { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2rem 0 0; }
 .next a, .btn { display: inline-block; padding: 0.6rem 1.2rem; background: #d9431f; color: #fff; border: 1px solid #d9431f; border-radius: 8px; text-decoration: none; font: inherit; cursor: pointer; }
 .next a + a, .btn.ghost { background: #fff; color: #c53a18; }
-.pickers { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.reg.wide { max-width: 1400px; }
+.wide .scroll { overflow-x: auto; }
+.wide table { min-width: calc(8rem + var(--n, 2) * 10.5rem); table-layout: fixed; }
+.wide tbody th, .wide thead th:first-child { width: 8.5rem; position: sticky; left: 0; z-index: 1; }
+.wide tbody th { background: #fff; }
+.wide .grp th { background: #fff1ec; position: static; }
+.pickers { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+.pickers .all { border: 1px solid #e3cfc7; background: #fff; color: #c53a18; border-radius: 6px; padding: 0.15rem 0.8rem; font: inherit; cursor: pointer; }
 .pickers label { cursor: pointer; }
 table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.8rem; border-bottom: 1px solid #f0e8e4; }
@@ -262,12 +272,16 @@ tbody th { width: 10.5rem; color: #222; font-weight: 600; }
 
 @media (max-width: 700px) {
   .head h1 { font-size: 1.6rem; }
-  .tabs a { padding: 0.6rem 0.75rem; }
+  .tabs { flex-wrap: wrap; overflow: visible; }
+  .tabs a { padding: 0.5rem 0.75rem; margin-bottom: 0; }
   .grid { grid-template-columns: 1fr; }
   .notice { grid-template-columns: 1fr; gap: 0.1rem; }
   /* 表格改成逐項堆疊，不需左右捲動 */
   thead { display: none; }
   table, tbody, tr, th, td { display: block; width: auto; }
+  .wide table { min-width: 0; }
+  .wide tbody th { position: static; width: auto; }
+  .seg { flex-wrap: wrap; }
   tbody th { width: auto; border: 0; padding: 0.8rem 0.2rem 0.2rem; }
   .grp th { padding: 0.45rem 0.7rem; margin-top: 0.8rem; }
   td { border: 0; padding: 0.15rem 0.2rem 0.15rem 3.6rem; position: relative; }

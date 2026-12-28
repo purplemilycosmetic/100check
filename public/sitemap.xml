@@ -85,7 +85,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <!-- ═══ 各國法規 ═══ -->
+  <!-- ═══ 各國化妝品法規 ═══ -->
   <url>
     <loc>https://www.aicheck.com.tw/regulations/tw</loc>
     <changefreq>monthly</changefreq>
@@ -93,6 +93,26 @@
   </url>
   <url>
     <loc>https://www.aicheck.com.tw/regulations/eu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/regulations/us</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/regulations/jp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/regulations/kr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aicheck.com.tw/regulations/asean</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

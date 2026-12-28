@@ -1,12 +1,18 @@
+import us from './regions/us'
+import jp from './regions/jp'
+import kr from './regions/kr'
+import asean from './regions/asean'
+
 /**
- * 各國化粧品法規資料（/regulations）
+ * 各國化妝品法規資料（/regulations）
  *
- * 新增地區：在 REGIONS 加一個物件，鍵值與台灣、歐盟相同即可。
+ * 新增地區：在 regions/ 加一個檔案（格式參考 us.js），並放進 REGIONS 最後一行。
  * 分頁、比較表（compare 的鍵值對應 COMPARE_ROWS）、審核流程都會自動多出該地區。
  * 每次查證後請更新 checked 日期。
  */
 export const COMPARE_ROWS = [
   { group: '上架前', key: 'law', label: '主要法規' },
+  { group: '上架前', key: 'classify', label: '容易分類不同的產品' },
   { group: '上架前', key: 'who', label: '誰要負責' },
   { group: '上架前', key: 'notify', label: '上市前登錄／通報' },
   { group: '上架前', key: 'valid', label: '登錄效期' },
@@ -113,6 +119,7 @@ export const REGIONS = [
     ],
     compare: {
       law: '化粧品衛生安全管理法與其子法',
+      classify: '防曬、染髮、燙髮、止汗制臭、非藥用牙膏都屬化粧品',
       who: '製造或輸入業者（受託代工廠不算）',
       notify: '產品登錄，向食藥署登錄',
       valid: '3 年，到期前 3 個月內展延',
@@ -253,6 +260,7 @@ export const REGIONS = [
     ],
     compare: {
       law: 'Regulation (EC) No 1223/2009，各國直接適用',
+      classify: '防曬、染髮、止汗、牙膏原則上屬化粧品',
       who: '歐盟境內的責任人（RP）；進口品預設為進口商',
       notify: 'CPNP 線上通報，由 RP 辦理，全歐盟一次',
       valid: '法規未設效期；資料有變動要更新',
@@ -298,16 +306,69 @@ export const REGIONS = [
       ],
     },
   },
+  us, jp, kr, asean,
 ]
 
 // 同一句文案在各地的判斷方向（鍵值為地區 id）
 export const CLAIM_EXAMPLES = [
-  { claim: '治療痘痘、消炎', tw: { r: 'no', t: '屬醫療效能，60 萬至 500 萬元' }, eu: { r: 'no', t: '會被視為藥品' } },
-  { claim: '活化毛囊', tw: { r: 'no', t: '附件一第 1 項，不可用' }, eu: { r: 'warn', t: '沒有詞句表；需強力佐證，且可能落入藥品' } },
-  { claim: '保濕、滋潤肌膚', tw: { r: 'ok', t: '通常得使用' }, eu: { r: 'ok', t: '可用，PIF 要有佐證' } },
-  { claim: '28 天改善細紋 30%', tw: { r: 'warn', t: '需相符的試驗佐證' }, eu: { r: 'warn', t: '需相符且方法可靠的試驗' } },
-  { claim: '政府／歐盟核准', tw: { r: 'no', t: '登錄不是核准，屬與事實不符' }, eu: { r: 'no', t: '共同準則明文禁止' } },
-  { claim: '不含防腐劑，更安全', tw: { r: 'warn', t: '須屬實且不誤導' }, eu: { r: 'no', t: '貶低合法成分' } },
-  { claim: '環保、對地球友善', tw: { r: 'warn', t: '須屬實、有佐證' }, eu: { r: 'no', t: '籠統環保宣稱原則禁止' } },
-  { claim: '未經動物試驗', tw: { r: 'warn', t: '須屬實、有佐證' }, eu: { r: 'warn', t: '須符合第 20 條的嚴格條件' } },
+  {
+    claim: '治療痘痘、消炎',
+    tw: { r: 'no', t: '醫療效能，60 萬至 500 萬元' }, eu: { r: 'no', t: '會被視為藥品' },
+    us: { r: 'no', t: '抗痘屬 OTC 藥品' }, jp: { r: 'no', t: '須為醫藥部外品或藥品' },
+    kr: { r: 'no', t: '會被誤認為藥品' }, asean: { r: 'no', t: '附錄三列為不可用' },
+  },
+  {
+    claim: '活化毛囊、促進生髮',
+    tw: { r: 'no', t: '附件一列「活化毛囊」為不可用' }, eu: { r: 'no', t: '生髮屬改變生理功能，可能落入藥品' },
+    us: { r: 'no', t: '生髮屬藥品宣稱' }, jp: { r: 'no', t: '化妝品不得宣稱生髮' },
+    kr: { r: 'no', t: '僅機能性可宣稱緩解掉髮' }, asean: { r: 'no', t: '附錄三列為不可用' },
+  },
+  {
+    claim: '保濕、滋潤肌膚',
+    tw: { r: 'ok', t: '通常得使用' }, eu: { r: 'ok', t: 'PIF 要有佐證' },
+    us: { r: 'ok', t: '外觀與觸感描述' }, jp: { r: 'ok', t: '在 56 項內' },
+    kr: { r: 'ok', t: '須能佐證' }, asean: { r: 'ok', t: '符合化妝品功能' },
+  },
+  {
+    claim: '28 天改善細紋 30%',
+    tw: { r: 'warn', t: '需相符的試驗佐證' }, eu: { r: 'warn', t: '需方法可靠的試驗' },
+    us: { r: 'warn', t: '限細紋「外觀」，且要有佐證' }, jp: { r: 'no', t: '超出 56 項；僅可說乾燥小細紋' },
+    kr: { r: 'warn', t: '抗皺須先有機能性審查或報告' }, asean: { r: 'warn', t: '不得宣稱逆轉老化' },
+  },
+  {
+    claim: 'SPF50 高效防曬',
+    tw: { r: 'warn', t: '需檢測報告' }, eu: { r: 'warn', t: '需檢測，標示方式另有建議' },
+    us: { r: 'no', t: '以化妝品販售不可；屬 OTC 藥品' }, jp: { r: 'warn', t: '可為化妝品，需依標準檢測' },
+    kr: { r: 'warn', t: '屬機能性，須審查或報告' }, asean: { r: 'warn', t: '需檢測佐證' },
+  },
+  {
+    claim: '政府核准',
+    tw: { r: 'no', t: '登錄不是核准' }, eu: { r: 'no', t: '共同準則明文禁止' },
+    us: { r: 'no', t: '不得暗示 FDA 核准' }, jp: { r: 'no', t: '申報不是核准' },
+    kr: { r: 'warn', t: '僅機能性可標示已審查或報告' }, asean: { r: 'no', t: '通報不是核准' },
+  },
+  {
+    claim: '不含防腐劑，更安全',
+    tw: { r: 'warn', t: '須屬實且不誤導' }, eu: { r: 'no', t: '貶低合法成分' },
+    us: { r: 'warn', t: '須屬實，「更安全」要有佐證' }, jp: { r: 'no', t: '不得保證安全性' },
+    kr: { r: 'warn', t: '須有客觀依據' }, asean: { r: 'warn', t: '須有佐證' },
+  },
+  {
+    claim: '皮膚科醫師推薦',
+    tw: { r: 'warn', t: '須屬實，且不得暗示療效' }, eu: { r: 'warn', t: '須有可驗證的依據' },
+    us: { r: 'warn', t: '須屬實並揭露利益關係' }, jp: { r: 'no', t: '不得以醫師推薦為賣點' },
+    kr: { r: 'no', t: '避免醫師推薦說法' }, asean: { r: 'warn', t: '依各國廣告規定' },
+  },
+  {
+    claim: '環保、對地球友善',
+    tw: { r: 'warn', t: '須屬實、有佐證' }, eu: { r: 'no', t: '籠統環保宣稱原則禁止' },
+    us: { r: 'warn', t: '須具體說明，避免籠統' }, jp: { r: 'warn', t: '須有合理依據' },
+    kr: { r: 'warn', t: '須有客觀依據' }, asean: { r: 'warn', t: '須有佐證' },
+  },
+  {
+    claim: '未經動物試驗',
+    tw: { r: 'warn', t: '須屬實、有佐證' }, eu: { r: 'warn', t: '須符合第 20 條的嚴格條件' },
+    us: { r: 'warn', t: '須屬實，說清楚範圍' }, jp: { r: 'warn', t: '須屬實、有佐證' },
+    kr: { r: 'warn', t: '須屬實，原料也要確認' }, asean: { r: 'warn', t: '須屬實、有佐證' },
+  },
 ]
